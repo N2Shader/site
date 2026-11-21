@@ -230,3 +230,8 @@
 1. Hide the language switch button (comment it, we can use it later); replace the current font with Sentient (Sentient-Bold.woff2, Sentient-Regular.woff2 from the Portfolio project) to see how it looks
 2. Trim (subset) the Sentient fonts
 3. I deleted the old Cascadia font, does that break anything?
+
+## Help docs with Nuxt Content, two locales — 2026-11-21 10:00
+
+1. Create a docs site: install and set up Nuxt Content. Only 2 entries for now, so no sidebar, no links to them, no index page: "How to add google analitics" and "How to creater a github account and use decap CMS". Don't write their content, only create the URLs (spaces to -). Entries live under `/help`. What's the best way to handle both languages? ES is needed in the future.
+2. Keep it in comments: in the future we'll probably use Docus (https://github.com/nuxt-content/docus)

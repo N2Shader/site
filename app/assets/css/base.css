@@ -13,23 +13,37 @@ html {
   background-color: var(--paper);
   color: var(--text-colour);
   font-family: var(--font-body);
-  /* The brush follows touch drags (ADR-0008): keep pinch zoom, drop panning. */
-  touch-action: pinch-zoom;
 }
 
 html,
 body {
   margin: 0;
+}
+
+body {
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  -webkit-font-smoothing: antialiased;
+}
+
+/*
+ * The one-screen lock, on the landing page only (app.vue sets the class from the `oneScreen` page meta); the help
+ * entries scroll like any page (ADR-0010).
+ */
+html.one-screen-page {
+  /* The brush follows touch drags (ADR-0008): keep pinch zoom, drop panning. */
+  touch-action: pinch-zoom;
+}
+
+html.one-screen-page,
+html.one-screen-page body {
   /* One screen that never scrolls (ADR-0004); content that doesn't fit is clipped, an accepted risk. */
   overflow: hidden;
   /* Stops pull-to-refresh and scroll chaining on the one-screen page. */
   overscroll-behavior: none;
 }
 
-body {
+html.one-screen-page body {
   height: 100svh;
-  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
-  -webkit-font-smoothing: antialiased;
 }
 
 /* Removes the double-tap zoom delay on interactive elements. Put hover styles inside @media (hover: hover). */

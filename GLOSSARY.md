@@ -5,8 +5,12 @@ The public one-screen landing page that introduces the company N2Shader and tell
 ## Page
 
 **Landing page**:
-The single screen of the site, in one locale. There are no other pages.
+The single screen of the site, in one locale. The only other pages are the help entries.
 _Avoid_: Home, homepage, index
+
+**Help entry**:
+A how-to article for the owner's clients at `/help/<slug>`, written in Markdown in `content/help/<locale>/` (ADR-0010). It scrolls and has no background scene. There's no help index page.
+_Avoid_: Doc, post, article page
 
 **Content layer**:
 Everything on the landing page that carries meaning: company name, logo, description, contact details and the locale switch.

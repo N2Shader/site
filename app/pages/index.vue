@@ -1,5 +1,7 @@
 <script setup lang="ts">
 // The landing page's content layer: everything here is prerendered and indexable (ADR-0001).
+// `oneScreen`: app.vue mounts the background scene and locks the page to one screen (ADR-0004).
+definePageMeta({ oneScreen: true })
 const { t } = useI18n()
 useLandingPageMeta()
 useOrganizationSchema()

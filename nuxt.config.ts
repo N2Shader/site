@@ -1,6 +1,20 @@
+import { existsSync, readdirSync } from 'node:fs'
 import EnglishMessages from './i18n/locales/en.json'
 
 const SITE_URL = 'https://n2shader.com'
+
+// ADR-0010: nothing links to the help entries yet, so the prerender crawler can't find them. Every Markdown file in
+// content/help/<locale>/ becomes a route; Spanish waits until app/pages/help/[slug].vue allows `es`.
+const HELP_ENTRY_ROUTE_PREFIXES = { en: '/help' } as const
+
+const listHelpEntryRoutes = () =>
+  Object.entries(HELP_ENTRY_ROUTE_PREFIXES).flatMap(([localeCode, routePrefix]) => {
+    const helpEntryFolder = new URL(`./content/help/${localeCode}/`, import.meta.url)
+    if (!existsSync(helpEntryFolder)) return []
+    return readdirSync(helpEntryFolder)
+      .filter((fileName) => fileName.endsWith('.md'))
+      .map((fileName) => `${routePrefix}/${fileName.slice(0, -'.md'.length)}`)
+  })
 
 export default defineNuxtConfig({
   compatibilityDate: '2026-11-12',
@@ -8,6 +22,7 @@ export default defineNuxtConfig({
     '@nuxt/eslint',
     '@nuxt/fonts',
     '@nuxtjs/i18n',
+    '@nuxt/content',
     '@nuxtjs/sitemap',
     '@nuxtjs/robots',
     'nuxt-schema-org',
@@ -26,6 +41,11 @@ export default defineNuxtConfig({
         { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' },
       ],
     },
+  },
+  // The help entries (ADR-0010). Node's built-in sqlite (Node 24 locally and on Netlify) builds the content database,
+  // so no native better-sqlite3 build is needed.
+  content: {
+    experimental: { sqliteConnector: 'native' },
   },
   // Shared by sitemap, robots and schema-org (ADR-0003).
   site: {
@@ -91,7 +111,7 @@ export default defineNuxtConfig({
   // ADR-0001: everything is prerendered by `nuxt generate`.
   nitro: {
     prerender: {
-      routes: ['/', '/es'],
+      routes: ['/', '/es', ...listHelpEntryRoutes()],
       crawlLinks: true,
     },
   },

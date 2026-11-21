@@ -4,7 +4,7 @@ One-screen bilingual landing page for the company N2Shader: name, logo, descript
 
 ## Stack
 
-Nuxt 4 (prerendered with `nuxt generate`, deployed to Netlify), TypeScript, pnpm. Modules: `@nuxtjs/i18n`, `@nuxt/fonts`, `@nuxtjs/sitemap`, `@nuxtjs/robots`, `nuxt-schema-org`, `nuxt-llms`, `@nuxt/eslint`. Scene: `three/webgpu` (`WebGPURenderer` + TSL render-target passes) + `gsap`, mounted client-only (ADR-0008). Styling: plain scoped CSS, no framework.
+Nuxt 4 (prerendered with `nuxt generate`, deployed to Netlify), TypeScript, pnpm. Modules: `@nuxtjs/i18n`, `@nuxt/content` (help entries), `@nuxt/fonts`, `@nuxtjs/sitemap`, `@nuxtjs/robots`, `nuxt-schema-org`, `nuxt-llms`, `@nuxt/eslint`. Scene: `three/webgpu` (`WebGPURenderer` + TSL render-target passes) + `gsap`, mounted client-only (ADR-0008). Styling: plain scoped CSS, no framework.
 
 ## Commands
 
@@ -16,8 +16,9 @@ Nuxt 4 (prerendered with `nuxt generate`, deployed to Netlify), TypeScript, pnpm
 
 ## Folder map
 
-- `app/app.vue`: root component; sets `<html lang>` from the locale
+- `app/app.vue`: root component; sets `<html lang>` from the locale, and mounts the background scene and the one-screen lock (`html.one-screen-page`) only for a page with `oneScreen` page meta (the landing page; typed in `app/types/PageMeta.d.ts`)
 - `app/pages/index.vue`: the landing page's content layer (enables i18n routing)
+- `app/pages/help/[slug].vue`: one help entry from its locale's Nuxt Content collection, English only until the first Spanish entry (ADR-0010). `content.config.ts` defines `help_en` / `help_es`; the Markdown lives in `content/help/<locale>/<slug>.md` (no index page, no links to it; `nuxt.config.ts` lists the files for the prerender)
 - `app/components/CompanyLogo.vue`, `ContactDetailsList.vue`: logo and contact details; `app/composables/useContactDetails.ts` reads the contact details from the locale messages; `app/composables/useLandingPageMeta.ts` sets the title, meta description, Open Graph and X card tags, and `useOrganizationSchema.ts` adds the `Organization` JSON-LD (and the WebPage's `about` and `inLanguage`) to nuxt-schema-org's WebSite and WebPage (both called from `index.vue`)
 - `app/components/LocaleSwitch.vue`: the top-right link to the other locale in a `<nav>` landmark named "Language"/"Idioma" (first in the tab order; hidden for now, commented out in `app.vue` since 2026-11-20), the other locale's flag (`LocaleFlag.vue`, inline SVG) and code on a paper-coloured chip; `app.vue` also puts the i18n head tags (canonical, hreflang, og:locale) in the head
 - `app/assets/css/tokens.css`: design tokens (`--paper`, text colour, font, the `clamp()` type scale and logo size that shrink to fit, spacing, focus ring, the blended text colour); `base.css`: mobile-native baseline, one-screen lock, link and focus styles, the content-layer difference blend (on every element that holds no link or chip), the `.paper-chip` that never inverts, and the focused link's paper-coloured plate (ADR-0009)
@@ -38,7 +39,7 @@ Nuxt 4 (prerendered with `nuxt generate`, deployed to Netlify), TypeScript, pnpm
 
 - Every indexable fact (name, slogan, contact details, JSON-LD) must be in the prerendered HTML. The background scene never holds content and is `aria-hidden` (ADR-0001).
 - Google Analytics never loads before the visitor accepts in the consent banner, and Reject stays as easy as Accept (ADR-0006). Don't add Google tags to `nuxt.config.ts` `app.head`.
-- English is unprefixed at `/`, Spanish at `/es`. Never redirect by browser language (ADR-0002).
+- English is unprefixed at `/`, Spanish at `/es`. Never redirect by browser language (ADR-0002). A help entry keeps the same slug in both locales: `/help/<slug>` and `/es/help/<slug>` (ADR-0010).
 - The page never scrolls, and the background has no pause button. Both are accepted WCAG risks the owner chose (ADR-0004, ADR-0005). Don't "fix" them without asking.
 - The background scene is a black-ink painting simulation reimplemented from watercolor.bizar.ro's technique. Never copy its shader text (ADR-0008).
 - Content text inverts over the ink with `mix-blend-mode: difference`. The mid-grey contrast dip is an accepted risk (ADR-0009). Don't "fix" it without asking. The locale switch, the contact details and the consent banner are the exceptions: each is a `.paper-chip` (base.css) that never inverts.
