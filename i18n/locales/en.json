@@ -21,8 +21,115 @@
       "country": "England"
     }
   },
+  "darkModeSwitch": {
+    "switchToDark": "Switch to dark mode",
+    "switchToLight": "Switch to light mode"
+  },
   "serviceRequestForm": {
-    "heading": "Tell me about your project"
+    "heading": "Tell me about your project",
+    "requiredFieldsNote": "Fields marked * are required.",
+    "stepIndicator": {
+      "stepNumber": "Step {stepNumber}",
+      "stepNumberOfTotal": "Step {stepNumber} of {stepTotal}"
+    },
+    "stepAnnouncement": "Step {stepNumber} of {stepTotal}, {stepTitle}",
+    "buttons": {
+      "back": "Back",
+      "next": "Next",
+      "send": "Send"
+    },
+    "stepTitles": {
+      "welcome": "Welcome",
+      "feeling": "Feeling",
+      "yourCompany": "Your company",
+      "guidelines": "Guidelines",
+      "instructions": "Instructions",
+      "anythingElse": "Anything else",
+      "yourIdea": "Your idea"
+    },
+    "answerErrors": {
+      "required": "Please answer this question.",
+      "tooShort": "Please write at least 5 characters.",
+      "noOptionChosen": "Please choose one of the answers.",
+      "fileTooLarge": "This file is larger than 8 MB. Please attach a smaller one.",
+      "fileTypeNotAccepted": "This file type can't be attached. Please use a PNG, JPG, WebP, SVG or PDF."
+    },
+    "fields": {
+      "projectType": {
+        "legend": "Is this a creative website or another custom project?",
+        "hint": "",
+        "options": {
+          "creative-website": "A creative website",
+          "custom-project": "Another custom project"
+        }
+      },
+      "feeling": {
+        "label": "What feeling do you want to transmit?",
+        "hint": "",
+        "placeholder": ""
+      },
+      "difference": {
+        "label": "What makes you different?",
+        "hint": "",
+        "placeholder": ""
+      },
+      "companyName": {
+        "label": "What is the name of your company?",
+        "hint": "",
+        "placeholder": ""
+      },
+      "companyActivity": {
+        "label": "What does your company do?",
+        "hint": "",
+        "placeholder": ""
+      },
+      "existingSite": {
+        "label": "Is there an existing site? What should stay or go?",
+        "hint": "",
+        "placeholder": ""
+      },
+      "brandGuidelines": {
+        "label": "Do you have brand guidelines, fonts, or a style guide?",
+        "hint": "",
+        "placeholder": ""
+      },
+      "logo": {
+        "label": "Do you have a logo? Attach it here please",
+        "hint": "",
+        "dropzoneLabel": "Drop your logo here, or click to choose a file",
+        "acceptedFiles": "One PNG, JPG, WebP, SVG or PDF, up to 8 MB"
+      },
+      "sections": {
+        "label": "Roughly how many sections do you need, and which ones?",
+        "hint": "",
+        "placeholder": ""
+      },
+      "integrations": {
+        "label": "Do you need any integrations?",
+        "hint": "",
+        "placeholder": ""
+      },
+      "editability": {
+        "legend": "Does the site need to be editable by you later? How often will the content change?",
+        "hint": "",
+        "options": {
+          "update-often": "Yes, I'll update it often",
+          "update-occasionally": "Yes, but only occasionally",
+          "handled-for-me": "No, I'd prefer updates to be handled for me",
+          "not-sure-yet": "Not sure yet"
+        }
+      },
+      "anythingElse": {
+        "label": "Anything else I should know?",
+        "hint": "",
+        "placeholder": ""
+      },
+      "idea": {
+        "label": "Explain your idea to me",
+        "hint": "",
+        "placeholder": ""
+      }
+    }
   },
   "analyticsConsent": {
     "regionLabel": "Cookie consent",

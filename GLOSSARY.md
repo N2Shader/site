@@ -28,6 +28,10 @@ _Avoid_: Flow, track, mode
 The "Step N of M" text and progress bar above each step. M is the total for the chosen branch, so on Welcome it shows only "Step 1" until a branch is picked.
 _Avoid_: Breadcrumb, stepper, progress
 
+**Dark-mode switch**:
+The sun/moon button in the service request form's top-right corner. The form follows the device's light or dark setting until the visitor clicks it; each click then swaps light and dark, and the choice is remembered.
+_Avoid_: Theme toggle, colour mode button, night mode
+
 **Content layer**:
 Everything on the landing page that carries meaning: company name, logo, description, contact details and the locale switch.
 _Avoid_: Foreground, UI, overlay

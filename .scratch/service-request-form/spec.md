@@ -51,7 +51,7 @@ Branch B, custom project (2 steps):
 Indexable. Draft title and meta description in `en.json` for the owner to replace, `share-image-en.png` as the share image, canonical from @nuxtjs/i18n, a `WebPage` JSON-LD, listed in `sitemap.xml` and in the llms.txt Pages section.
 
 ## Accessibility
-WCAG 2.2 AAA where feasible on the form page: labels for every field, a legend for each radio group, required fields marked visibly and with `aria-required`, error messages tied to their field, visible focus, the step heading focused after each transition, a polite live region for the step change, reduced motion respected. Nuxt UI's default colours are checked for contrast in both modes, and any failure is reported to the owner rather than silently restyled.
+WCAG 2.2 AA on the form page (owner, 2026-11-24: AAA is too hard to hold across Nuxt UI's defaults; AAA extras like the 44×44px switch stay where a ticket already asks for them): labels for every field, a legend for each radio group, required fields marked visibly and with `aria-required`, error messages tied to their field, visible focus, the step heading focused after each transition, a polite live region for the step change, reduced motion respected. Nuxt UI's default colours are checked for contrast in both modes, and any failure is reported to the owner rather than silently restyled.
 
 ## Done
 Both branches can be completed and sent on the Netlify deploy, with and without a logo; submissions show in the Netlify dashboard with the right fields; the landing page and help entries look and score as before; axe zero violations on `/form/service` in both colour modes.

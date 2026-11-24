@@ -7,6 +7,25 @@
 @import 'tailwindcss';
 @import '@nuxt/ui';
 
+/*
+ * <html> takes Nuxt UI's background in both colour modes, instead of base.css's paper colour, so an overscroll past
+ * the page's edge never shows an off-white strip in dark mode (ticket 02).
+ */
+@layer base {
+  html {
+    background-color: var(--ui-bg);
+  }
+
+  /*
+   * In light mode Nuxt UI's error colour is red-500, 3.82:1 on the white card, under AA's 4.5:1 for the error messages
+   * and the required-field asterisks. Red-600 is 4.76:1 (owner, 2026-11-24, ticket 04). Dark mode's red-400 is 6.19:1
+   * on the card and stays. This layer comes after the colours plugin's `theme` layer, so it wins.
+   */
+  :root:not(.dark) {
+    --ui-error: var(--ui-color-error-600);
+  }
+}
+
 /* The site's self-hosted Sentient (tokens.css, ADR-0007) instead of Tailwind's system stack (owner, 2026-11-24). */
 @theme {
   --font-sans: var(--font-body);

@@ -248,3 +248,25 @@
 ## Build ticket 01: Nuxt UI on the form page only — 2026-11-24 16:11
 
 1. /build-ticket service-request-form 01
+
+## Build ticket 02: dark-mode switch — 2026-11-24 21:54
+
+1. /build-ticket next 02
+2. (input answers) solid focus ring; update the spec, AAA is too difficult, aim for AA; html background matches the mode; switch first in the tab order; no test
+
+## Build ticket 03: wizard flow — 2026-11-24 22:08
+
+1. /build-ticket next 03
+2. (input answers) no test, write a comment in CLAUDE.md: no tests unless I ask for them; logo field: UFileUpload dropzone; projectType slugs; hide the progress bar until a branch is picked
+3. (input answers) /break-ui fixes: the switch scrolls away, cap the textareas; "the logo should be only the image" (then: confused, ask again)
+4. (input answers) logo file name: cut in the middle
+
+## Verify tickets 02 and 03 — 2026-11-24 22:36
+
+1. /verify
+
+## Build ticket 04: validation on Next — 2026-11-24 22:50
+
+1. /build-ticket service-request-form 04
+2. (input answers) no tests; a dropped wrong file shows and errors on Next; use the drafted error copy
+3. (input answers) light mode error colour: darker red (red-600); keep the error message updating as you type
