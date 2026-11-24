@@ -13,8 +13,10 @@
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
+    "@iconify-json/lucide": "^1.2.159",
     "@nuxt/content": "^3.17.0",
     "@nuxt/fonts": "^1.2.0",
+    "@nuxt/ui": "^4.13.1",
     "@nuxtjs/i18n": "^10.6.0",
     "@nuxtjs/robots": "^7.0.2",
     "@nuxtjs/sitemap": "^9.1.0",
@@ -22,6 +24,7 @@
     "nuxt": "^4.6.4",
     "nuxt-llms": "^0.3.2",
     "nuxt-schema-org": "^7.0.1",
+    "tailwindcss": "^4.3.5",
     "three": "^0.187.0",
     "zod": "^4.6.7"
   },

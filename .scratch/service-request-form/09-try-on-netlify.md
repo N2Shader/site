@@ -1,0 +1,19 @@
+# 09 Try it on Netlify
+Status: todo
+Blocked by: 02, 05, 06, 07, 08
+
+The owner deploys. This ticket is the checklist, plus the fixes it turns up.
+
+- In the Netlify UI, turn on form detection (Forms → Enable form detection; it's off by default on newer sites), then redeploy. Check that `service-request` shows up under Forms with every field.
+- Send three submissions: branch A with a logo (an SVG and a PDF close to 8 MB), branch A without a logo, and branch B. In the dashboard, check each submission's fields (only the active branch's are filled) and that the logo file opens.
+- Check that a submission with the honeypot filled in doesn't show up as verified.
+- Set up the email notification for new submissions (the owner's address) and check that one arrives.
+- In the browser on the deploy, check:
+  - no CSP errors in the console
+  - no request to `api.iconify.design` or a font host
+  - the sun/moon switch
+  - reduced motion
+  - a reload mid-form
+  - a keyboard-only pass and a screen-reader pass through both branches
+- Run Lighthouse and axe on `/form/service` (both colour modes) and on `/`, to confirm the landing page is unchanged.
+- Record the results and any accepted risks in this ticket and in ADR-0012.

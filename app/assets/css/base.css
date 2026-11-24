@@ -1,28 +1,39 @@
 /* Mobile-native baseline, the one-screen lock, and the shared text, link and focus styles. */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
 
-html {
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-  -webkit-tap-highlight-color: transparent;
-  /* Fallback backdrop colour from the very first paint, also behind any overscroll. */
-  background-color: var(--paper);
-  color: var(--text-colour);
-  font-family: var(--font-body);
-}
+/*
+ * The element rules (html, body, a, button, ::selection, :focus-visible) sit in the low `site-base` layer (ADR-0011),
+ * one `@layer site-base` block per group below; put any new element rule in one too. On the landing page and the help
+ * entries nothing else is layered except Nuxt UI's colour variables, so they apply as before: the components' scoped
+ * rules beat them either way. On the service request form, Tailwind's layers (base, components, utilities) come after
+ * `site-base`, so Nuxt UI wins there. The class and attribute rules (one-screen lock, blend, paper chip, content
+ * reveal) stay unlayered.
+ */
+@layer site-base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
 
-html,
-body {
-  margin: 0;
-}
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    /* Fallback backdrop colour from the very first paint, also behind any overscroll. */
+    background-color: var(--paper);
+    color: var(--text-colour);
+    font-family: var(--font-body);
+  }
 
-body {
-  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
-  -webkit-font-smoothing: antialiased;
+  html,
+  body {
+    margin: 0;
+  }
+
+  body {
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    -webkit-font-smoothing: antialiased;
+  }
 }
 
 /*
@@ -46,22 +57,24 @@ html.one-screen-page body {
   height: 100svh;
 }
 
-/* Removes the double-tap zoom delay on interactive elements. Put hover styles inside @media (hover: hover). */
-a,
-button {
-  touch-action: manipulation;
-}
+@layer site-base {
+  /* Removes the double-tap zoom delay on interactive elements. Put hover styles inside @media (hover: hover). */
+  a,
+  button {
+    touch-action: manipulation;
+  }
 
-a {
-  color: inherit;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
-}
+  a {
+    color: inherit;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
 
-/* Hover only where a real pointer can hover, so a tap doesn't leave a sticky state. */
-@media (hover: hover) {
-  a:hover {
-    text-decoration-thickness: 2px;
+  /* Hover only where a real pointer can hover, so a tap doesn't leave a sticky state. */
+  @media (hover: hover) {
+    a:hover {
+      text-decoration-thickness: 2px;
+    }
   }
 }
 
@@ -148,10 +161,12 @@ a.paper-chip:focus-visible {
  * browser's tinted highlight, which the difference blend turned into low-contrast colours. Forced colours keep the
  * system's Highlight colours.
  */
-@media not (forced-colors: active) {
-  ::selection {
-    background-color: var(--text-colour);
-    color: var(--paper);
+@layer site-base {
+  @media not (forced-colors: active) {
+    ::selection {
+      background-color: var(--text-colour);
+      color: var(--paper);
+    }
   }
 }
 
@@ -219,7 +234,9 @@ html[data-content-reveal-playing] [data-content-reveal-part='description'] {
  * Visible focus (WCAG 2.4.7, 2.4.13): a solid ring in the text colour, clear of the text. Over the running scene a
  * focused link also gets the paper-coloured plate above.
  */
-:focus-visible {
-  outline: var(--focus-ring-width) solid currentColor;
-  outline-offset: var(--focus-ring-offset);
+@layer site-base {
+  :focus-visible {
+    outline: var(--focus-ring-width) solid currentColor;
+    outline-offset: var(--focus-ring-offset);
+  }
 }

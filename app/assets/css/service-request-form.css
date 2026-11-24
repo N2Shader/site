@@ -1,0 +1,13 @@
+/*
+ * Tailwind CSS and Nuxt UI, for the service request form page only (ADR-0011). Imported by app/pages/form/service.vue,
+ * never from nuxt.config.ts `css`: Tailwind's reset (preflight) would restyle the landing page and the help entries.
+ * base.css's element rules sit in the low `site-base` layer, declared before this file loads, so Tailwind's layers win
+ * here.
+ */
+@import 'tailwindcss';
+@import '@nuxt/ui';
+
+/* The site's self-hosted Sentient (tokens.css, ADR-0007) instead of Tailwind's system stack (owner, 2026-11-24). */
+@theme {
+  --font-sans: var(--font-body);
+}

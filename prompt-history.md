@@ -235,3 +235,16 @@
 
 1. Create a docs site: install and set up Nuxt Content. Only 2 entries for now, so no sidebar, no links to them, no index page: "How to add google analitics" and "How to creater a github account and use decap CMS". Don't write their content, only create the URLs (spaces to -). Entries live under `/help`. What's the best way to handle both languages? ES is needed in the future.
 2. Keep it in comments: in the future we'll probably use Docus (https://github.com/nuxt-content/docus)
+
+## Service request wizard form: grilling and tickets — 2026-11-24 15:59
+
+1. /grilling: plan a branching wizard form at `/form/service` (Nuxt UI styles, own form instead of formGrid, Netlify Forms), full page, no navbar, centred, "step N of M" progress, smooth transitions between steps, errors only on Next, hints/placeholders left for later; branch A (creative website: feeling, company, guidelines with logo upload, instructions, anything else) or B (explain your idea); write the tickets under `.scratch/<folder>`, the last one trying it on Netlify Forms
+2. (input answers) English only with copy in en.json; Nuxt UI on the form page only, following system dark mode, plus a sun/moon switch top right (default system); keep the consent banner on the form page; indexable
+3. (input answers) Back keeps answers, send the active branch only; no review step; errors clear once valid; keep answers in sessionStorage
+4. (input answers) one Netlify form with projectType; honeypot + Akismet; one logo file, images + PDF, 8 MB; thank-you screen, errors keep answers
+5. (input answers) direction-aware slide + fade; no-JS note with the email; Welcome needs Next; folder .scratch/service-request-form/
+6. (input answers) Welcome is step 1 with the total shown on pick; two-state dark toggle, remembered; I draft the SEO copy; banner stays the paper chip in dark mode; ticket order 01–09 approved
+
+## Build ticket 01: Nuxt UI on the form page only — 2026-11-24 16:11
+
+1. /build-ticket service-request-form 01

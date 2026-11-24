@@ -27,6 +27,8 @@ export default defineNuxtConfig({
     '@nuxtjs/robots',
     'nuxt-schema-org',
     'nuxt-llms',
+    // ADR-0011: styles the service request form only; its Tailwind + Nuxt UI CSS is imported by that page alone.
+    '@nuxt/ui',
   ],
   css: ['~/assets/css/tokens.css', '~/assets/css/base.css'],
   app: {
@@ -41,6 +43,21 @@ export default defineNuxtConfig({
         { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' },
       ],
     },
+  },
+  // ADR-0011: Nuxt UI stays on the form page. With @nuxt/content installed it would register its own Prose components
+  // globally, and ContentRenderer would render the help entries' Markdown with them (Tailwind classes, ULink, anchor
+  // icons) instead of mdc's plain ones.
+  ui: {
+    prose: false,
+  },
+  // ADR-0011: Nuxt UI's icons come from the installed @iconify-json/lucide set, rendered into the prerendered HTML and
+  // bundled for the browser. Nothing is fetched at runtime: the CSP's connect-src 'self' blocks the Iconify API, and
+  // a static site has no /api/_nuxt_icon handler for the browser to call.
+  icon: {
+    serverBundle: { collections: ['lucide'] },
+    clientBundle: { scan: true },
+    provider: { server: 'server', client: 'none' },
+    fallbackToApi: false,
   },
   // The help entries (ADR-0010). Node's built-in sqlite (Node 24 locally and on Netlify) builds the content database,
   // so no native better-sqlite3 build is needed.
@@ -111,7 +128,8 @@ export default defineNuxtConfig({
   // ADR-0001: everything is prerendered by `nuxt generate`.
   nitro: {
     prerender: {
-      routes: ['/', '/es', ...listHelpEntryRoutes()],
+      // Nothing links to the service request form yet either (ADR-0011).
+      routes: ['/', '/es', '/form/service', ...listHelpEntryRoutes()],
       crawlLinks: true,
     },
   },

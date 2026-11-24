@@ -5,12 +5,28 @@ The public one-screen landing page that introduces the company N2Shader and tell
 ## Page
 
 **Landing page**:
-The single screen of the site, in one locale. The only other pages are the help entries.
+The single screen of the site, in one locale. The only other pages are the help entries and the service request form.
 _Avoid_: Home, homepage, index
 
 **Help entry**:
 A how-to article for the owner's clients at `/help/<slug>`, written in Markdown in `content/help/<locale>/` (ADR-0010). It scrolls and has no background scene. There's no help index page.
 _Avoid_: Doc, post, article page
+
+**Service request form**:
+The page at `/form/service` where a prospective client describes the project they want, one step at a time, and sends it to N2Shader through Netlify Forms (ADR-0012). English only, styled with Nuxt UI (ADR-0011), not linked from the landing page yet.
+_Avoid_: Contact form, form builder, survey, questionnaire
+
+**Step**:
+One screen of the service request form, with its own heading and a few questions. Welcome is always the first step.
+_Avoid_: Page, section, group, slide
+
+**Branch**:
+The path through the steps that the answer on Welcome picks: "creative website" (Feeling, Your company, Guidelines, Instructions, Anything else) or "custom project" (Your idea). Sent as `projectType`.
+_Avoid_: Flow, track, mode
+
+**Step indicator**:
+The "Step N of M" text and progress bar above each step. M is the total for the chosen branch, so on Welcome it shows only "Step 1" until a branch is picked.
+_Avoid_: Breadcrumb, stepper, progress
 
 **Content layer**:
 Everything on the landing page that carries meaning: company name, logo, description, contact details and the locale switch.
