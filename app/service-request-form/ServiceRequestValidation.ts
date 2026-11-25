@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import type { ServiceRequestAnswers } from './ServiceRequestAnswers'
-import { BRANCHES, EDITABILITY_OPTIONS, FIELD_NAMES_BY_STEP_ID } from './ServiceRequestSteps'
-import type { FieldName, StepId } from './ServiceRequestSteps'
+import { BRANCHES, EDITABILITY_OPTIONS, FIELD_NAMES_BY_STEP_ID, STEP_IDS_BY_BRANCH } from './ServiceRequestSteps'
+import type { Branch, FieldName, StepId } from './ServiceRequestSteps'
 
 // The service request form's rules, one zod schema per step (spec: "Required" means at least one non-space
 // character; no maximum lengths). Plain TS, no Vue. A failed rule gives an error code, not copy: the field shows the
@@ -14,10 +14,11 @@ export type AnswerErrors = Partial<Record<FieldName, AnswerErrorCode>>
 
 const FEELING_MIN_LENGTH = 5
 
-// One PNG, JPG, WebP, SVG or PDF of at most 8 MB, Netlify's upload limit (ADR-0012).
+// One PNG, JPG, WebP, SVG or PDF of at most 7 MB. Netlify's 8 MB limit is for the whole submission, text included,
+// and its docs don't say which megabyte, so 7 MiB leaves room under either (owner, 2026-11-25, ticket 08, ADR-0012).
 export const LOGO_FILE_TYPES = ['image/png', 'image/jpeg', 'image/webp', 'image/svg+xml', 'application/pdf']
 const LOGO_FILE_EXTENSIONS = ['.png', '.jpg', '.jpeg', '.webp', '.svg', '.pdf']
-const LOGO_MAX_BYTES = 8 * 1024 * 1024
+const LOGO_MAX_BYTES = 7 * 1024 * 1024
 
 const hasNonSpaceCharacter = (text: string) => text.trim().length > 0
 
@@ -83,3 +84,11 @@ export const listFieldNamesWithErrors = (answerErrors: AnswerErrors) => Object.k
 // list, and stays out even if it turns invalid again, until the next press.
 export const keepFieldNamesStillInvalid = (fieldNames: readonly FieldName[], answerErrors: AnswerErrors) =>
   fieldNames.filter((fieldName) => fieldName in answerErrors)
+
+// The first step of the branch whose answers fail, or null. Send checks the whole branch (owner, 2026-11-25, ticket
+// 08): Next checks each step on the way, but answers restored after a reload (ticket 06) are only checked for shape,
+// so after a site update tightens a rule an earlier step could fail.
+export const findFirstInvalidStepIdByBranch = (branch: Branch, answers: ServiceRequestAnswers): StepId | null =>
+  STEP_IDS_BY_BRANCH[branch].find(
+    (stepId) => listFieldNamesWithErrors(findAnswerErrorsByStepId(stepId, answers)).length > 0,
+  ) ?? null

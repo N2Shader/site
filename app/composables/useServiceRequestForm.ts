@@ -7,9 +7,11 @@ import {
   isLastStep,
   readStepPosition,
 } from '~/service-request-form/ServiceRequestStepNavigation'
+import { readSavedServiceRequest, saveServiceRequestToSession } from '~/service-request-form/ServiceRequestSessionStore'
 import type { FieldName, StepId } from '~/service-request-form/ServiceRequestSteps'
 import {
   findAnswerErrorsByStepId,
+  findFirstInvalidStepIdByBranch,
   keepFieldNamesStillInvalid,
   listFieldNamesWithErrors,
 } from '~/service-request-form/ServiceRequestValidation'
@@ -51,8 +53,9 @@ const useShownAnswerErrors = (answers: ServiceRequestAnswers, currentStepId: Ref
   return { shownAnswerErrors, showCurrentStepAnswerErrors, clearShownAnswerErrors }
 }
 
-// The service request form's state: every answer of both branches, the current step and the errors it shows. Called
-// once, by the form component, which provides the answers and the shown errors to its step components.
+// The service request form's state: every answer of both branches, the current step and the errors it shows, with the
+// answers and the step kept in sessionStorage. Called once, by the form component, which provides the answers and the
+// shown errors to its step components.
 export const useServiceRequestForm = () => {
   const answers = reactive(createEmptyServiceRequestAnswers()) as ServiceRequestAnswers
   provide(serviceRequestAnswersKey, answers)
@@ -78,11 +81,32 @@ export const useServiceRequestForm = () => {
     return stepId !== null
   }
 
-  // Called once the step is valid, so Welcome always has a branch by then. On the last step it stays (ticket 08 sends).
+  // Called once the step is valid, so Welcome always has a branch by then. On the last step it stays (Send sends).
   const goToNextStep = () => goToStep(findNextStepId(currentStepId.value, branch.value))
   const goToPreviousStep = () => goToStep(findPreviousStepId(currentStepId.value, branch.value))
 
+  // Before sending: moves to the first step of the branch whose answers fail, and returns whether it did.
+  const goToFirstInvalidStepOfBranch = () => {
+    const invalidStepId = branch.value ? findFirstInvalidStepIdByBranch(branch.value, answers) : null
+    return invalidStepId !== null && invalidStepId !== currentStepId.value && goToStep(invalidStepId)
+  }
+
+  // Every change of an answer or of the step is saved to sessionStorage (ticket 06). Watchers never fire during the
+  // prerender, so storage is only touched in the browser.
+  watch([answers, currentStepId], () => saveServiceRequestToSession(answers, currentStepId.value), { deep: true })
+
+  // Puts back what a reload in this tab left behind. The prerendered page always shows Welcome, so the form calls this
+  // once it's mounted, and swaps to the saved step without a transition. The logo isn't saved, so it stays empty.
+  const restoreSavedServiceRequest = () => {
+    const savedServiceRequest = readSavedServiceRequest()
+    if (!savedServiceRequest) return
+    Object.assign(answers, savedServiceRequest.answers)
+    currentStepId.value = savedServiceRequest.currentStepId
+  }
+
   return {
+    answers,
+    branch,
     currentStepId,
     stepPosition,
     isOnLastStep,
@@ -90,6 +114,8 @@ export const useServiceRequestForm = () => {
     showCurrentStepAnswerErrors,
     goToNextStep,
     goToPreviousStep,
+    goToFirstInvalidStepOfBranch,
+    restoreSavedServiceRequest,
   }
 }
 
@@ -104,7 +130,8 @@ export const injectServiceRequestAnswers = () => {
 // so UFormField renders no error element and leaves `aria-invalid` false.
 export const useShownAnswerErrorMessage = (fieldName: FieldName) => {
   const shownAnswerErrors = inject(shownAnswerErrorsKey)
-  if (!shownAnswerErrors) throw new Error('A service request form field must be rendered inside the service request form')
+  if (!shownAnswerErrors)
+    throw new Error('A service request form field must be rendered inside the service request form')
   const { t } = useI18n()
   return computed(() => {
     const errorCode = shownAnswerErrors.value[fieldName]

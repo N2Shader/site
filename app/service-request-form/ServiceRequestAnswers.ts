@@ -22,5 +22,5 @@ export const createEmptyServiceRequestAnswers = (): ServiceRequestAnswers => ({
 })
 
 // The branch Welcome's answer picks, or null while it's unanswered.
-export const readBranchFromAnswers = (answers: ServiceRequestAnswers): Branch | null =>
+export const readBranchFromAnswers = (answers: Pick<ServiceRequestAnswers, 'projectType'>): Branch | null =>
   BRANCHES.find((branch) => branch === answers.projectType) ?? null

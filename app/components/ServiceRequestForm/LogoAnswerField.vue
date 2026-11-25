@@ -6,7 +6,7 @@ import { LOGO_FILE_TYPES } from '~/service-request-form/ServiceRequestValidation
 // a role="button" box, is named by its own text: what to do, then which files are accepted. The file isn't kept in
 // sessionStorage (ticket 06).
 //
-// Errors (wrong type, over 8 MB) show on Next like every other answer. Nuxt UI drops a dragged file that `accept`
+// Errors (wrong type, over 7 MB) show on Next like every other answer. Nuxt UI drops a dragged file that `accept`
 // doesn't list without a word, so a rejected drop is kept as the answer instead, and Next says why it can't be sent
 // (owner, 2026-11-24). UFormField ties the hint and the error to the hidden input, which nobody reaches, so the
 // dropzone, the control keyboard and screen-reader users land on, gets the same `aria-describedby`.

@@ -121,6 +121,7 @@ export default defineNuxtConfig({
           // Absolute, because nuxt-llms prints hrefs as given and llms.txt is read as raw text.
           { title: 'N2Shader (English)', href: `${SITE_URL}/` },
           { title: 'N2Shader (Español)', href: `${SITE_URL}/es` },
+          { title: 'Service request form', href: `${SITE_URL}/form/service` },
         ],
       },
     ],

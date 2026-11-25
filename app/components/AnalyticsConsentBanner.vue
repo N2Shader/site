@@ -56,11 +56,14 @@ const reopenAndFocusQuestion = () => {
 </template>
 
 <style scoped>
-/* Bottom-right corner, on the same inset as the content stack and the locale switch. */
+/*
+ * Flush in the bottom-right corner of the viewport, on every page (owner, 2026-11-25, service-request-form ticket 07),
+ * no longer on the content stack's inset. Only the safe area is kept, so a notch or home bar never covers the buttons.
+ */
 .analytics-consent {
   position: fixed;
-  inset-block-end: calc(env(safe-area-inset-bottom) + var(--space-edge));
-  inset-inline-end: calc(env(safe-area-inset-right) + var(--space-edge));
+  inset-block-end: env(safe-area-inset-bottom);
+  inset-inline-end: env(safe-area-inset-right);
   /* The chip's paper colour and dark text come from `.paper-chip` (base.css). */
   font-size: var(--type-small);
   line-height: 1.4;
@@ -91,7 +94,7 @@ const reopenAndFocusQuestion = () => {
 }
 
 .analytics-consent--open {
-  max-inline-size: min(calc(100vw - 2 * var(--space-edge)), 24rem);
+  max-inline-size: min(100vw, 24rem);
   padding: 0.75em 1em;
   /* A faint edge, so the banner reads as one box over bare paper. */
   box-shadow: 0 0 0 1px rgb(20 20 20 / 0.2);

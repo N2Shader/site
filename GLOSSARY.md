@@ -28,6 +28,10 @@ _Avoid_: Flow, track, mode
 The "Step N of M" text and progress bar above each step. M is the total for the chosen branch, so on Welcome it shows only "Step 1" until a branch is picked.
 _Avoid_: Breadcrumb, stepper, progress
 
+**Thank-you screen**:
+What replaces the service request form's steps once the request is sent: a heading and a short message. A reload after it starts again at Welcome.
+_Avoid_: Success page, confirmation, done step
+
 **Dark-mode switch**:
 The sun/moon button in the service request form's top-right corner. The form follows the device's light or dark setting until the visitor clicks it; each click then swaps light and dark, and the choice is remembered.
 _Avoid_: Theme toggle, colour mode button, night mode
@@ -85,7 +89,7 @@ The first sentence of the description, used as the JSON-LD `slogan` and on the s
 _Avoid_: Tagline, description, subtitle
 
 **Share image**:
-The 1200×630 PNG, one per locale, that link previews show when someone shares the landing page (Open Graph and X cards).
+The 1200×630 PNG, one per locale, that link previews show when someone shares the landing page or the service request form (Open Graph and X cards; the form uses the English one).
 _Avoid_: OG image, social card, thumbnail
 
 **Description**:

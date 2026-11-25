@@ -4,18 +4,24 @@ import '~/assets/css/service-request-form.css'
 // The service request form (ADR-0011, ADR-0012): the one page styled with Nuxt UI, so only this page imports its CSS
 // and wraps itself in <UApp>. English only, like the help entries (ADR-0010). Nothing links to it yet, so
 // nuxt.config.ts lists it for the prerender. No background scene and no one-screen lock: those need `oneScreen` meta.
-// The shell (ticket 01), the dark-mode switch (ticket 02) and the steps with Next/Back (ticket 03).
+// Indexable (ticket 07): the title, meta description and share card from en.json (drafts for the owner to replace), the
+// canonical and hreflang (`en` + `x-default`) from @nuxtjs/i18n in app.vue, listed in sitemap.xml and llms.txt.
 definePageMeta({
   i18n: { locales: ['en'] },
 })
 
-const { t } = useI18n()
+const { t, localeProperties } = useI18n()
 const siteConfig = useSiteConfig()
 
-// A stopgap title from the heading, so the page has one; ticket 07 writes the real title and meta description.
-useHead({
-  title: () => `${t('serviceRequestForm.heading')} · ${siteConfig.name}`,
+useSearchAndShareMeta({
+  readTitle: () => `${t('serviceRequestForm.pageMeta.title')} · ${siteConfig.name}`,
+  readDescription: () => t('serviceRequestForm.pageMeta.description'),
 })
+
+// nuxt-schema-org's i18n defaults already give every page a WebPage (url, name and description from the head, part of
+// the WebSite); like the landing page, it's missing `inLanguage`, which the WebPage resolver doesn't inherit. There's
+// no `about`: the Organization node is only on the landing page.
+useSchemaOrg([defineWebPage({ inLanguage: () => localeProperties.value.language })])
 </script>
 
 <template>
@@ -30,9 +36,11 @@ useHead({
       <UCard class="w-full max-w-xl">
         <div class="flex flex-col gap-6">
           <h1 class="text-2xl font-semibold text-highlighted">{{ t('serviceRequestForm.heading') }}</h1>
+          <ServiceRequestFormNoScriptNote />
           <ServiceRequestForm />
         </div>
       </UCard>
+      <ServiceRequestFormHiddenNetlifyForm />
     </main>
   </UApp>
 </template>

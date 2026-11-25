@@ -3,7 +3,12 @@
 // `oneScreen`: app.vue mounts the background scene and locks the page to one screen (ADR-0004).
 definePageMeta({ oneScreen: true })
 const { t } = useI18n()
-useLandingPageMeta()
+const siteConfig = useSiteConfig()
+useSearchAndShareMeta({
+  // The company name alone, the same in both locales (owner's choice, landing-page ticket 03).
+  readTitle: () => siteConfig.name,
+  readDescription: () => t('landingPage.description'),
+})
 useOrganizationSchema()
 // The parts the content reveal animates carry `data-content-reveal-part` (app/reveal/ContentReveal.ts).
 useContentReveal()

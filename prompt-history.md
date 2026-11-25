@@ -270,3 +270,32 @@
 1. /build-ticket service-request-form 04
 2. (input answers) no tests; a dropped wrong file shows and errors on Next; use the drafted error copy
 3. (input answers) light mode error colour: darker red (red-600); keep the error message updating as you type
+
+## Build ticket 05: step transitions — 2026-11-25 00:00
+
+1. /build-ticket next
+2. (input answers) yes, build 05; animate the card height
+
+## Build ticket 06: session persistence — 2026-11-25 00:30
+
+1. /build-ticket next 06
+
+## Restore ticket 05 and 06 notes, pick the next ticket — 2026-11-25 20:38
+
+1. First by mistake I discard the changes on ticket 05 can you add it again please, look in memory, this ticket is done and it has some comments bring them back. Can you tell me which one is the next ticket?
+
+## Build ticket 07: page SEO, no-JS note, banner — 2026-11-25 20:39
+
+1. /build-ticket next 07
+2. (input answers) trailing slash: leave it for ticket 09; yes, run generate once to check the output
+3. (input answers) move the consent banner to the bottom right of the viewport (no padding), apart from that accept the overlap
+4. (input answers) every page; no gap to the screen edges (keep the safe area and the inside spacing)
+
+## Build ticket 08: Netlify Forms submission — 2026-11-25 20:57
+
+1. /build-ticket next 08
+2. (input answers) logo limit 7 MB; Send re-checks every step of the branch
+
+## Verify tickets 05 to 08 — 2026-11-25 21:23
+
+1. /verify

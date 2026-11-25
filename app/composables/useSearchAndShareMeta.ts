@@ -1,4 +1,4 @@
-// The landing page's search result and share card tags, per locale (ADR-0003).
+// A page's search result and share card tags (ADR-0003): the landing page and the service request form.
 // canonical, hreflang, og:url and og:locale come from @nuxtjs/i18n in app.vue (ADR-0002), so they aren't repeated here.
 
 const SHARE_IMAGE_WIDTH = 1200
@@ -8,19 +8,23 @@ const SHARE_IMAGE_HEIGHT = 630
 const buildShareImageUrl = (siteUrl: string, localeCode: string) =>
   new URL(`/share-image-${localeCode}.png`, siteUrl).href
 
-export const useLandingPageMeta = () => {
+type SearchAndShareCopy = {
+  // The <title>, also the share card's title.
+  readTitle: () => string
+  readDescription: () => string
+}
+
+export const useSearchAndShareMeta = ({ readTitle, readDescription }: SearchAndShareCopy) => {
   const { t, locale } = useI18n()
   const siteConfig = useSiteConfig()
-  const readDescription = () => t('landingPage.description')
   const readShareImageAlt = () => t('shareImage.alt')
 
   useSeoMeta({
-    // The company name alone, the same in both locales (owner's choice, ticket 03).
-    title: siteConfig.name,
+    title: readTitle,
     description: readDescription,
     ogType: 'website',
     ogSiteName: siteConfig.name,
-    ogTitle: siteConfig.name,
+    ogTitle: readTitle,
     ogDescription: readDescription,
     ogImage: () => buildShareImageUrl(siteConfig.url, locale.value),
     ogImageType: 'image/png',

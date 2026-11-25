@@ -27,6 +27,17 @@
   },
   "serviceRequestForm": {
     "heading": "Tell me about your project",
+    "pageMeta": {
+      "title": "Start your project",
+      "description": "Tell N2Shader about the creative website or custom project you want built, one short step at a time."
+    },
+    "sendError": "Your request couldn't be sent. Press Send to try again, or email {email}.",
+    "thankYou": {
+      "heading": "Thank you!",
+      "message": "Your request is on its way. I'll read it and get back to you soon."
+    },
+    "honeypotLabel": "Leave this field empty",
+    "noScriptNote": "This form needs JavaScript. Turn it on and reload the page, or email {email} instead.",
     "requiredFieldsNote": "Fields marked * are required.",
     "stepIndicator": {
       "stepNumber": "Step {stepNumber}",
@@ -51,7 +62,7 @@
       "required": "Please answer this question.",
       "tooShort": "Please write at least 5 characters.",
       "noOptionChosen": "Please choose one of the answers.",
-      "fileTooLarge": "This file is larger than 8 MB. Please attach a smaller one.",
+      "fileTooLarge": "This file is larger than 7 MB. Please attach a smaller one.",
       "fileTypeNotAccepted": "This file type can't be attached. Please use a PNG, JPG, WebP, SVG or PDF."
     },
     "fields": {
@@ -97,7 +108,7 @@
         "label": "Do you have a logo? Attach it here please",
         "hint": "",
         "dropzoneLabel": "Drop your logo here, or click to choose a file",
-        "acceptedFiles": "One PNG, JPG, WebP, SVG or PDF, up to 8 MB"
+        "acceptedFiles": "One PNG, JPG, WebP, SVG or PDF, up to 7 MB"
       },
       "sections": {
         "label": "Roughly how many sections do you need, and which ones?",

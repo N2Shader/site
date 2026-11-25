@@ -66,3 +66,16 @@
   for = "/es/"
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
+
+# The service request form (ticket 07): revalidate like the landing pages. Both forms of the path, as for /es.
+# Netlify's Pretty URLs may 301 /form/service to /form/service/ while the canonical has no slash; ticket 09 checks
+# the real responses on the deploy (owner, 2026-11-25).
+[[headers]]
+  for = "/form/service"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/form/service/"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"

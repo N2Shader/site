@@ -27,7 +27,7 @@ Branch A, creative website (6 steps in total, Welcome included):
 1. Welcome
 2. **Feeling**: What feeling do you want to transmit? (input, required, at least 5 characters). What makes you different? (textarea, required)
 3. **Your company**: What is the name of your company? (input, required). What does your company do? (input, required). Is there an existing site? What should stay or go? (textarea, optional)
-4. **Guidelines**: Do you have brand guidelines, fonts, or a style guide? (textarea, optional). Do you have a logo? Attach it here please (file, optional: one PNG, JPG, WebP, SVG or PDF, up to 8 MB)
+4. **Guidelines**: Do you have brand guidelines, fonts, or a style guide? (textarea, optional). Do you have a logo? Attach it here please (file, optional: one PNG, JPG, WebP, SVG or PDF, up to 7 MB; 8 MB at first, lowered because Netlify's 8 MB covers the whole submission, owner 2026-11-25)
 5. **Instructions**: Roughly how many sections do you need, and which ones? (textarea, required). Do you need any integrations? (textarea, optional). Does the site need to be editable by you later? How often will the content change? (radio, required: "Yes, I'll update it often" / "Yes, but only occasionally" / "No, I'd prefer updates to be handled for me" / "Not sure yet")
 6. **Anything else**: Anything else I should know? (textarea, optional)
 
