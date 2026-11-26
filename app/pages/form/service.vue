@@ -22,6 +22,9 @@ useSearchAndShareMeta({
 // the WebSite); like the landing page, it's missing `inLanguage`, which the WebPage resolver doesn't inherit. There's
 // no `about`: the Organization node is only on the landing page.
 useSchemaOrg([defineWebPage({ inLanguage: () => localeProperties.value.language })])
+
+// After a successful send the thank-you screen stands alone: the form's heading goes, and "Thank you!" becomes the h1.
+const isServiceRequestSent = ref(false)
 </script>
 
 <template>
@@ -35,9 +38,11 @@ useSchemaOrg([defineWebPage({ inLanguage: () => localeProperties.value.language 
       <DarkModeSwitch />
       <UCard class="w-full max-w-xl">
         <div class="flex flex-col gap-6">
-          <h1 class="text-2xl font-semibold text-highlighted">{{ t('serviceRequestForm.heading') }}</h1>
+          <h1 v-if="!isServiceRequestSent" class="text-2xl font-semibold text-highlighted">
+            {{ t('serviceRequestForm.heading') }}
+          </h1>
           <ServiceRequestFormNoScriptNote />
-          <ServiceRequestForm />
+          <ServiceRequestForm @sent="isServiceRequestSent = true" />
         </div>
       </UCard>
       <ServiceRequestFormHiddenNetlifyForm />

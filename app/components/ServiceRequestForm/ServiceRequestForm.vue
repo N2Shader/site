@@ -17,6 +17,11 @@ import YourIdeaStep from './YourIdeaStep.vue'
 // says "Step 2 of 6, Feeling". The live region is empty on load, so nothing is announced then, nor when a reload swaps
 // to the saved step. Send checks the whole branch, then sends (useServiceRequestSubmission): on success the thank-you
 // screen replaces the steps and its heading takes focus; on failure the send error above Send takes it.
+
+// `sent` tells the page to drop its "Tell me about your project" heading, in the same tick the thank-you screen
+// renders, so its "Thank you!" is the page's only heading.
+const emit = defineEmits<{ sent: [] }>()
+
 const STEP_COMPONENTS_BY_STEP_ID: Record<StepId, Component> = {
   welcome: WelcomeStep,
   feeling: FeelingStep,
@@ -79,6 +84,7 @@ const announceAndFocusCurrentStep = () => {
 
 const sendAndFocusOutcome = async () => {
   await sendServiceRequest()
+  if (submissionStatus.value === 'sent') emit('sent')
   await nextTick()
   if (submissionStatus.value === 'sent') thankYouScreen.value?.focusThankYouHeading()
   else stepForm.value?.focusSendErrorMessage()

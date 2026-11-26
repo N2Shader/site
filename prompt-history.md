@@ -303,3 +303,4 @@
 ## Form page CSP icon errors and selection colours — 2026-11-26 00:00
 
 1. CSP errors loading the `data:image/svg+xml` icons when sending the "another custom project" branch on Netlify; do I need to change anything on Netlify? Also go back to the default highlight styles on `/form/service` only (not the index).
+2. Thank-you screen: centre the "Thank you!" title, hide/remove "Tell me about your project" on it, and add a "Go to home" button.

@@ -34,7 +34,8 @@
     "sendError": "Your request couldn't be sent. Press Send to try again, or email {email}.",
     "thankYou": {
       "heading": "Thank you!",
-      "message": "Your request is on its way. I'll read it and get back to you soon."
+      "message": "Your request is on its way. I'll read it and get back to you soon.",
+      "homeButton": "Go to home"
     },
     "honeypotLabel": "Leave this field empty",
     "noScriptNote": "This form needs JavaScript. Turn it on and reload the page, or email {email} instead.",
