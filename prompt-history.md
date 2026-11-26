@@ -299,3 +299,7 @@
 ## Verify tickets 05 to 08 — 2026-11-25 21:23
 
 1. /verify
+
+## Form page CSP icon errors and selection colours — 2026-11-26 00:00
+
+1. CSP errors loading the `data:image/svg+xml` icons when sending the "another custom project" branch on Netlify; do I need to change anything on Netlify? Also go back to the default highlight styles on `/form/service` only (not the index).

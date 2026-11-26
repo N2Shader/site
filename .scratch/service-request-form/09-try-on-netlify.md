@@ -17,3 +17,8 @@ The owner deploys. This ticket is the checklist, plus the fixes it turns up.
   - a keyboard-only pass and a screen-reader pass through both branches
 - Run Lighthouse and axe on `/form/service` (both colour modes) and on `/`, to confirm the landing page is unchanged.
 - Record the results and any accepted risks in this ticket and in ADR-0012.
+
+## Results
+
+- 2026-11-26: the first deploy logged CSP errors for Nuxt UI's icons (moon, Send spinner): they're CSS mask-images with `data:image/svg+xml` URLs, and `img-src` didn't allow `data:`. Fixed in `netlify.toml` (`img-src 'self' data: …`).
+- 2026-11-26: selected text on the form page now uses the browser's default highlight (owner); base.css's dark-on-paper selection stays on the landing page and the help entries.
