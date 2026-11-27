@@ -25,6 +25,9 @@
     "switchToDark": "Switch to dark mode",
     "switchToLight": "Switch to light mode"
   },
+  "helpEntry": {
+    "navigationLabel": "Help entries"
+  },
   "serviceRequestForm": {
     "heading": "Tell me about your project",
     "pageMeta": {

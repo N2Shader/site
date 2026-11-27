@@ -304,3 +304,8 @@
 
 1. CSP errors loading the `data:image/svg+xml` icons when sending the "another custom project" branch on Netlify; do I need to change anything on Netlify? Also go back to the default highlight styles on `/form/service` only (not the index).
 2. Thank-you screen: centre the "Thank you!" title, hide/remove "Tell me about your project" on it, and add a "Go to home" button.
+
+## Help entries in a Nuxt-docs layout, dark-mode consent banner — 2026-11-26 12:00
+
+1. For the help pages, adopt a style like the Nuxt docs: a side navigation, a very simple header, a theme switch like the form's (dark/light). The navbar just goes to home for now.
+2. Make the cookies button and banner match the dark-mode styles throughout all the pages.

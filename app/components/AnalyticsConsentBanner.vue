@@ -1,6 +1,7 @@
 <script setup lang="ts">
 // The consent banner for Google Analytics (ADR-0006): small, bottom-right, on a paper-coloured chip that never inverts
-// over the ink (`.paper-chip`, base.css). Accept and Reject look the same, so rejecting is as easy as accepting.
+// over the ink (`.paper-chip`, base.css). On the Nuxt UI pages (the form and the help entries) it takes Nuxt UI's
+// colours instead, so it follows their light and dark modes (owner, 2026-11-26; see the styles). Accept and Reject look the same, so rejecting is as easy as accepting.
 // After a choice only the "Cookies" button stays, to reopen the banner and change it. Nothing renders until the
 // stored choice has been read in the browser, so the prerendered HTML has no banner and returning visitors see no flash.
 // The `<section>`, named in the current locale, keeps the banner in a landmark (axe `region`). Focus moves with the
@@ -64,7 +65,15 @@ const reopenAndFocusQuestion = () => {
   position: fixed;
   inset-block-end: env(safe-area-inset-bottom);
   inset-inline-end: env(safe-area-inset-right);
-  /* The chip's paper colour and dark text come from `.paper-chip` (base.css). */
+  /*
+   * On the Nuxt UI pages the banner takes Nuxt UI's elevated surface and strongest text, so it follows their light and
+   * dark modes: #171717 on neutral-100 (17.2:1) and white on neutral-800 (15.1:1), both over AAA's 7:1. Those
+   * variables exist only where the Nuxt UI CSS loads, so on the landing page, which has no dark mode, they're unset
+   * and the `.paper-chip` colours (base.css) stay. Overriding them here keeps `.paper-chip` on the element, which the
+   * landing page's blend rule needs to leave the banner out.
+   */
+  background-color: var(--ui-bg-elevated, var(--paper));
+  color: var(--ui-text-highlighted, var(--text-colour));
   font-size: var(--type-small);
   line-height: 1.4;
   /* Fades up into place when it first renders (ease-out, 200ms), so it doesn't pop in. */
@@ -96,8 +105,8 @@ const reopenAndFocusQuestion = () => {
 .analytics-consent--open {
   max-inline-size: min(100vw, 24rem);
   padding: 0.75em 1em;
-  /* A faint edge, so the banner reads as one box over bare paper. */
-  box-shadow: 0 0 0 1px rgb(20 20 20 / 0.2);
+  /* A faint edge, so the banner reads as one box over bare paper, or over the Nuxt UI page in either mode. */
+  box-shadow: 0 0 0 1px var(--ui-border-accented, rgb(20 20 20 / 0.2));
 }
 
 .analytics-consent__question {
@@ -137,9 +146,10 @@ const reopenAndFocusQuestion = () => {
 }
 
 @media (hover: hover) {
+  /* The banner's own two colours swapped, in either mode. */
   .analytics-consent__choice:hover {
-    background-color: var(--text-colour);
-    color: var(--paper);
+    background-color: var(--ui-text-highlighted, var(--text-colour));
+    color: var(--ui-bg-elevated, var(--paper));
   }
 
   .analytics-consent__reopen:hover {

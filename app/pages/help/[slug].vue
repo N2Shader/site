@@ -1,10 +1,12 @@
 <script setup lang="ts">
+import '~/assets/css/nuxt-ui-pages.css'
 import type { Collections } from '@nuxt/content'
 
-// One help entry, read from its locale's Nuxt Content collection (ADR-0010). There's no /help index, no sidebar and no
-// link to the entries yet: nuxt.config.ts lists them for the prerender. English only until the first Spanish entry
-// exists; then drop `locales` here, so /es/help/<slug> is generated and the hreflang links point to it.
-// A stopgap: we'll probably replace this page with Docus (https://github.com/nuxt-content/docus) later (ADR-0010).
+// One help entry, read from its locale's Nuxt Content collection (ADR-0010), laid out like the Nuxt docs with Nuxt UI's
+// docs components (ADR-0011): a simple header, the side navigation listing every entry and the entry in Nuxt UI's
+// prose. So it imports the Nuxt UI CSS and wraps itself in <UApp>, like the form page. There's no /help index and no
+// link to the entries from the landing page: nuxt.config.ts lists them for the prerender. English only until the first
+// Spanish entry exists; then drop `locales` here, so /es/help/<slug> is generated and the hreflang links point to it.
 definePageMeta({
   i18n: { locales: ['en'] },
 })
@@ -24,6 +26,10 @@ if (!helpEntry.value) {
   throw createError({ statusCode: 404, statusMessage: 'Help entry not found', fatal: true })
 }
 
+const { data: helpNavigation } = await useAsyncData(`help-navigation-${locale.value}`, () =>
+  queryCollectionNavigation(helpCollectionName),
+)
+
 useSeoMeta({
   title: () => `${helpEntry.value?.title} · ${siteConfig.name}`,
   // Content fills `description` from the first paragraph; an entry with no body yet gets no meta description.
@@ -32,25 +38,25 @@ useSeoMeta({
 </script>
 
 <template>
-  <main class="help-entry">
-    <article v-if="helpEntry">
-      <h1 class="help-entry__title">{{ helpEntry.title }}</h1>
-      <ContentRenderer :value="helpEntry" />
-    </article>
-  </main>
+  <UApp>
+    <HelpHeader :help-navigation="helpNavigation ?? []" />
+    <UMain>
+      <UContainer>
+        <UPage>
+          <template #left>
+            <UPageAside>
+              <HelpNavigation :help-navigation="helpNavigation ?? []" />
+            </UPageAside>
+          </template>
+
+          <article v-if="helpEntry">
+            <UPageHeader :title="helpEntry.title" />
+            <UPageBody>
+              <ContentRenderer :value="helpEntry" />
+            </UPageBody>
+          </article>
+        </UPage>
+      </UContainer>
+    </UMain>
+  </UApp>
 </template>
-
-<style scoped>
-/* A plain reading column; the help entries scroll, unlike the one-screen landing page (ADR-0004, ADR-0010). */
-.help-entry {
-  max-inline-size: 70ch;
-  margin-inline: auto;
-  padding: var(--space-edge);
-  line-height: 1.5;
-}
-
-.help-entry__title {
-  margin-block: 0 var(--space-stack);
-  line-height: 1.1;
-}
-</style>

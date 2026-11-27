@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import '~/assets/css/service-request-form.css'
+import '~/assets/css/nuxt-ui-pages.css'
 
-// The service request form (ADR-0011, ADR-0012): the one page styled with Nuxt UI, so only this page imports its CSS
+// The service request form (ADR-0011, ADR-0012): styled with Nuxt UI like the help entries, so it imports that CSS
 // and wraps itself in <UApp>. English only, like the help entries (ADR-0010). Nothing links to it yet, so
 // nuxt.config.ts lists it for the prerender. No background scene and no one-screen lock: those need `oneScreen` meta.
 // Indexable (ticket 07): the title, meta description and share card from en.json (drafts for the owner to replace), the
@@ -35,7 +35,9 @@ const isServiceRequestSent = ref(false)
         offset, its 2.75rem height and a 1rem gap) keeps the card below it on a phone, where a long step starts at
         the top.
       -->
-      <DarkModeSwitch />
+      <DarkModeSwitch
+        class="absolute end-[max(1rem,env(safe-area-inset-right))] top-[max(1rem,env(safe-area-inset-top))]"
+      />
       <UCard class="w-full max-w-xl">
         <div class="flex flex-col gap-6">
           <h1 v-if="!isServiceRequestSent" class="text-2xl font-semibold text-highlighted">

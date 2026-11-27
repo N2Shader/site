@@ -1,8 +1,8 @@
 /*
- * Tailwind CSS and Nuxt UI, for the service request form page only (ADR-0011). Imported by app/pages/form/service.vue,
- * never from nuxt.config.ts `css`: Tailwind's reset (preflight) would restyle the landing page and the help entries.
- * base.css's element rules sit in the low `site-base` layer, declared before this file loads, so Tailwind's layers win
- * here.
+ * Tailwind CSS and Nuxt UI, for the pages styled with Nuxt UI: the service request form and the help entries
+ * (ADR-0011). Imported by app/pages/form/service.vue and app/pages/help/[slug].vue, never from nuxt.config.ts `css`:
+ * Tailwind's reset (preflight) would restyle the landing page. base.css's element rules sit in the low `site-base`
+ * layer, declared before this file loads, so Tailwind's layers win here.
  */
 @import 'tailwindcss';
 @import '@nuxt/ui';

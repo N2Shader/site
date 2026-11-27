@@ -9,7 +9,7 @@ The single screen of the site, in one locale. The only other pages are the help 
 _Avoid_: Home, homepage, index
 
 **Help entry**:
-A how-to article for the owner's clients at `/help/<slug>`, written in Markdown in `content/help/<locale>/` (ADR-0010). It scrolls and has no background scene. There's no help index page.
+A how-to article for the owner's clients at `/help/<slug>`, written in Markdown in `content/help/<locale>/` (ADR-0010). It scrolls, has no background scene, and is laid out like the Nuxt docs: a header linking home, the dark-mode switch and a side navigation listing every entry. There's no help index page.
 _Avoid_: Doc, post, article page
 
 **Service request form**:
@@ -33,7 +33,7 @@ What replaces the service request form's steps once the request is sent: a headi
 _Avoid_: Success page, confirmation, done step
 
 **Dark-mode switch**:
-The sun/moon button in the service request form's top-right corner. The form follows the device's light or dark setting until the visitor clicks it; each click then swaps light and dark, and the choice is remembered.
+The sun/moon button in the service request form's top-right corner and in the help entries' header. The page follows the device's light or dark setting until the visitor clicks it; each click then swaps light and dark, and the choice is remembered.
 _Avoid_: Theme toggle, colour mode button, night mode
 
 **Content layer**:

@@ -44,12 +44,9 @@ export default defineNuxtConfig({
       ],
     },
   },
-  // ADR-0011: Nuxt UI stays on the form page. With @nuxt/content installed it would register its own Prose components
-  // globally, and ContentRenderer would render the help entries' Markdown with them (Tailwind classes, ULink, anchor
-  // icons) instead of mdc's plain ones.
-  ui: {
-    prose: false,
-  },
+  // ADR-0011: with @nuxt/content installed, Nuxt UI registers its Prose components globally, so the help entries'
+  // ContentRenderer writes their Markdown in Nuxt UI's docs prose. The help page is the only ContentRenderer, and it
+  // loads the Nuxt UI CSS those components need.
   // ADR-0011: Nuxt UI's icons come from the installed @iconify-json/lucide set, rendered into the prerendered HTML and
   // bundled for the browser. Nothing is fetched at runtime: the CSP's connect-src 'self' blocks the Iconify API, and
   // a static site has no /api/_nuxt_icon handler for the browser to call.

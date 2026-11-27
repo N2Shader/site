@@ -1,14 +1,14 @@
 <script setup lang="ts">
-// The sun/moon button in the service request form's top-right corner (ticket 02, ADR-0011). A Nuxt UI component, so
-// it only works inside the form page's <UApp>. Not Nuxt UI's UColorModeButton: its accessible name comes from Nuxt
+// The sun/moon button of the pages styled with Nuxt UI (ticket 02, ADR-0011): the service request form's top-right
+// corner and the help entries' header. A Nuxt UI component, so it only works inside a page's <UApp>. Not Nuxt UI's UColorModeButton: its accessible name comes from Nuxt
 // UI's locale, not en.json.
 //
 // The form follows the device's light or dark setting (color-mode's default `preference: 'system'`) until the first
 // click; each click then switches light ↔ dark and @nuxtjs/color-mode keeps the choice in localStorage
 // (`nuxt-color-mode`, a display preference, so no consent: ADR-0006).
 //
-// `absolute`, not fixed: it sits at the top of the page and scrolls away with it, so it never floats over a field on
-// a long step (owner, 2026-11-24, ticket 03's /break-ui); the page's <main> leaves room for it above the card.
+// Each page places it with its own classes. On the form it's `absolute`, not fixed: it sits at the top of the page and
+// scrolls away with it, so it never floats over a field on a long step (owner, 2026-11-24, ticket 03's /break-ui).
 //
 // The prerendered HTML can't know the device's mode, so the name reads "Switch to dark mode" until the page mounts.
 // The icons don't wait: they follow the `dark` class that color-mode's head script sets before the first paint.
@@ -36,7 +36,7 @@ const swapLightAndDarkMode = () => {
 
 <template>
   <UButton
-    class="absolute end-[max(1rem,env(safe-area-inset-right))] top-[max(1rem,env(safe-area-inset-top))] size-11 justify-center outline-inverted focus-visible:outline-offset-2"
+    class="size-11 justify-center outline-inverted focus-visible:outline-offset-2"
     color="neutral"
     variant="ghost"
     size="xl"
