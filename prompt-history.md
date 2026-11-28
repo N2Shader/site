@@ -309,3 +309,18 @@
 
 1. For the help pages, adopt a style like the Nuxt docs: a side navigation, a very simple header, a theme switch like the form's (dark/light). The navbar just goes to home for now.
 2. Make the cookies button and banner match the dark-mode styles throughout all the pages.
+
+## Help entry copy (GitHub/Decap CMS, Google Analytics), selection colours, error pages — 2026-11-27 21:43
+
+1. Write the "How to create a GitHub account and use Decap CMS" help entry: short, simple, human text for non-technical readers, under the titles What it is Decap CMS / What it is GitHub / Creating a GitHub account / Accept the invitation / Accessing your admin panel / What about the security?, using only official sources (github.com, decapcms.org).
+2. The first version read a little AI-ish; I rewrote parts of it. Check it for grammar errors and correct them. Don't change anything else: print recommendations and errors spotted here instead.
+3. Fix recommendations 3, 4, 5, 8, 9 ("if you have decided to use a password…") and 10; ignore 6 and 7. What do you suggest for 1 (placeholders going live)? Plain comments won't remind me; should we create a quick ticket?
+4. Selected text on the Nuxt UI pages (help entries) is black; only the landing page should have the black selection. The form has its own fix that only applies there; make it global, with the landing page the only exception.
+5. Do we have error pages and/or a 404?
+6. Same approach for the "How to add Google Analytics" help entry. Titles: What Google Analytics Does and Why Use It / Before You Start: Cookie Consent Is Required (GDPR) (a banner is needed; GA sets cookies and collects personal data, so consent under GDPR and UK GDPR/PECR; a banner, a preferences option and a privacy policy update) / Creating Your Google Analytics Account and Property / Setting Up a Data Stream and Getting Your Measurement ID (we do this part; the client gives us access, the property?; can take up to 48h on first setup). Mention GA is free.
+
+## Form page centring and light rays backdrop — 2026-11-27 23:00
+
+1. 2 details to fix on the form page layout. 1) It's not correctly centred on the vertical axis; why is that? All the elements should be perfectly centred. Can we try this as a background: https://vue-bits.dev/c/backgrounds/light-rays
+7. Line 49 asks clients to add us as Editor. Is that necessary? I think they can just copy the ID and I install the package or put it in the head tag; I don't need Editor access.
+8. Better, but be more specific: the "When Google asks for a data stream, choose Web" step doesn't happen automatically. Where, when and how does it take place?

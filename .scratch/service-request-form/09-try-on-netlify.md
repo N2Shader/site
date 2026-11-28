@@ -22,3 +22,4 @@ The owner deploys. This ticket is the checklist, plus the fixes it turns up.
 
 - 2026-11-26: the first deploy logged CSP errors for Nuxt UI's icons (moon, Send spinner): they're CSS mask-images with `data:image/svg+xml` URLs, and `img-src` didn't allow `data:`. Fixed in `netlify.toml` (`img-src 'self' data: …`).
 - 2026-11-26: selected text on the form page now uses the browser's default highlight (owner); base.css's dark-on-paper selection stays on the landing page and the help entries.
+- 2026-11-27: the browser's default highlight now applies everywhere except the landing page (owner): base.css scopes its dark selection to `html.one-screen-page`, and the form-only `revert` in nuxt-ui-pages.css is gone. The help entries had kept the dark selection.

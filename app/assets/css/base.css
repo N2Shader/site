@@ -157,13 +157,14 @@ a.paper-chip:focus-visible {
 }
 
 /*
- * Selected text: the page's own colours swapped (paper-coloured text on a dark highlight, 16.9:1) instead of the
- * browser's tinted highlight, which the difference blend turned into low-contrast colours. Forced colours keep the
- * system's Highlight colours.
+ * Selected text on the landing page: the page's own colours swapped (paper-coloured text on a dark highlight, 16.9:1)
+ * instead of the browser's tinted highlight, which the difference blend turned into low-contrast colours. Every other
+ * page (the Nuxt UI pages, the error page) keeps the browser's own highlight (owner, 2026-11-27): there the dark
+ * highlight vanished on dark mode's background. Forced colours keep the system's Highlight colours.
  */
 @layer site-base {
   @media not (forced-colors: active) {
-    ::selection {
+    html.one-screen-page ::selection {
       background-color: var(--text-colour);
       color: var(--paper);
     }

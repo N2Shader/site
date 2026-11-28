@@ -4,6 +4,7 @@ import '~/assets/css/nuxt-ui-pages.css'
 // The service request form (ADR-0011, ADR-0012): styled with Nuxt UI like the help entries, so it imports that CSS
 // and wraps itself in <UApp>. English only, like the help entries (ADR-0010). Nothing links to it yet, so
 // nuxt.config.ts lists it for the prerender. No background scene and no one-screen lock: those need `oneScreen` meta.
+// Its backdrop is the light rays instead (LightRaysBackground, on trial, owner 2026-11-27), browser-only.
 // Indexable (ticket 07): the title, meta description and share card from en.json (drafts for the owner to replace), the
 // canonical and hreflang (`en` + `x-default`) from @nuxtjs/i18n in app.vue, listed in sitemap.xml and llms.txt.
 definePageMeta({
@@ -29,11 +30,14 @@ const isServiceRequestSent = ref(false)
 
 <template>
   <UApp>
-    <main class="grid min-h-svh place-items-center px-4 pt-[calc(max(1rem,env(safe-area-inset-top))+3.75rem)] pb-4">
+    <ClientOnly>
+      <LightRaysBackground />
+    </ClientOnly>
+    <main class="grid min-h-svh place-items-center px-4 py-[calc(max(1rem,env(safe-area-inset-top))+3.75rem)]">
       <!--
         First in the tab order, at the top right: the reading order follows the visual one. The top padding (its
         offset, its 2.75rem height and a 1rem gap) keeps the card below it on a phone, where a long step starts at
-        the top.
+        the top. The bottom padding matches it, so the card sits at the viewport's exact vertical centre.
       -->
       <DarkModeSwitch
         class="absolute end-[max(1rem,env(safe-area-inset-right))] top-[max(1rem,env(safe-area-inset-top))]"

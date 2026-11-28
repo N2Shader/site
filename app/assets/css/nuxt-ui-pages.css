@@ -24,16 +24,6 @@
   :root:not(.dark) {
     --ui-error: var(--ui-color-error-600);
   }
-
-  /*
-   * Selected text keeps the browser's own highlight here (owner, 2026-11-26). base.css's swapped page colours are for
-   * the landing page's blend; on this page they made a dark highlight that vanished on dark mode's background.
-   * `revert` rolls back to the browser's style past every layer, base.css's `site-base` included.
-   */
-  ::selection {
-    background-color: revert;
-    color: revert;
-  }
 }
 
 /* The site's self-hosted Sentient (tokens.css, ADR-0007) instead of Tailwind's system stack (owner, 2026-11-24). */
