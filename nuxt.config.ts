@@ -31,6 +31,15 @@ export default defineNuxtConfig({
     '@nuxt/ui',
   ],
   css: ['~/assets/css/tokens.css', '~/assets/css/base.css'],
+  // The brand fonts (design.md), self-hosted from the installed Fontsource packages (@fontsource/tomorrow,
+  // @fontsource/dm-sans): the `npm` provider reads their files from node_modules, and @nuxt/fonts serves them from
+  // /_fonts/ with metric-matched fallbacks (ADR-0007). Pinned to `npm` so no other provider (Google, say) answers first.
+  fonts: {
+    families: [
+      { name: 'Tomorrow', provider: 'npm', weights: ['400 700'], styles: ['normal'] },
+      { name: 'DM Sans', provider: 'npm', weights: ['400 700'], styles: ['normal', 'italic'] },
+    ],
+  },
   app: {
     head: {
       // viewport-fit=cover lets the layout use the safe-area insets on notched phones.

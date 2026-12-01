@@ -1,7 +1,25 @@
 # N2Shader design
 
-The brand palette and where each colour is used. The palette is from the owner (2026-12-01). For now it's only on the
-landing page. The service request form and the help entries keep Nuxt UI's own colours until they move over.
+The brand palette and fonts, and where each one is used. Both come from the owner (2026-12-01). The fonts are on the
+whole site. The colours are only on the landing page for now: the service request form and the help entries keep
+Nuxt UI's own colours until they move over.
+
+## Typography
+
+| Role     | Font                                                | Token            | Package                |
+| -------- | --------------------------------------------------- | ---------------- | ---------------------- |
+| Titles   | [Tomorrow](https://fontsource.org/fonts/tomorrow)   | `--font-heading` | `@fontsource/tomorrow` |
+| Text     | [DM Sans](https://fontsource.org/fonts/dm-sans)     | `--font-body`    | `@fontsource/dm-sans`  |
+
+- **Titles** are every `h1`–`h6` (`base.css`): the company name on the landing page, and the headings on the form and
+  help pages.
+- **Text** is everything else, including Nuxt UI's `--font-sans` on the form and help pages.
+- **Weights:** 400 to 700 for both fonts, plus DM Sans italics for emphasis in the help entries. The browser only
+  downloads the weights a page uses.
+- **Self-hosted:** `@nuxt/fonts` reads the files from the installed Fontsource packages (`fonts` in `nuxt.config.ts`,
+  `npm` provider) and serves them from `/_fonts/` with metric-matched fallbacks. No font loads from Google or any
+  other host (ADR-0007, GDPR). To add a weight, change `weights` in `nuxt.config.ts`; to update a font, update its
+  package.
 
 ## Palette
 

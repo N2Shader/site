@@ -48,11 +48,12 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
-# The font file name has no hash, so a week rather than forever.
+# The fonts @nuxt/fonts copies from the Fontsource packages: each file name carries a hash of its source path, which
+# includes the package version, so an upgrade gets new names and the files can be cached forever.
 [[headers]]
-  for = "/fonts/*"
+  for = "/_fonts/*"
   [headers.values]
-    Cache-Control = "public, max-age=604800"
+    Cache-Control = "public, max-age=31536000, immutable"
 
 # The landing pages: always revalidate, so a deploy shows at once. /es and /es/ both serve es/index.html.
 [[headers]]

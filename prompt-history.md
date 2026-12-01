@@ -329,3 +329,5 @@
 
 1. Create a design.md with the palette (Primary #181B3F, Secondary #FAF0EC, Black #1B1B1B, Orange #D35B2B, Blue #6775B6, Green #47989A). Only update the landing for now: text and ink in Primary instead of black, background in Secondary.
 2. Git changes only show design.md and the landing page looks unchanged; why?
+3. Add the fonts to design.md too. Replace the fonts: "Tomorrow" for titles and "DM Sans" for text, self-hosted with Fontsource.
+4. (input answer) font scope: whole site

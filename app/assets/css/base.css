@@ -30,6 +30,16 @@
     margin: 0;
   }
 
+  /* Headings in the brand's title font (design.md). In this low layer, so a Nuxt UI component that sets its own font wins. */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+  }
+
   body {
     padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
     -webkit-font-smoothing: antialiased;

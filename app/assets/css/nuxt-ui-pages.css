@@ -26,7 +26,10 @@
   }
 }
 
-/* The site's self-hosted Sentient (tokens.css, ADR-0007) instead of Tailwind's system stack (owner, 2026-11-24). */
+/*
+ * The site's self-hosted DM Sans (tokens.css, ADR-0007) instead of Tailwind's system stack (owner, 2026-11-24; the
+ * font changed from Sentient on 2026-12-01). Headings take Tomorrow from base.css.
+ */
 @theme {
   --font-sans: var(--font-body);
 }
