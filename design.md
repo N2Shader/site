@@ -1,0 +1,52 @@
+# N2Shader design
+
+The brand palette and where each colour is used. The palette is from the owner (2026-12-01). For now it's only on the
+landing page. The service request form and the help entries keep Nuxt UI's own colours until they move over.
+
+## Palette
+
+| Name      | Hex       | Role                                                      |
+| --------- | --------- | --------------------------------------------------------- |
+| Primary   | `#181B3F` | Text, logo, ink in the background scene, focus ring       |
+| Secondary | `#FAF0EC` | Background: the paper, paper chips, browser `theme-color` |
+| Black     | `#1B1B1B` | Neutral dark (not used on the landing page yet)           |
+| Orange    | `#D35B2B` | Accent (not used yet)                                     |
+| Blue      | `#6775B6` | Accent (not used yet)                                     |
+| Green     | `#47989A` | Accent (not used yet)                                     |
+
+## Contrast (WCAG)
+
+| Pair                    | Ratio  | Passes                              |
+| ----------------------- | ------ | ----------------------------------- |
+| Primary on Secondary    | 14.8:1 | AAA, any size                       |
+| Black on Secondary      | 15.4:1 | AAA, any size                       |
+| Green on Primary        | 4.9:1  | AA text                             |
+| Orange on Primary       | 4.2:1  | AA large text and UI only           |
+| Blue on Secondary       | 3.9:1  | AA large text and UI only           |
+| Blue on Primary         | 3.8:1  | AA large text and UI only           |
+| Orange on Secondary     | 3.5:1  | AA large text and UI only           |
+| Green on Secondary      | 3.0:1  | AA large text and UI only (just)    |
+
+The accents never pass for body text on either base colour, so keep them for large type, icons, borders and
+decoration. The site aims for AAA (7:1) wherever it can.
+
+## Landing page
+
+- **Paper:** Secondary. `--paper` in `app/assets/css/tokens.css`, `SceneSettings.paperColor` and `theme-color` in
+  `nuxt.config.ts` must stay the same.
+- **Ink:** Primary. `SceneSettings.inkColor`. The draw pass mixes from the paper to this colour as the ink gets
+  denser, so a dense stroke is solid Primary.
+- **Text and logo:** Primary (`--text-colour`).
+- **Text over the ink** (difference blend, ADR-0009): the text is painted in `--text-colour-blended`, which is
+  Secondary minus Primary per channel (`#E2D5AD`), so it shows as exactly Primary on bare paper. Over dense ink it
+  shows as `#CABA6E`, a muted khaki (8.5:1 on Primary). A difference blend can only show the paper colour over the
+  ink when the ink is black, so with Primary ink the text over it can't be Secondary.
+- **Paper chips** (contact details, consent banner, locale switch): Primary text on a Secondary chip, 14.8:1.
+- **Selected text:** Secondary on a Primary highlight.
+
+## Still on the old colours
+
+- `public/favicon.svg` (its dark-tab stroke is the old paper `#f4f2ee`, checked by `test/public/SiteIcons.test.ts`)
+  and `public/apple-touch-icon.png` (old paper background).
+- `public/share-image-en.png` / `share-image-es.png` (placeholders anyway).
+- The service request form and the help entries (Nuxt UI colours).

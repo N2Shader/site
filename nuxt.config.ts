@@ -36,7 +36,7 @@ export default defineNuxtConfig({
       // viewport-fit=cover lets the layout use the safe-area insets on notched phones.
       viewport: 'width=device-width, initial-scale=1, viewport-fit=cover',
       // The paper colour (--paper in tokens.css), so the browser chrome blends with the page.
-      meta: [{ name: 'theme-color', content: '#f4f2ee' }],
+      meta: [{ name: 'theme-color', content: '#faf0ec' }],
       // The favicon is a bold variant of the logo that reads at 16px; iOS home screens take the opaque 180×180 PNG (ticket 08).
       link: [
         { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },

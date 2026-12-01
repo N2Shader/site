@@ -63,15 +63,15 @@ _Avoid_: Intro animation, text intro, page transition (and not the intro stroke,
 ## Background scene
 
 **Paper**:
-The textured off-white sheet that fills the background scene and takes the ink.
+The textured sheet in the brand's Secondary colour (design.md) that fills the background scene and takes the ink.
 _Avoid_: Canvas, sheet, surface
 
 **Ink**:
-The only colour in the background scene: black, or grey where it's thin. It runs wet, soaks into the paper, dries and fades away.
+The only colour in the background scene: the brand's Primary navy (design.md), or a paler tint of it where it's thin. It runs wet, soaks into the paper, dries and fades away.
 _Avoid_: Paint, pigment, colour
 
 **Brush**:
-The invisible tool that follows the visitor's pointer and lays ink while it moves: a black core with a grey edge. The faster it moves, the thinner its line, never the lighter. It runs dry on long strokes.
+The invisible tool that follows the visitor's pointer and lays ink while it moves: a solid core with a paler edge. The faster it moves, the thinner its line, never the lighter. It runs dry on long strokes.
 _Avoid_: Cursor, pen, stroke tool
 
 **Intro stroke**:

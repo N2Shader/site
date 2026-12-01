@@ -17,8 +17,8 @@ const slopeOf = (readAt: (uv: Node<'vec2'>) => FloatNode, step: Node<'vec2'>) =>
 )
 
 /**
- * Kubelka-Munk reflectance of an opaque layer of ink, from its absorption-to-scattering ratio. Neutral, so ink runs
- * from paper white through greys to black without a colour cast.
+ * Kubelka-Munk reflectance of an opaque layer of ink, from its absorption-to-scattering ratio: 1 is bare paper, 0 is
+ * solid ink (`SceneSettings.inkColor`); the draw mixes between the two by it.
  */
 const kubelkaMunkReflectance = (uniforms: InkUniforms, density: FloatNode) => {
   const { inkAbsorption, inkToneExponent } = uniforms.settings.look
@@ -26,7 +26,7 @@ const kubelkaMunkReflectance = (uniforms: InkUniforms, density: FloatNode) => {
   return ratio.add(1).sub(sqrt(ratio.mul(ratio).add(ratio.mul(2))))
 }
 
-/** The Kubelka-Munk greys, stretched so the ink is pure black at `blackDensity` and above. */
+/** The Kubelka-Munk reflectance, stretched so the ink is solid at `blackDensity` and above. */
 const inkReflectance = (uniforms: InkUniforms, density: FloatNode) => {
   const { blackDensity } = uniforms.settings.look
   const black = kubelkaMunkReflectance(uniforms, blackDensity)
@@ -73,7 +73,8 @@ export const createDrawNode = (uniforms: InkUniforms) => {
   const paper = uniforms.paper.sample(screenUV)
   const granulation = paper.x.oneMinus().sub(0.5).mul(uniforms.settings.ink.granulation).add(1)
   const density = max(sampleFadedDeposit(uniforms).add(ink.y.mul(floatingInkWeight)), 0).mul(granulation)
-  const inked = shadePaper(uniforms, paper.x, paper.z).mul(inkReflectance(uniforms, density)).add(wetSheen(uniforms, ink.x))
+  const inked = mix(color(SceneSettings.inkColor), shadePaper(uniforms, paper.x, paper.z), inkReflectance(uniforms, density))
+    .add(wetSheen(uniforms, ink.x))
   const corner = smoothstep(0.3, 1, length(screenUV.sub(0.5)).mul(Math.SQRT2))
   const vignetted = inked.mul(corner.mul(vignette.negate()).add(1))
   const filmGrain = hashCell(floor(screenUV.div(uniforms.paperTexel))).sub(0.5).mul(grain)

@@ -4,8 +4,10 @@
  * when it uses them, not copy them once. Shader code reads them through `SettingsUniforms`.
  */
 export const SceneSettings = {
-  /** Neutral off-white paper. Must match `--paper` in tokens.css (the fallback backdrop). */
-  paperColor: '#f4f2ee',
+  /** The brand's Secondary (design.md). Must match `--paper` in tokens.css (the fallback backdrop). */
+  paperColor: '#faf0ec',
+  /** The brand's Primary (design.md), the colour of fully dense ink. Must match `--text-colour` in tokens.css. */
+  inkColor: '#181b3f',
   maxPixelRatio: 2,
   resizeDebounceMs: 200,
   /** Longest wait for the browser to go idle before the scene loads anyway. */
@@ -144,7 +146,7 @@ export const SceneSettings = {
     /** Kubelka-Munk absorption at full ink density, and the curve that spreads thin ink over the greys. */
     inkAbsorption: 6,
     inkToneExponent: 2,
-    /** Ink density at and above which the ink is pure black, so the middle of a stroke is black, not dark grey. */
+    /** Ink density at and above which the ink is solid `inkColor`, so the middle of a stroke isn't a paler tint. */
     blackDensity: 0.8,
     /** Weight of still-floating ink in the drawn density. */
     floatingInkWeight: 0.8,

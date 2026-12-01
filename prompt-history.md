@@ -324,3 +324,8 @@
 1. 2 details to fix on the form page layout. 1) It's not correctly centred on the vertical axis; why is that? All the elements should be perfectly centred. Can we try this as a background: https://vue-bits.dev/c/backgrounds/light-rays
 7. Line 49 asks clients to add us as Editor. Is that necessary? I think they can just copy the ID and I install the package or put it in the head tag; I don't need Editor access.
 8. Better, but be more specific: the "When Google asks for a data stream, choose Web" step doesn't happen automatically. Where, when and how does it take place?
+
+## Brand palette design.md and landing recolour — 2026-12-01 12:00
+
+1. Create a design.md with the palette (Primary #181B3F, Secondary #FAF0EC, Black #1B1B1B, Orange #D35B2B, Blue #6775B6, Green #47989A). Only update the landing for now: text and ink in Primary instead of black, background in Secondary.
+2. Git changes only show design.md and the landing page looks unchanged; why?

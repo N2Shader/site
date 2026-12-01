@@ -13,7 +13,7 @@ The background scene is a sheet of textured paper that the visitor paints on wit
 
 ## Consequences
 
-- Only black ink, no colour mixing. The paper is a neutral off-white with grain, fibres and mottle, lit by a fixed light. There's a faint vignette and a sheen on wet ink. Grain is part of the paper and doesn't change from frame to frame.
+- Only one ink colour, no colour mixing. It was black until 2026-12-01; it's now the brand's Primary (`#181B3F`) on Secondary paper (`#FAF0EC`), see `design.md`. The paper is a neutral off-white with grain, fibres and mottle, lit by a fixed light. There's a faint vignette and a sheen on wet ink. Grain is part of the paper and doesn't change from frame to frame.
 - Mouse hover paints and touch paints while dragging. Only the first pointer paints, and only while it moves. The brush runs dry over long strokes and refills while the pointer rests. Brush size is fixed, and there are no controls: no smudge, colour, wash or keyboard shortcuts.
 - Dried ink fades back to clean paper after about 30 s without painting, so the page always comes back clean.
 - One random stroke, driven by GSAP, paints itself on load to show that the page can be painted. The visitor's pointer interrupts it.

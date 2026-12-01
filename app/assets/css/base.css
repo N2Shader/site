@@ -118,8 +118,8 @@ html.one-screen-page body {
 
   /*
    * Selected text in the blend: the highlight is painted inside the blended element, so it's inverted too. The
-   * blended text colour under #111 inverts on paper to a #111 highlight under light text, like the unblended
-   * selection below (tokens.css).
+   * blended text colour under the text colour inverts on paper to a text-colour highlight under light text, like the
+   * unblended selection below (tokens.css).
    */
   html[data-background-scene='running'] :is(.content-layer, .content-layer *):not(:has(a, .paper-chip), .paper-chip, .paper-chip *)::selection {
     background-color: var(--text-colour-blended);
@@ -140,7 +140,7 @@ html.one-screen-page body {
 }
 
 /*
- * A paper-coloured chip with plain dark text (16.9:1) that never inverts over the ink: the locale switch, each
+ * A paper-coloured chip with plain dark text (14.8:1) that never inverts over the ink: the locale switch, each
  * contact detail and the consent banner (owner's choice, ADR-0009). On bare paper it doesn't show; over the ink it's a small light box.
  * The chip must not hold a blended element: the blend inside it would only see the chip, not the ink.
  */
@@ -157,7 +157,7 @@ a.paper-chip:focus-visible {
 }
 
 /*
- * Selected text on the landing page: the page's own colours swapped (paper-coloured text on a dark highlight, 16.9:1)
+ * Selected text on the landing page: the page's own colours swapped (paper-coloured text on a dark highlight, 14.8:1)
  * instead of the browser's tinted highlight, which the difference blend turned into low-contrast colours. Every other
  * page (the Nuxt UI pages, the error page) keeps the browser's own highlight (owner, 2026-11-27): there the dark
  * highlight vanished on dark mode's background. Forced colours keep the system's Highlight colours.

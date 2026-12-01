@@ -1,21 +1,23 @@
 /* Design tokens: colours, font, the type scale and spacing (ticket 06). */
 :root {
   /*
-   * Must match SceneSettings.paperColor (app/scene/SceneSettings.ts), theme-color (nuxt.config.ts), the favicon's
-   * dark-scheme stroke (public/favicon.svg) and the apple-touch-icon.png background.
+   * The brand palette (design.md, owner 2026-12-01), on the landing page for now; the Nuxt UI pages keep their own
+   * colours. --paper is Secondary. Must match SceneSettings.paperColor (app/scene/SceneSettings.ts) and theme-color
+   * (nuxt.config.ts). The favicon's dark-scheme stroke (public/favicon.svg) and the apple-touch-icon.png background
+   * still hold the previous paper, #f4f2ee (design.md, "Still on the old colours").
    */
-  --paper: #f4f2ee;
+  --paper: #faf0ec;
   /*
-   * 16.9:1 against --paper, so every text size clears AAA's 7:1 (spec, Accessibility). Never pure black, on paper or
-   * over the ink (owner's choice, 2026-11-17).
+   * Primary, also the ink's colour (SceneSettings.inkColor). 14.8:1 against --paper, so every text size clears AAA's
+   * 7:1 (spec, Accessibility).
    */
-  --text-colour: #111;
+  --text-colour: #181b3f;
   /*
    * Text colour while the content layer blends over the running background scene (ADR-0009): --paper minus
-   * --text-colour per channel, so under the difference blend it shows as exactly #111 on --paper, and as this light
-   * paper-like grey on black ink (16.1:1). Recompute it if either colour changes.
+   * --text-colour per channel, so under the difference blend it shows as exactly --text-colour on --paper, and as
+   * #caba6e, a muted khaki, on solid ink (8.5:1). Recompute it if either colour changes.
    */
-  --text-colour-blended: #e3e1dd;
+  --text-colour-blended: #e2d5ad;
   /*
    * Black under a difference blend leaves the backdrop unchanged, so blended text in this colour shows as the paper
    * on paper (and as the ink on ink): the start of the company name's fill in the content reveal (base.css). It's
@@ -23,11 +25,11 @@
    */
   --paper-blended: #000;
   /*
-   * Selected text (base.css): #111 highlight under paper-coloured text, 16.9:1. Under the difference blend the
-   * highlight takes --text-colour-blended and the text this #111, which show on paper as #e3e1dd text under a #111
-   * highlight (14.5:1) and over black ink as #111 under #e3e1dd, so no selected text is pure black.
+   * Selected text in the blend (base.css): a --text-colour-blended highlight under --text-colour text, which shows on
+   * paper as a --text-colour highlight under #e2d5ad text (11.3:1), and over solid ink as near-black text under a
+   * #caba6e highlight.
    */
-  --selection-text-colour-blended: #111;
+  --selection-text-colour-blended: var(--text-colour);
 
   /*
    * Trying Sentient (2026-11-20): two static files, public/fonts/Sentient-Regular.woff2 (400) and Sentient-Bold.woff2
@@ -73,7 +75,7 @@
   --focus-ring-offset: 3px;
   /*
    * Paper-coloured edge outside the focus ring over the running scene (base.css). The ring always sits on paper colour
-   * (16.9:1); the edge against the ink is what keeps the indicator visible: about 3.5:1 on mid-grey, more on black.
+   * (14.8:1); the edge against the ink is what keeps the indicator visible: about 3.5:1 on mid-grey, more on black.
    */
   --focus-ring-paper-edge: 2px;
   /*

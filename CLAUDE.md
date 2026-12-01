@@ -37,6 +37,7 @@ Nuxt 4 (prerendered with `nuxt generate`, deployed to Netlify), TypeScript, pnpm
 - `public/`: `favicon.svg` (a bold 7-stroke variant of the logo that reads at 16px, paper-coloured on dark tabs; the page logo in `CompanyLogo.vue` keeps the original 1.5 stroke), `apple-touch-icon.png` (180×180, opaque, the bold mark on paper), `fonts/` (Sentient Regular and Bold WOFF2, Latin subsets, the page font since 2026-11-20; the previous Cascadia Mono file was deleted, it's in git history), `share-image-en.png` / `share-image-es.png` (the 1200×630 share images, placeholders until the scene-based art), `logo.png` (512×512, the JSON-LD `Organization.logo`, kept apart from the favicon)
 - `nuxt.config.ts`: site URL, locales, SEO modules, llms.txt, prerender routes
 - `netlify.toml`: build (pins `NITRO_PRESET=static`, else Netlify's preset writes to `dist/`), www→apex 301, security headers (CSP with `'unsafe-inline'` and the Google Tag Manager/Analytics hosts, HSTS) and cache rules
+- `design.md`: the brand palette (owner, 2026-12-01), each colour's role and contrast; on the landing page only so far
 - `docs/adr/`: architecture decisions
 - `.scratch/<feature>/`: specs and tickets (local markdown tracker)
 
@@ -47,7 +48,7 @@ Nuxt 4 (prerendered with `nuxt generate`, deployed to Netlify), TypeScript, pnpm
 - Google Analytics never loads before the visitor accepts in the consent banner, and Reject stays as easy as Accept (ADR-0006). Don't add Google tags to `nuxt.config.ts` `app.head`.
 - English is unprefixed at `/`, Spanish at `/es`. Never redirect by browser language (ADR-0002). A help entry keeps the same slug in both locales: `/help/<slug>` and `/es/help/<slug>` (ADR-0010).
 - The page never scrolls, and the background has no pause button. Both are accepted WCAG risks the owner chose (ADR-0004, ADR-0005). Don't "fix" them without asking.
-- The background scene is a black-ink painting simulation reimplemented from watercolor.bizar.ro's technique. Never copy its shader text (ADR-0008).
+- The background scene is an ink painting simulation (Primary navy ink on Secondary paper since 2026-12-01, `design.md`) reimplemented from watercolor.bizar.ro's technique. Never copy its shader text (ADR-0008).
 - Content text inverts over the ink with `mix-blend-mode: difference`. The mid-grey contrast dip is an accepted risk (ADR-0009). Don't "fix" it without asking. The locale switch, the contact details and the consent banner are the exceptions: each is a `.paper-chip` (base.css) that never inverts.
 - Write the company name exactly as "N2Shader" (lowercase only in the domain and email).
 - The slogan, description and contact details are the owner's real copy (2026-11-16); the `es.json` description is the owner's own Spanish wording, not a literal translation (its second sentence differs from the English on purpose). The `sameAs` URLs (GitHub and X, owner-supplied 2026-11-16) live in `useOrganizationSchema.ts`.
