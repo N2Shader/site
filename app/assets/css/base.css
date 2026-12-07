@@ -30,7 +30,7 @@
     margin: 0;
   }
 
-  /* Headings in the brand's title font (design.md). In this low layer, so a Nuxt UI component that sets its own font wins. */
+  /* Headings in the brand's title font (design.md); in this low layer, a Nuxt UI font class still wins. */
   h1,
   h2,
   h3,

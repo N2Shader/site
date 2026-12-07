@@ -331,3 +331,7 @@
 2. Git changes only show design.md and the landing page looks unchanged; why?
 3. Add the fonts to design.md too. Replace the fonts: "Tomorrow" for titles and "DM Sans" for text, self-hosted with Fontsource.
 4. (input answer) font scope: whole site
+5. /verify
+6. The letter animation on the "N2Shader" title doesn't look good; what do you recommend?
+7. (input answer) title animation: rise from a mask
+8. The rise looks beyond horrible; go back to the previous animation, I'll take this tomorrow.
