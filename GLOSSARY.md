@@ -57,7 +57,7 @@ The background scene as clean paper with no ink, shown to visitors who ask their
 _Avoid_: Paused scene, static mode
 
 **Content reveal**:
-The content layer's one-time entrance when the page first loads: the logo draws its strokes, the company name fills in letter by letter from the paper colour to the text colour, the description rises in just after, then the contact chips and the locale switch wipe open. Skipped for reduced motion.
+The content layer's one-time entrance when the page first loads: the paper disc grows out of the screen's top-left corner first, as the intro; then the full-colour symbol draws its outlines from the centre outwards and fills in, the company name under it wipes open, the description rises in just after the logo starts, then the contact chips and the locale switch wipe open. Skipped for reduced motion.
 _Avoid_: Intro animation, text intro, page transition (and not the intro stroke, which is the background scene's)
 
 ## Background scene

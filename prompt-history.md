@@ -335,3 +335,23 @@
 6. The letter animation on the "N2Shader" title doesn't look good; what do you recommend?
 7. (input answer) title animation: rise from a mask
 8. The rise looks beyond horrible; go back to the previous animation, I'll take this tomorrow.
+
+## Brand logos on the landing page, favicon and share cards — 2026-12-08 20:32
+
+1. Add the primary logo (full colour SVG) to the landing page, replacing the N2Shader letters since the logo includes them. Replace the rest of the logos (favicon, social media cards, etc.) with the white symbol logo.
+2. (input answers) logo on ink: paper plate; logo entrance: "Can we use GSAP drawSVG?"; icon tile: Black; share card: symbol + name + slogan
+3. (input answer) DrawSVG: the symbol draws, the wordmark wipes
+4. The white plate on the logo and the contacts looks incoherent next to the description, which has none. Wrap all the landing elements in one white background instead: a circle centred on the top-left corner that grows to wrap all the elements.
+5. Is it possible to add an orange border to the circle?
+6. Below 768px, remove the circle and use a very normal, standard box.
+7. Make the circle smaller, tighter.
+8. The box on mobile screens should use the full width.
+9. The primary colour should be orange, not green; adapt the text colour to white. The background should be indigo, with titles in orange and text in white.
+10. (input answers) pages: form and help; dark mode: brand in dark mode only (light mode uses our White and Black, titles still Orange); buttons: accept the risk; help titles: Orange, accept AA
+11. Change the landing logo to the full-colour symbol, and put "N2Shader" in the same font but as text, as the h1 (keep the same animation).
+12. (input answer) name font: Tomorrow
+13. Can we make the circle grow before any other animation, as an intro?
+
+## Brand guidelines into design.md — 2026-12-08 20:30
+
+1. Read my brand guidelines (N2Shader Brand Guidelines.pdf) and save them into design.md as rules.

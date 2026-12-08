@@ -7,24 +7,22 @@ const mountLandingPageAt = (route: string) => mountSuspended(LandingPage, { rout
 describe.each([
   {
     route: '/',
-    logoLabel: 'N2Shader logo',
     description: 'At N2Shader, every website is a one-of-a-kind piece of digital art. We build immersive experiences that make customers feel something before they read a single word, because that is what they remember.',
     country: 'England',
   },
   {
     route: '/es',
-    logoLabel: 'Logotipo de N2Shader',
     description: 'En N2Shader, cada sitio web es una obra de arte digital única. Creamos experiencias inmersivas que tus usuarios no olvidarán.',
     country: 'Inglaterra',
   },
-])('Landing page at $route', ({ route, logoLabel, description, country }) => {
-  it('shows the company name as the single heading, with a named logo', async () => {
+])('Landing page at $route', ({ route, description, country }) => {
+  it('shows the company name as the single heading, the logo inside it hidden from screen readers', async () => {
     const wrapper = await mountLandingPageAt(route)
 
     const headings = wrapper.findAll('h1')
     expect(headings).toHaveLength(1)
     expect(headings[0]!.text()).toBe('N2Shader')
-    expect(wrapper.find('svg[role="img"]').attributes('aria-label')).toBe(logoLabel)
+    expect(headings[0]!.find('svg').attributes('aria-hidden')).toBe('true')
 
     wrapper.unmount()
   })

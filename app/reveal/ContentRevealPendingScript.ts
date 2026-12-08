@@ -1,17 +1,17 @@
 import { ContentRevealSettings } from './ContentRevealSettings'
 
 /**
- * The content reveal's state on `<html data-content-reveal>`. "pending" hides the logo, the contact chips and the
- * locale switch, and paints the company name in the paper colour (base.css), from the first paint until the reveal
- * takes over, so the prerendered text doesn't flash before it plays. Without the attribute (reduced motion, no
- * JavaScript, the reveal done or timed out) the content just shows.
+ * The content reveal's state on `<html data-content-reveal>`. "pending" shrinks the paper disc to nothing, hides the
+ * logo, the contact chips and the locale switch, and holds the description's rise paused (base.css), from the first
+ * paint until the reveal takes over, so the prerendered content doesn't flash before it plays. Without the attribute
+ * (reduced motion, no JavaScript, the reveal done or timed out) the content just shows.
  */
 export const CONTENT_REVEAL_ATTRIBUTE = 'data-content-reveal'
 export const CONTENT_REVEAL_PENDING = 'pending'
 
 /**
- * Set with "pending", and kept until the description's CSS rise (base.css) has ended, so the rise starts at the first
- * paint and runs to its end after the pending state is gone. Dropped then, so a later client-side locale switch
+ * Set with "pending", and kept until the description's CSS rise (base.css) has ended, so the rise is in place from the
+ * first paint (paused while pending) and runs to its end after the pending state is gone. Dropped then, so a later client-side locale switch
  * doesn't rise the new description again.
  */
 export const CONTENT_REVEAL_PLAYING_ATTRIBUTE = 'data-content-reveal-playing'
@@ -20,7 +20,7 @@ export const CONTENT_REVEAL_PLAYING_ATTRIBUTE = 'data-content-reveal-playing'
 export const DESCRIPTION_RISE_ANIMATION_NAME = 'content-reveal-description-rise'
 
 /** Each revealed element carries `data-content-reveal-part` with one of these. */
-export type ContentRevealPart = 'logo' | 'company-name' | 'description' | 'contact-details' | 'locale-switch'
+export type ContentRevealPart = 'paper-disc' | 'logo' | 'description' | 'contact-details' | 'locale-switch'
 
 export const isContentRevealPending = () =>
   document.documentElement.getAttribute(CONTENT_REVEAL_ATTRIBUTE) === CONTENT_REVEAL_PENDING

@@ -1,10 +1,10 @@
 /* Design tokens: colours, font, the type scale and spacing (ticket 06). */
 :root {
   /*
-   * The brand palette (design.md, owner 2026-12-01), on the landing page for now; the Nuxt UI pages keep their own
-   * colours. --paper is Secondary. Must match SceneSettings.paperColor (app/scene/SceneSettings.ts) and theme-color
-   * (nuxt.config.ts). The favicon's dark-scheme stroke (public/favicon.svg) and the apple-touch-icon.png background
-   * still hold the previous paper, #f4f2ee (design.md, "Still on the old colours").
+   * The brand palette (design.md, owner 2026-12-01); the Nuxt UI pages map it onto Nuxt UI's variables in
+   * nuxt-ui-pages.css. --paper is Secondary. Must match SceneSettings.paperColor (app/scene/SceneSettings.ts) and theme-color
+   * (nuxt.config.ts). The favicon, apple-touch-icon.png, logo.png and the share images draw the symbol in this colour
+   * (the brand's White) on a Black #1b1b1b tile.
    */
   --paper: #faf0ec;
   /*
@@ -13,6 +13,16 @@
    */
   --text-colour: #181b3f;
   /*
+   * The brand palette by the guide's names (design.md): Orange is the ring around the landing page's paper disc
+   * (index.vue); all four colour the Nuxt UI pages (nuxt-ui-pages.css). White is --paper, Indigo is --text-colour.
+   */
+  --brand-orange: #d35b2b;
+  --brand-white: #faf0ec;
+  --brand-indigo: #181b3f;
+  --brand-black: #1b1b1b;
+  /* The ring's width: 2px on phones, up to 4px on large screens. */
+  --paper-disc-ring-width: clamp(2px, 0.25 * var(--fit-unit), 4px);
+  /*
    * Text colour while the content layer blends over the running background scene (ADR-0009): --paper minus
    * --text-colour per channel, so under the difference blend it shows as exactly --text-colour on --paper, and as
    * #caba6e, a muted khaki, on solid ink (8.5:1). Recompute it if either colour changes.
@@ -20,7 +30,7 @@
   --text-colour-blended: #e2d5ad;
   /*
    * Black under a difference blend leaves the backdrop unchanged, so blended text in this colour shows as the paper
-   * on paper (and as the ink on ink): the start of the company name's fill in the content reveal (base.css). It's
+   * on paper (and as the ink on ink): the start of the description's fill in the content reveal (base.css). It's
    * the background showing through, never a text colour, so it stays pure black.
    */
   --paper-blended: #000;
@@ -33,7 +43,7 @@
 
   /*
    * The brand fonts (design.md, owner 2026-12-01), on the whole site: DM Sans for text, Tomorrow for headings (the
-   * company name on the landing page, the headings on the Nuxt UI pages). Both are self-hosted from their Fontsource
+   * landing page's hidden h1 text, the headings on the Nuxt UI pages). Both are self-hosted from their Fontsource
    * packages through @nuxt/fonts (`fonts` in nuxt.config.ts), which reads `--font-*` properties and adds a
    * metric-matched fallback, so the swap doesn't shift the layout. Earlier fonts, both in git history: Sentient
    * (2026-11-20 to 2026-12-01, public/fonts/Sentient-*.woff2) and Cascadia Mono (to 2026-11-20).
@@ -50,9 +60,14 @@
 
   --type-small: clamp(0.8125rem, 0.45rem + 0.6 * var(--fit-unit), 1.125rem);
   --type-body: clamp(0.875rem, 0.5rem + 0.9 * var(--fit-unit), 1.5rem);
-  --type-display: clamp(1.75rem, 7 * var(--fit-unit), 6.5rem);
+  /*
+   * The landing page's h1, the full-colour symbol above the company name, by height (index.vue sizes the symbol and
+   * the name from it; the name is about 1.5 times as wide). Width-bound on portrait phones, height-bound on landscape
+   * ones, 240px at most. At 568×320 it's 77px, so the stack still fits.
+   */
+  --masthead-height: clamp(4rem, min(28vw, 24svh), 15rem);
 
-  /* Beside the company name, on its line: 96px on large screens, shrinking with the type scale. */
+  /* The symbol logo's size (CompanySymbolLogo.vue); the help entries' header sets its own. */
   --logo-size: clamp(2rem, 6.5 * var(--fit-unit), 6rem);
 
   /* Distance from the screen edges; the locale switch (ticket 02) sits top-right on the same inset. */

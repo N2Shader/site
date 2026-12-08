@@ -4,3 +4,40 @@
 
 ### Font scope
 **Answer:** Whole site (Recommended): landing, form and help pages all switch (DM Sans for text, Tomorrow for headings); the Sentient files in public/fonts are deleted (they stay in git history).
+
+## Add the primary logo to the landing page; the white symbol for the favicon, share cards and other logos — 2026-12-08 20:32
+
+### Logo on ink
+**Answer:** Paper plate (Recommended): the full-colour logo keeps its true colours on a paper-coloured plate, like the contact chips, out of the difference blend.
+
+### Logo entrance
+**Answer:** "Can we use GSAP drawSVG?"
+
+### Icon tile
+**Answer:** Black tile: the white symbol on a Black (#1B1B1B) square in the favicon, the apple-touch icon, logo.png and the share cards.
+
+### Share card
+**Answer:** Symbol + name + slogan: today's layout on the new tile colour, the white symbol on the left, "N2Shader" in Tomorrow and the slogan in DM Sans on the right, per language.
+
+### DrawSVG
+**Answer:** Symbol draws, word wipes: only the symbol draws its outlines with DrawSVG and then fills; the wordmark opens left to right with the chips' wipe as the symbol finishes.
+
+## Primary colour Orange instead of green; Indigo background, Orange titles, White text — 2026-12-08 22:00
+
+### Pages
+**Answer:** Form and help (Recommended): both Nuxt UI pages switch to the brand colours.
+
+### Dark mode
+**Answer:** Brand in dark mode only: dark mode is Indigo/Orange/White, light mode stays light and the switch stays.
+**Notes:** On light mode we use our White and our Black, but the titles can still go on our Orange.
+
+### Buttons
+**Answer:** Accept the risk: solid Orange buttons with normal-size White labels and Orange links, as Nuxt UI draws them (3.5:1 and 4.2:1, below AA for normal-size text on the form).
+
+### Help titles
+**Answer:** Orange, accept AA (Recommended): Orange titles on the help pages too; they pass AA for large text (4.2:1 on Indigo) but not AAA, noted as an accepted risk in design.md.
+
+## Use the full-colour symbol, with "N2Shader" as h1 text in the same font, keeping the animation — 2026-12-08 22:30
+
+### Name font
+**Answer:** Tomorrow (Recommended): the brand's title font, already self-hosted; close to the logo's drawn lettering but not identical.

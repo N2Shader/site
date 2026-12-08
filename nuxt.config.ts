@@ -46,7 +46,8 @@ export default defineNuxtConfig({
       viewport: 'width=device-width, initial-scale=1, viewport-fit=cover',
       // The paper colour (--paper in tokens.css), so the browser chrome blends with the page.
       meta: [{ name: 'theme-color', content: '#faf0ec' }],
-      // The favicon is a bold variant of the logo that reads at 16px; iOS home screens take the opaque 180×180 PNG (ticket 08).
+      // The favicon is the brand's White symbol on a Black tile, readable on light and dark tabs; iOS home screens take
+      // the opaque 180×180 PNG of the same tile (owner, 2026-12-08).
       link: [
         { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
         { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' },

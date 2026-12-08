@@ -17,13 +17,64 @@
   }
 
   /*
-   * In light mode Nuxt UI's error colour is red-500, 3.82:1 on the white card, under AA's 4.5:1 for the error messages
-   * and the required-field asterisks. Red-600 is 4.76:1 (owner, 2026-11-24, ticket 04). Dark mode's red-400 is 6.19:1
-   * on the card and stays. This layer comes after the colours plugin's `theme` layer, so it wins.
+   * The brand colours instead of Nuxt UI's green and grey (owner, 2026-12-08, design.md). This layer comes after the
+   * colours plugin's `theme` layer, so it wins. Orange is the primary colour in both modes (buttons, links, focus
+   * ring, selected options). Its contrast is below AA for normal-size text (White on Orange 3.5:1, Orange on Indigo
+   * 4.2:1, on White 3.5:1), an accepted risk (owner). The muted and border shades are the text colour mixed into the
+   * background: dimmed text clears 4.5:1 and the accented border (inputs) 3:1 in both modes.
+   *
+   * Light mode: White background, Black text. The error colour is red-700 (about 6:1 on White): red-600, chosen on
+   * Nuxt UI's pure white card (ticket 04), drops just under 4.5:1 on the brand's warmer White.
    */
   :root:not(.dark) {
-    --ui-error: var(--ui-color-error-600);
+    --ui-primary: var(--brand-orange);
+    --ui-error: var(--ui-color-error-700);
+    --ui-bg: var(--brand-white);
+    --ui-bg-muted: color-mix(in srgb, var(--brand-black) 3%, var(--brand-white));
+    --ui-bg-elevated: color-mix(in srgb, var(--brand-black) 5%, var(--brand-white));
+    --ui-bg-accented: color-mix(in srgb, var(--brand-black) 9%, var(--brand-white));
+    --ui-bg-inverted: var(--brand-black);
+    --ui-text-dimmed: color-mix(in srgb, var(--brand-black) 65%, var(--brand-white));
+    --ui-text-muted: color-mix(in srgb, var(--brand-black) 75%, var(--brand-white));
+    --ui-text-toned: color-mix(in srgb, var(--brand-black) 85%, var(--brand-white));
+    --ui-text: var(--brand-black);
+    --ui-text-highlighted: var(--brand-black);
+    --ui-text-inverted: var(--brand-white);
+    --ui-border: color-mix(in srgb, var(--brand-black) 12%, var(--brand-white));
+    --ui-border-muted: color-mix(in srgb, var(--brand-black) 8%, var(--brand-white));
+    --ui-border-accented: color-mix(in srgb, var(--brand-black) 50%, var(--brand-white));
+    --ui-border-inverted: var(--brand-black);
   }
+
+  /* Dark mode: Indigo background, White text. Nuxt UI's red-400 error colour is about 6:1 on Indigo and stays. */
+  .dark {
+    --ui-primary: var(--brand-orange);
+    --ui-bg: var(--brand-indigo);
+    --ui-bg-muted: color-mix(in srgb, var(--brand-white) 4%, var(--brand-indigo));
+    --ui-bg-elevated: color-mix(in srgb, var(--brand-white) 7%, var(--brand-indigo));
+    --ui-bg-accented: color-mix(in srgb, var(--brand-white) 12%, var(--brand-indigo));
+    --ui-bg-inverted: var(--brand-white);
+    --ui-text-dimmed: color-mix(in srgb, var(--brand-white) 65%, var(--brand-indigo));
+    --ui-text-muted: color-mix(in srgb, var(--brand-white) 75%, var(--brand-indigo));
+    --ui-text-toned: color-mix(in srgb, var(--brand-white) 85%, var(--brand-indigo));
+    --ui-text: var(--brand-white);
+    --ui-text-highlighted: var(--brand-white);
+    --ui-text-inverted: var(--brand-indigo);
+    --ui-border: color-mix(in srgb, var(--brand-white) 18%, var(--brand-indigo));
+    --ui-border-muted: color-mix(in srgb, var(--brand-white) 12%, var(--brand-indigo));
+    --ui-border-accented: color-mix(in srgb, var(--brand-white) 40%, var(--brand-indigo));
+    --ui-border-inverted: var(--brand-white);
+  }
+}
+
+/*
+ * Titles in Orange in both modes (owner, 2026-12-08): 4.2:1 on Indigo and 3.5:1 on White, AA for large text only,
+ * not AAA; an accepted risk on the help entries. Unlayered, so it beats the `text-highlighted` utility Nuxt UI puts
+ * on its headings. Scoped away from the landing page, in case this stylesheet is still loaded after a client-side
+ * navigation there.
+ */
+:root:not(.one-screen-page) :is(h1, h2, h3, h4, h5, h6) {
+  color: var(--ui-primary);
 }
 
 /*

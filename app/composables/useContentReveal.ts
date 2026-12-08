@@ -5,8 +5,7 @@ import {
 
 /**
  * Plays the content reveal (app/reveal/ContentReveal.ts) once, on the first load of the landing page. The inline
- * head script hides the parts before the first paint and starts the description's CSS rise. The GSAP part splits the
- * company name into letters, not lines, so it doesn't wait for the web font. A later client-side locale switch
+ * head script hides the parts before the first paint and starts the description's CSS rise. A later client-side locale switch
  * remounts the page without the pending state, so the reveal doesn't play again. Reduced motion never gets the
  * pending state, so nothing moves (ADR-0005).
  */

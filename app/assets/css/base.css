@@ -111,18 +111,10 @@ html.one-screen-page body {
   }
 
   /*
-   * The company name while the content reveal is pending, in the blend: --paper-blended shows as the paper, like the
-   * unblended rule below. More specific than the blend rule above.
+   * The description in the content reveal, in the blend: it fills from --paper-blended (shows as the paper) to the
+   * blended text colour. Same specificity as the blend rule above, so it must stay after it.
    */
-  html[data-background-scene='running'][data-content-reveal='pending'] .content-layer [data-content-reveal-part='company-name'] {
-    color: var(--paper-blended);
-  }
-
-  /*
-   * A company-name letter or the description in the content reveal, in the blend: it fills from --paper-blended (shows
-   * as the paper) to the blended text colour. Same specificity as the blend rule above, so it must stay after it.
-   */
-  html[data-background-scene='running'] .content-layer :is(.content-reveal-letter, [data-content-reveal-part='description']) {
+  html[data-background-scene='running'] .content-layer [data-content-reveal-part='description'] {
     color: color-mix(in srgb, var(--text-colour-blended) calc(var(--reveal-fill) * 100%), var(--paper-blended));
   }
 
@@ -195,19 +187,18 @@ html[data-content-reveal='pending'] :is(
   opacity: 0;
 }
 
-/*
- * The company name is painted in the paper colour, not hidden, until its letters start to fill: the first paint
- * already holds it, so it never waits for the reveal's JavaScript.
- */
-html[data-content-reveal='pending'] [data-content-reveal-part='company-name'] {
-  color: var(--paper);
+/* The paper disc (index.vue) starts at nothing, so the reveal's intro can grow it from the corner. */
+html[data-content-reveal='pending'] [data-content-reveal-part='paper-disc'] {
+  --paper-disc-grow: 0;
 }
 
 /*
- * The description rises into place from the first paint, in CSS, so the largest text never waits for the reveal's
- * JavaScript. It starts just after the company name would begin to fill. It fills from the paper colour like the
- * company name's letters, never from transparent: Chrome only counts a paint for the largest contentful paint once
- * the text has some opacity, so a fade from 0 would hold the measure back to the fade's end. Only the fill and a
+ * The description is painted from the first paint, in the paper colour, so the largest text never waits for the
+ * reveal's JavaScript. It fills from the paper colour, never from transparent: Chrome only counts a paint for the
+ * largest contentful paint once the text has some opacity, so a fade from 0 would hold the measure back to the fade's
+ * end. Its rise waits, paused, while the reveal is pending, then starts 0.95s after the reveal does: once the paper
+ * disc's 0.8s intro is over, plus the 0.15s it always trailed the logo by (ContentRevealSettings.ts). If the pending
+ * state times out instead, the head script drops the attribute and the description simply shows. Only the fill and a
  * transform move, on the blended paragraph itself (it holds no link), and `backwards` drops both once it ends
  * (ADR-0009). The head script (ContentRevealPendingScript.ts) sets the attribute, never under reduced motion, and
  * drops it when this ends.
@@ -221,13 +212,17 @@ html[data-content-reveal='pending'] [data-content-reveal-part='company-name'] {
 
 html[data-content-reveal-playing] [data-content-reveal-part='description'] {
   /* power3.out, the ease the GSAP version used. */
-  animation: content-reveal-description-rise 0.9s cubic-bezier(0.215, 0.61, 0.355, 1) 0.15s backwards;
+  animation: content-reveal-description-rise 0.9s cubic-bezier(0.215, 0.61, 0.355, 1) 0.95s backwards;
+}
+
+html[data-content-reveal='pending'][data-content-reveal-playing] [data-content-reveal-part='description'] {
+  animation-play-state: paused;
 }
 
 /*
  * How far a part of the content reveal has filled from the paper colour to the text colour: 0 to 1, opaque
  * throughout. Registered as a number, so the description's keyframes can interpolate it; at rest it's 1 (full text
- * colour). ContentReveal.ts tweens it on each company-name letter.
+ * colour).
  */
 @property --reveal-fill {
   syntax: '<number>';
@@ -235,8 +230,7 @@ html[data-content-reveal-playing] [data-content-reveal-part='description'] {
   initial-value: 1;
 }
 
-/* A company-name letter or the description, filling; the blended version is in the blend rules above. */
-.content-reveal-letter,
+/* The description, filling; the blended version is in the blend rules above. */
 [data-content-reveal-part='description'] {
   color: color-mix(in srgb, var(--text-colour) calc(var(--reveal-fill) * 100%), var(--paper));
 }
