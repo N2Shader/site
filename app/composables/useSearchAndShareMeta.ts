@@ -1,4 +1,5 @@
-// A page's search result and share card tags (ADR-0003): the landing page and the service request form.
+// A page's search result and share card tags (ADR-0003): the landing page, the service request form and the help
+// entries.
 // canonical, hreflang, og:url and og:locale come from @nuxtjs/i18n in app.vue (ADR-0002), so they aren't repeated here.
 
 const SHARE_IMAGE_WIDTH = 1200
@@ -11,7 +12,8 @@ const buildShareImageUrl = (siteUrl: string, localeCode: string) =>
 type SearchAndShareCopy = {
   // The <title>, also the share card's title.
   readTitle: () => string
-  readDescription: () => string
+  // Nothing (undefined) leaves the description tags out, as for a help entry with no body yet.
+  readDescription: () => string | undefined
 }
 
 export const useSearchAndShareMeta = ({ readTitle, readDescription }: SearchAndShareCopy) => {

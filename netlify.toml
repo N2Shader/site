@@ -13,14 +13,14 @@
 # One canonical host: www goes to the apex with a 301, keeping the path.
 # The http rule sends http://www to the apex in one hop instead of two.
 [[redirects]]
-  from = "https://www.n2shader.com/*"
-  to = "https://n2shader.com/:splat"
+  from = "https://www.n2shader.co.uk/*"
+  to = "https://n2shader.co.uk/:splat"
   status = 301
   force = true
 
 [[redirects]]
-  from = "http://www.n2shader.com/*"
-  to = "https://n2shader.com/:splat"
+  from = "http://www.n2shader.co.uk/*"
+  to = "https://n2shader.co.uk/:splat"
   status = 301
   force = true
 
@@ -32,10 +32,12 @@
 # img-src also allows data: for the service request form's icons: Nuxt UI draws each Lucide icon as a CSS mask-image
 # with a data:image/svg+xml URL (the moon, the Send spinner), and CSS images fall under img-src. An image can't run
 # script, so data: here doesn't weaken script-src.
+# And blob: for the logo preview on the form: Nuxt UI's UFileUpload shows the chosen image through
+# URL.createObjectURL, a blob: URL of the visitor's own file (audit, 2026-12-09).
 [[headers]]
   for = "/*"
   [headers.values]
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://*.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://*.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'"
     Strict-Transport-Security = "max-age=31536000; includeSubDomains"
     Referrer-Policy = "strict-origin-when-cross-origin"
     X-Content-Type-Options = "nosniff"

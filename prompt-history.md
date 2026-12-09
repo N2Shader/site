@@ -355,3 +355,9 @@
 ## Brand guidelines into design.md — 2026-12-08 20:30
 
 1. Read my brand guidelines (N2Shader Brand Guidelines.pdf) and save them into design.md as rules.
+
+## Landing description fix and full site audit — 2026-12-09 20:30
+
+1. The description text shows very wrong (pale) on a phone, I guess because the person has light mode; this text should never change.
+2. /audit-all (accessibility, best-practices, seo, gsap-performance, web-quality-audit, review-animations, find-animation-opportunities, improve-animations, code-review; one combined report)
+3. Fix 1, 2, 3, 6, 7, 8, 9, 11 (for Pause I guess you mean when reduce-motion right?). Close 4, I tested ticket 09. Ignore 5.

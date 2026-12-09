@@ -5,8 +5,9 @@ import { clampLightRaysValue, type LightRaysSettings } from './LightRaysSettings
 import { writeLightRaysUniforms, type LightRaysCanvasSize } from './LightRaysUniforms'
 
 // The light rays' WebGL2 loop, from Vue Bits' Light Rays (see LICENSE.md in this folder). It draws a frame only while
-// something moves, and sleeps while the canvas is off screen or the tab is hidden. Under reduced motion the rays hold
-// still (LightRaysMotion), so it draws once and sleeps.
+// something moves, and sleeps while the canvas is off screen or the tab is hidden. Under reduced motion, or while the
+// visitor has paused them (the page's pause button, WCAG 2.2.2), the rays hold still (LightRaysMotion), so it settles
+// and sleeps.
 
 // The most canvas pixels drawn per frame; a bigger screen draws at a lower pixel ratio.
 const PIXEL_BUDGET = 2.4e6
@@ -16,6 +17,8 @@ export interface LightRaysRendererOptions {
   canvas: HTMLCanvasElement
   readSettings: () => LightRaysSettings
   playsIntro: boolean
+  // Whether the visitor has paused the rays; read every frame, so call `wake` after it changes.
+  readIsPaused: () => boolean
   onContextRestored: () => void
 }
 
@@ -68,6 +71,7 @@ export const startLightRaysRenderer = (options: LightRaysRendererOptions): Light
   if (!gl || !lightRaysProgram) return null
 
   const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const readIsHeldStill = () => isReducedMotion || options.readIsPaused()
   const vertexArray = gl.createVertexArray()
   const size: LightRaysCanvasSize = { width: 1, height: 1, ratio: 1 }
   const motionState = createLightRaysMotionState(readSettings().intro && options.playsIntro && !isReducedMotion ? 0 : 1)
@@ -88,7 +92,8 @@ export const startLightRaysRenderer = (options: LightRaysRendererOptions): Light
     const settings = readSettings()
     const deltaSeconds = clampLightRaysValue((now - lastFrameTime) / 1000 || 0, 0, 0.05)
     lastFrameTime = Math.max(lastFrameTime, now)
-    const isSettling = stepLightRaysMotion(motionState, settings, deltaSeconds, isReducedMotion)
+    const isHeldStill = readIsHeldStill()
+    const isSettling = stepLightRaysMotion(motionState, settings, deltaSeconds, isHeldStill)
 
     gl.viewport(0, 0, canvas.width, canvas.height)
     gl.clearColor(0, 0, 0, 0)
@@ -98,7 +103,7 @@ export const startLightRaysRenderer = (options: LightRaysRendererOptions): Light
     writeLightRaysUniforms(gl, lightRaysProgram, settings, motionState, size)
     gl.drawArrays(gl.TRIANGLES, 0, 3)
 
-    const isRaysMoving = settings.speed > 0 && !isReducedMotion
+    const isRaysMoving = settings.speed > 0 && !isHeldStill
     const isBusy = isRaysMoving || motionState.opening < 1 || isSettling
     if (isBusy && isOnScreen && isPageVisible) frameRequest = requestAnimationFrame(drawFrame)
   }
@@ -117,7 +122,7 @@ export const startLightRaysRenderer = (options: LightRaysRendererOptions): Light
     container,
     motionState,
     readSettings,
-    isReducedMotion,
+    readIsHeldStill,
     onPointerChange: wake,
   })
 

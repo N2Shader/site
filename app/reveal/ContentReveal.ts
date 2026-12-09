@@ -14,9 +14,7 @@ gsap.registerPlugin(DrawSVGPlugin)
  * GSAP stays out of the first bundle. The description rises in from CSS instead (base.css), painted from the first
  * paint, so the largest text never waits for this file; its rise waits for the disc.
  *
- * Only the disc's scale, the stroke dash, the fill and stroke opacity, and clip-path move. Each moves on an element
- * that is itself blended or a paper chip, or inside a paper chip, never on a group around a blended element, which
- * would cut the blend off from the ink (ADR-0009).
+ * Only the disc's scale, the stroke dash, the fill and stroke opacity, and clip-path move.
  * When the reveal ends, the gsap context reverts and every inline style is dropped, so the page is left exactly as
  * prerendered.
  */
@@ -52,15 +50,15 @@ const addLocaleSwitchWipe = (timeline: gsap.core.Timeline, localeSwitch: HTMLEle
 }
 
 /*
- * The intro: the paper disc (index.vue) grows out of the screen's top-left corner before anything else moves. Only the
- * scale variable on its wrapper is tweened; the wrapper makes no stacking context, so the blend is untouched (ADR-0009).
+ * The intro: the paper disc (index.vue) grows out of the screen's top-left corner before anything else moves. Its own
+ * transform is tweened, so nothing else restyles while it grows.
  */
 const addPaperDiscGrow = (timeline: gsap.core.Timeline, paperDisc: HTMLElement) => {
   const { startAt, durationSeconds, ease } = ContentRevealSettings.paperDisc
   timeline.fromTo(
     paperDisc,
-    { '--paper-disc-grow': 0 },
-    { '--paper-disc-grow': 1, duration: durationSeconds, ease },
+    { scale: 0 },
+    { scale: 1, duration: durationSeconds, ease },
     startAt,
   )
 }
@@ -82,11 +80,15 @@ const addRevealParts = (timeline: gsap.core.Timeline) => {
 /**
  * Plays the content reveal once. The `fromTo` tweens set every part's hidden state as they're created, so ending the
  * pending state right after shows no flash. Anything taking focus (a Tab press, a click) jumps the reveal to its end,
- * so a keyboard user never lands on a link that is still wiped shut. Returns a stop function that ends the reveal and
+ * so a keyboard user never lands on a link that is still wiped shut. So does a press on the content itself: on iOS a
+ * tap on a link doesn't focus it (audit, 2026-12-09). A press on the scene around it only paints. Returns a stop function that ends the reveal and
  * restores the page.
  */
 export const playContentReveal = () => {
   let finishRevealOnFocus = () => {}
+  const finishRevealOnContentPress = (event: PointerEvent) => {
+    if (event.target instanceof Element && event.target.closest('main')) finishRevealOnFocus()
+  }
   const revealContext = gsap.context(() => {
     const timeline = gsap.timeline({ onComplete: () => stopContentReveal() })
     addRevealParts(timeline)
@@ -96,9 +98,11 @@ export const playContentReveal = () => {
   })
   const stopContentReveal = () => {
     document.removeEventListener('focusin', finishRevealOnFocus)
+    document.removeEventListener('pointerdown', finishRevealOnContentPress)
     revealContext.revert()
   }
   document.addEventListener('focusin', finishRevealOnFocus)
+  document.addEventListener('pointerdown', finishRevealOnContentPress, { passive: true })
   endContentRevealPending()
   return stopContentReveal
 }

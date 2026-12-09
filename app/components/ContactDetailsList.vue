@@ -39,6 +39,21 @@ const contactDetails = useContactDetails()
   margin-inline-start: -0.5em;
 }
 
+/*
+ * The email and phone links are 44px tall (2.5.5, AAA) wherever the one screen has room for it (owner, 2026-12-09):
+ * every screen at least 500px tall. Shorter screens (landscape phones) keep the text's own height, which passes AA's
+ * 24px rule (2.5.8) through its spacing exception, so the stack still fits (ADR-0004). The chip is paper on the
+ * paper disc, so only the lines' spacing changes; the address gets the same height, so the three lines stay evenly
+ * spaced.
+ */
+@media (min-height: 500px) {
+  .paper-chip {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+  }
+}
+
 address {
   font-style: normal;
 }

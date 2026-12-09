@@ -2,9 +2,9 @@ import { MAX_LIGHT_RAYS_PULSES } from './LightRaysShaders'
 import { clampLightRaysValue, type LightRaysSettings } from './LightRaysSettings'
 
 // What moves the light rays between frames, from Vue Bits' Light Rays (see LICENSE.md in this folder): the clock, the
-// intro's opening, the aim that eases towards the pointer, the cursor's shadow and the click pulses. Under reduced
-// motion (a change from Vue Bits, which only slows the clock) the clock stops, the aim stays put and there's no shadow
-// or pulse, so the rays hold still.
+// intro's opening, the aim that eases towards the pointer, the cursor's shadow and the click pulses. Held still (under
+// reduced motion, a change from Vue Bits, which only slows the clock, or while paused) the clock stops, the aim eases
+// back to the centre and there's no shadow or pulse, so the rays settle and stay put.
 
 export interface LightRaysMotionState {
   pointer: { x: number; y: number; inside: boolean; seen: boolean }
@@ -49,8 +49,8 @@ const stepLightRaysPulses = (state: LightRaysMotionState, deltaSeconds: number) 
   })
 }
 
-const readAimTarget = (state: LightRaysMotionState, settings: LightRaysSettings, isReducedMotion: boolean) => {
-  const isFollowing = settings.follow && state.pointer.seen && !isReducedMotion
+const readAimTarget = (state: LightRaysMotionState, settings: LightRaysSettings, isHeldStill: boolean) => {
+  const isFollowing = settings.follow && state.pointer.seen && !isHeldStill
   return { x: isFollowing ? state.pointer.x : 0.5, y: isFollowing ? state.pointer.y : 0.5 }
 }
 
@@ -59,12 +59,12 @@ export const stepLightRaysMotion = (
   state: LightRaysMotionState,
   settings: LightRaysSettings,
   deltaSeconds: number,
-  isReducedMotion: boolean,
+  isHeldStill: boolean,
 ) => {
-  if (!isReducedMotion) state.time += deltaSeconds * settings.speed
+  if (!isHeldStill) state.time += deltaSeconds * settings.speed
   if (state.opening < 1) state.opening = Math.min(1, state.opening + deltaSeconds / 1.8)
 
-  const aimTarget = readAimTarget(state, settings, isReducedMotion)
+  const aimTarget = readAimTarget(state, settings, isHeldStill)
   const steer = 1 - Math.exp(-deltaSeconds / 0.2)
   state.aim.x += (aimTarget.x - state.aim.x) * steer
   state.aim.y += (aimTarget.y - state.aim.y) * steer
@@ -73,7 +73,7 @@ export const stepLightRaysMotion = (
   const glide = 1 - Math.exp(-deltaSeconds / 0.08)
   shade.x += (pointer.x - shade.x) * glide
   shade.y += (pointer.y - shade.y) * glide
-  const isShading = pointer.inside && settings.cursorShadow && !isReducedMotion
+  const isShading = pointer.inside && settings.cursorShadow && !isHeldStill
   const shadeTarget = isShading ? 1 : 0
   shade.presence += (shadeTarget - shade.presence) * (1 - Math.exp(-deltaSeconds / (isShading ? 0.25 : 0.5)))
 

@@ -172,12 +172,10 @@ screen. Three kinds:
   gets denser, so a dense stroke is solid Indigo.
 - **Text:** Indigo (`--text-colour`).
 - **Logo:** the h1 is the full-colour symbol (`CompanyFullColourSymbol.vue`) centred above "N2Shader" as text in
-  Tomorrow, in the logo's Black, laid out like the primary logo (owner, 2026-12-08). The h1 is a paper chip, out of
-  the blend, so the symbol keeps its colours (ADR-0009).
-- **Text over the ink** (difference blend, ADR-0009): the text is painted in `--text-colour-blended`, which is White
-  minus Indigo per channel (`#E2D5AD`), so it shows as exactly Indigo on bare paper. Over dense ink it shows as
-  `#CABA6E`, a muted khaki (8.5:1 on Indigo). A difference blend can only show the paper colour over the ink when the
-  ink is black, so with Indigo ink the text over it can't be White.
+  Tomorrow, in the logo's Black, laid out like the primary logo (owner, 2026-12-08). The h1 is a paper chip.
+- **Text never changes colour** (owner, 2026-12-09, ADR-0009): the description is plain Indigo on the paper disc,
+  14.8:1. The old difference blend, which inverted it over the ink, was removed after it failed on an iPhone and
+  showed the description as pale khaki.
 - **Paper disc** (owner, 2026-12-08): one White circle behind the whole content block, centred on the screen's
   top-left corner, its radius measured to the farthest visible content plus one stack gap, so it wraps tightly. It
   hides the ink under the logo, description and contacts, so all of them read on White (Indigo text 14.8:1, the logo in full colour). An Orange ring edges it (`--brand-orange`,

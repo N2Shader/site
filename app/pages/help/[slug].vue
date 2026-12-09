@@ -30,10 +30,11 @@ const { data: helpNavigation } = await useAsyncData(`help-navigation-${locale.va
   queryCollectionNavigation(helpCollectionName),
 )
 
-useSeoMeta({
-  title: () => `${helpEntry.value?.title} · ${siteConfig.name}`,
+// The same search and share tags as the other pages, so a shared help entry gets the card (audit, 2026-12-09).
+useSearchAndShareMeta({
+  readTitle: () => `${helpEntry.value?.title} · ${siteConfig.name}`,
   // Content fills `description` from the first paragraph; an entry with no body yet gets no meta description.
-  description: () => helpEntry.value?.description || undefined,
+  readDescription: () => helpEntry.value?.description || undefined,
 })
 </script>
 

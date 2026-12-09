@@ -41,3 +41,23 @@
 
 ### Name font
 **Answer:** Tomorrow (Recommended): the brand's title font, already self-hosted; close to the logo's drawn lettering but not identical.
+
+## Fix audit items 1, 2, 3, 6, 7, 8, 9, 11; close ticket 09; ignore the help entry's TODO images — 2026-12-09 21:00
+
+### Site domain
+**Answer:** n2shader.co.uk (asked to fix item 1 after the audit proposed switching SITE_URL to n2shader.co.uk)
+
+### Light rays motion (WCAG 2.2.2)
+**Answer:** Pause button
+
+### English meta description
+**Answer:** Shorter version: "N2Shader builds one-of-a-kind websites as digital art: immersive experiences that make customers feel something before they read a word."
+
+### Contact chip tap targets
+**Answer:** Where it fits: 44px targets on screens at least 500px tall; short landscape phones keep today's spacing
+
+### Content reveal on every load
+**Answer:** Fix it (play the full reveal once per session)
+
+### Ticket 09
+**Answer:** Close it; the owner tested it on Netlify

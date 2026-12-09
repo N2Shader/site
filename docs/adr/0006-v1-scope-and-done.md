@@ -8,6 +8,8 @@ v1 is one bilingual landing page: company name, logo (the favicon SVG, inline), 
 
 **Amended 2026-11-24:** the service request form's dark-mode switch (ADR-0011) keeps the visitor's light or dark choice in localStorage (`nuxt-color-mode`, written by @nuxtjs/color-mode). It's a display preference that only the browser reads and that identifies no one, so, like the stored analytics choice itself, it needs no consent. Note that color-mode writes the key on every page once the page is idle after hydration, including the landing page and help entries, as `system` until the visitor clicks the switch (Nuxt UI installs color-mode for the whole app); `system` means the device's setting is followed.
 
+**Amended 2026-12-09:** the landing page's content reveal plays once per visit (owner). The head script keeps a flag in sessionStorage (`n2shader-content-reveal-played`, `ContentRevealPendingScript.ts`) and skips the reveal on later loads in the same tab. Like the colour-mode key, it's a display flag that only the browser reads and that identifies no one, so it needs no consent.
+
 **Done when:** Lighthouse scores 100 in Performance, Accessibility, Best Practices and SEO on both `/` and `/es` (mobile profile); axe reports zero violations plus a keyboard and screen-reader smoke test; Google's Rich Results Test validates the JSON-LD; hreflang and the sitemap are error-free. Deployment and the real copy are tracked separately and aren't part of done. Accessibility is scored in the fallback state (reduced motion). While the scene runs, it scores 96, because axe misreads the difference blend. That 96 is accepted (ADR-0009, 2026-11-17).
 
 The design direction of the content layer is parked until the background scene is described.

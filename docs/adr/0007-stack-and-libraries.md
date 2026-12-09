@@ -5,7 +5,7 @@ Nuxt 4 + TypeScript + pnpm (the owner's usual stack). Libraries are limited to w
 | Need | Pick | Why |
 |------|------|-----|
 | Locales | `@nuxtjs/i18n` | Correct lang/hreflang/canonical tags (ADR-0002) |
-| Fonts | `@nuxt/fonts` | Self-hosted from n2shader.com: no visitor IPs sent to Google (GDPR), preload, metric fallbacks against layout shift. Since 2026-12-01 the files come from the `@fontsource/tomorrow` and `@fontsource/dm-sans` packages through its `npm` provider (design.md) |
+| Fonts | `@nuxt/fonts` | Self-hosted from n2shader.co.uk: no visitor IPs sent to Google (GDPR), preload, metric fallbacks against layout shift. Since 2026-12-01 the files come from the `@fontsource/tomorrow` and `@fontsource/dm-sans` packages through its `npm` provider (design.md) |
 | Sitemap / robots / JSON-LD | `@nuxtjs/sitemap`, `@nuxtjs/robots`, `nuxt-schema-org` (they share `nuxt-site-config`) | Only the pieces v1 uses; i18n-aware; typed schema.org helpers. We rejected the `@nuxtjs/seo` bundle because it adds og-image, link-checker and skew-protection that one page doesn't need |
 | llms.txt | `nuxt-llms` | Chosen over a static file at the owner's request. It's pre-1.0, so watch for breaking changes |
 | Share image | Static 1200×630 PNG per locale in `public/` | Designed once the background scene exists. We rejected `nuxt-og-image` as too heavy for one page |

@@ -4,7 +4,7 @@
 
 <template>
   <div class="flex flex-col gap-5">
-    <ServiceRequestFormTextAnswerField field-name="companyName" is-required />
+    <ServiceRequestFormTextAnswerField field-name="companyName" autocomplete="organization" is-required />
     <ServiceRequestFormTextAnswerField field-name="companyActivity" is-required />
     <ServiceRequestFormTextAnswerField field-name="existingSite" is-multiline />
   </div>

@@ -4,8 +4,7 @@
 const canvas = ref<HTMLCanvasElement | null>(null)
 const sceneState = useBackgroundScene(canvas)
 const isSceneShown = computed(() => sceneState.value === 'running' || sceneState.value === 'still')
-// The content layer reads the state from <html> to blend only over the running background scene (ADR-0009, base.css).
-// The prerendered HTML ships `pending`, so text starts as plain dark text.
+// The scene's state on <html>; the prerendered HTML ships `pending`.
 useHead({ htmlAttrs: { 'data-background-scene': sceneState } })
 </script>
 
@@ -36,7 +35,7 @@ useHead({ htmlAttrs: { 'data-background-scene': sceneState } })
   width: 100%;
   height: 100%;
   opacity: 0;
-  transition: opacity 600ms ease-out;
+  transition: opacity 600ms var(--ease-out-strong);
 }
 
 .background-scene__canvas--shown {

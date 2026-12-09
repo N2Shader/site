@@ -13,3 +13,9 @@ Most of the risk is now gone. Ink only moves in response to the visitor's own po
 ## The content reveal
 
 The content layer's entrance (GLOSSARY.md) plays once on load and lasts under two seconds, so 2.2.2 doesn't apply. Reduced-motion visitors skip it: the content shows at once.
+
+Since 2026-12-09 it plays once per visit: later loads in the same tab show the content at once (ADR-0006), and a press on the content jumps it to its end, like a focus does.
+
+## The service request form's light rays
+
+The form page's backdrop (on trial since 2026-11-27) is not covered by this decision. Its rays drift for as long as the page is open, beside the form, which targets AA. So it has a pause button (owner, 2026-12-09, after the audit flagged 2.2.2): `LightRaysPauseButton.vue` at the top left holds the rays still, as reduced motion does. It's hidden under reduced motion, where the rays already hold still, and under forced colours, where they're hidden. The choice lasts for the visit only.

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // The locale switch: a real link to the other locale (ADR-0002), shown as that locale's flag and two-letter code
-// ("EN", "ES") on a paper-coloured chip (`.paper-chip`, base.css). The chip stays out of the content layer's difference
-// blend (owner's choice, ADR-0009), so the flag keeps its true colours: plain dark text on paper over both paper and ink.
+// ("EN", "ES") on a paper-coloured chip (`.paper-chip`, base.css). Plain dark text on paper over both paper
+// and ink (ADR-0009), so the flag keeps its true colours.
 // The hidden part names the language and says what the link does, in the other locale's language (the link's `lang`),
 // since whoever follows it reads that language. The accessible name starts with the visible code (2.5.3).
 // The `<nav>`, named in the current locale, puts the link in a landmark, so no content sits outside one (axe `region`).

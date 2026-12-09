@@ -6,11 +6,12 @@ import { buildLightRaysSettings, LIGHT_RAYS_DEFAULT_PROPS, type LightRaysProps }
 // (https://vue-bits.dev/c/backgrounds/light-rays, licence in app/light-rays/LICENSE.md), fixed behind the page. White
 // rays in dark mode; in light mode Vue Bits' light mode, grey ink-like rays on the white background. It holds no
 // content and is aria-hidden. WebGL2 only runs in the browser, so the page mounts it inside <ClientOnly>; without
-// WebGL2 the canvas stays empty and the page looks as before. Under reduced motion the rays hold still, and under
-// forced colours they're hidden. `tuning` overrides any of Vue Bits' props.
+// WebGL2 the canvas stays empty and the page looks as before. Under reduced motion, or while the visitor has paused
+// them (LightRaysPauseButton.vue, useLightRaysPause), the rays hold still, and under forced colours they're hidden. `tuning` overrides any of Vue Bits' props.
 const props = defineProps<{ tuning?: LightRaysProps }>()
 
 const colorMode = useColorMode()
+const { isLightRaysPaused } = useLightRaysPause()
 const lightRaysSettings = computed(() =>
   buildLightRaysSettings({ ...LIGHT_RAYS_DEFAULT_PROPS, lightMode: colorMode.value !== 'dark', ...props.tuning }),
 )
@@ -30,6 +31,7 @@ const startLightRays = () => {
     canvas,
     readSettings: () => lightRaysSettings.value,
     playsIntro: !hasStartedBefore,
+    readIsPaused: () => isLightRaysPaused.value,
     onContextRestored: restartLightRays,
   })
   hasStartedBefore = true
@@ -45,7 +47,7 @@ const restartLightRays = () => {
   startLightRays()
 }
 
-watch(lightRaysSettings, () => lightRaysRenderer?.wake())
+watch([lightRaysSettings, isLightRaysPaused], () => lightRaysRenderer?.wake())
 onMounted(startLightRays)
 onBeforeUnmount(stopLightRays)
 </script>

@@ -2,7 +2,7 @@
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import { setup } from '@nuxt/test-utils/e2e'
-import { DESCRIPTIONS, SITE_URL } from './LandingPageFixtures'
+import { DESCRIPTIONS, META_DESCRIPTIONS, SITE_URL } from './LandingPageFixtures'
 import { fetchServerDocument } from './ServerDocument'
 
 // Builds and serves the app once, then reads the server HTML: what crawlers get (ADR-0001).
@@ -72,8 +72,8 @@ describe.each([
 })
 
 describe.each([
-  { route: '/', description: DESCRIPTIONS.en },
-  { route: '/es', description: DESCRIPTIONS.es },
+  { route: '/', description: META_DESCRIPTIONS.en },
+  { route: '/es', description: META_DESCRIPTIONS.es },
 ])('search result tags at $route (ADR-0003)', ({ route, description }) => {
   it('titles the page with the company name and describes it in its locale', async () => {
     const serverDocument = await fetchServerDocument(route)
@@ -100,14 +100,14 @@ describe.each([
   {
     route: '/',
     url: SITE_URL,
-    description: DESCRIPTIONS.en,
+    description: META_DESCRIPTIONS.en,
     image: `${SITE_URL}/share-image-en.png`,
     imageAlt: 'N2Shader logo and name, with the slogan: Every website is a one-of-a-kind piece of digital art.',
   },
   {
     route: '/es',
     url: `${SITE_URL}/es`,
-    description: DESCRIPTIONS.es,
+    description: META_DESCRIPTIONS.es,
     image: `${SITE_URL}/share-image-es.png`,
     imageAlt: 'Logotipo y nombre de N2Shader, con el lema: Cada sitio web es una obra de arte digital única.',
   },

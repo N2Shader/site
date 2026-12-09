@@ -69,8 +69,7 @@ const reopenAndFocusQuestion = () => {
    * On the Nuxt UI pages the banner takes Nuxt UI's elevated surface and strongest text, so it follows their light and
    * dark modes: #171717 on neutral-100 (17.2:1) and white on neutral-800 (15.1:1), both over AAA's 7:1. Those
    * variables exist only where the Nuxt UI CSS loads, so on the landing page, which has no dark mode, they're unset
-   * and the `.paper-chip` colours (base.css) stay. Overriding them here keeps `.paper-chip` on the element, which the
-   * landing page's blend rule needs to leave the banner out.
+   * and the `.paper-chip` colours (base.css) stay.
    */
   background-color: var(--ui-bg-elevated, var(--paper));
   color: var(--ui-text-highlighted, var(--text-colour));
@@ -78,8 +77,8 @@ const reopenAndFocusQuestion = () => {
   line-height: 1.4;
   /* Fades up into place when it first renders (ease-out, 200ms), so it doesn't pop in. */
   transition:
-    opacity 200ms cubic-bezier(0.23, 1, 0.32, 1),
-    transform 200ms cubic-bezier(0.23, 1, 0.32, 1);
+    opacity 200ms var(--ease-out-strong),
+    transform 200ms var(--ease-out-strong);
 }
 
 @starting-style {
@@ -92,7 +91,7 @@ const reopenAndFocusQuestion = () => {
 /* Reduced motion: the fade only, no movement. */
 @media (prefers-reduced-motion: reduce) {
   .analytics-consent {
-    transition: opacity 200ms cubic-bezier(0.23, 1, 0.32, 1);
+    transition: opacity 200ms var(--ease-out-strong);
   }
 
   @starting-style {

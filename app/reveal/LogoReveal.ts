@@ -6,8 +6,7 @@ import { ContentRevealSettings } from './ContentRevealSettings'
  * outlines with DrawSVG, from the centre outwards, and each one fills in as its outline closes, the outline fading as
  * it does. Then the company name, text in Tomorrow, wipes open from left to right, like the contact chips. The symbol
  * is filled artwork with no stroke, so the outline only exists while it draws: a stroke in the symbol's own glow, set
- * inline and dropped when the reveal's context reverts. The h1 is a paper chip, outside the blend, so these tweens
- * can't cut it off from the ink (ADR-0009). The parts are marked `data-logo-part` (CompanyFullColourSymbol.vue,
+ * inline and dropped when the reveal's context reverts. The parts are marked `data-logo-part` (CompanyFullColourSymbol.vue,
  * index.vue).
  */
 

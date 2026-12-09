@@ -7,7 +7,9 @@ const siteConfig = useSiteConfig()
 useSearchAndShareMeta({
   // The company name alone, the same in both locales (owner's choice, landing-page ticket 03).
   readTitle: () => siteConfig.name,
-  readDescription: () => t('landingPage.description'),
+  // A shorter text than the page's description, so search results don't cut it (owner, 2026-12-09); Spanish links to
+  // its description, which is already short enough.
+  readDescription: () => t('landingPage.metaDescription'),
 })
 useOrganizationSchema()
 // The parts the content reveal animates carry `data-content-reveal-part` (app/reveal/ContentReveal.ts).
@@ -17,7 +19,8 @@ const { paperDiscAttributes } = usePaperDiscRadius(landingContent)
 </script>
 
 <template>
-  <div class="landing-page" data-content-reveal-part="paper-disc" v-bind="paperDiscAttributes">
+  <div class="landing-page" v-bind="paperDiscAttributes">
+    <div class="landing-page__paper-disc" data-content-reveal-part="paper-disc" aria-hidden="true" />
     <main ref="landingContent" class="landing-page__content content-layer">
       <h1 class="landing-page__company-name paper-chip" data-content-reveal-part="logo">
         <CompanyFullColourSymbol />
@@ -32,7 +35,8 @@ const { paperDiscAttributes } = usePaperDiscRadius(landingContent)
 <style scoped>
 /*
  * Sized by the content block it holds, so the plain box below 768px can take its size. Positioned without a z-index,
- * so it makes no stacking context and the content's blend still sees the backdrop (ADR-0009).
+ * so the disc's own z-index places it in the root stacking context, over the scene. It sets the disc's radius
+ * (`--paper-disc-radius`, usePaperDiscRadius.ts), which the disc inherits.
  */
 .landing-page {
   position: relative;
@@ -48,18 +52,17 @@ const { paperDiscAttributes } = usePaperDiscRadius(landingContent)
  * White and on Indigo are approved pairs for borders (design.md). It reaches back over the safe-area insets to the
  * real corner, where the radius is measured from. z-index -1 puts it in the root stacking context after the
  * background scene (also -1, earlier in the DOM), so it covers the ink and sits under the content. Pointer events
- * pass through to the brush.
+ * pass through to the brush. A real element rather than a ::before, so the content reveal can scale it directly
+ * (ContentReveal.ts) instead of through a variable that would restyle the whole content block every frame.
  */
-.landing-page::before {
-  content: '';
+.landing-page__paper-disc {
   position: absolute;
   top: calc(-1 * env(safe-area-inset-top, 0px));
   left: calc(-1 * env(safe-area-inset-left, 0px));
   z-index: -1;
   width: var(--paper-disc-radius);
   height: var(--paper-disc-radius);
-  /* The content reveal's intro grows it from the corner (ContentReveal.ts); at rest it's full size. */
-  transform: scale(var(--paper-disc-grow, 1));
+  /* The content reveal's intro grows it from the corner (ContentReveal.ts). */
   transform-origin: 0 0;
   border: 0 solid var(--brand-orange);
   border-right-width: var(--paper-disc-ring-width);
@@ -70,7 +73,7 @@ const { paperDiscAttributes } = usePaperDiscRadius(landingContent)
 }
 
 @media (min-width: 768px) {
-  .landing-page:not([data-paper-disc-measured])::before {
+  .landing-page:not([data-paper-disc-measured]) .landing-page__paper-disc {
     display: none;
   }
 }
@@ -81,7 +84,7 @@ const { paperDiscAttributes } = usePaperDiscRadius(landingContent)
  * Its right border sits just past the screen's edge, where the one-screen lock hides it.
  */
 @media (max-width: 767.98px) {
-  .landing-page::before {
+  .landing-page__paper-disc {
     width: calc(100vw + var(--paper-disc-ring-width));
     height: calc(100% + env(safe-area-inset-top, 0px) + var(--paper-disc-ring-width));
     border-bottom-right-radius: 0;
@@ -104,9 +107,8 @@ const { paperDiscAttributes } = usePaperDiscRadius(landingContent)
 /*
  * The heading: the full-colour symbol centred above the company name as text in Tomorrow, laid out like the primary
  * logo (owner, 2026-12-08). The proportions follow the primary logo artwork: the symbol takes about 69% of the
- * heading's height, the name's letters about 23%. The name is in the logo's Black. The heading is a paper chip, so it
- * stays out of the difference blend and keeps its colours (ADR-0009); on the paper disc it needs no plate, so the
- * chip's padding goes.
+ * heading's height, the name's letters about 23%. The name is in the logo's Black. The heading is a paper chip; on the
+ * paper disc it needs no plate, so the chip's padding goes.
  */
 .landing-page__company-name {
   --company-symbol-size: calc(var(--masthead-height) * 0.69);

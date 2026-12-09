@@ -1,7 +1,7 @@
 import { existsSync, readdirSync } from 'node:fs'
 import EnglishMessages from './i18n/locales/en.json'
 
-const SITE_URL = 'https://n2shader.com'
+const SITE_URL = 'https://n2shader.co.uk'
 
 // ADR-0010: nothing links to the help entries yet, so the prerender crawler can't find them. Every Markdown file in
 // content/help/<locale>/ becomes a route; Spanish waits until app/pages/help/[slug].vue allows `es`.

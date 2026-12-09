@@ -7,12 +7,14 @@ import type { FieldName } from '~/service-request-form/ServiceRequestSteps'
 // and is read with the field (aria-describedby). The asterisk from `required` is only visual, so the control also gets
 // `aria-required`; there's no native `required`, because errors show only on Next. A shown error goes under the
 // control, and UFormField sets `aria-invalid` and adds the error to the control's `aria-describedby`.
+// `autocomplete` names what an answer about the visitor holds, so browsers can fill it in (WCAG 1.3.5).
 type TextFieldName = Exclude<FieldName, 'projectType' | 'editability' | 'logo'>
 
 const props = defineProps<{
   fieldName: TextFieldName
   isMultiline?: boolean
   isRequired?: boolean
+  autocomplete?: string
 }>()
 
 const answers = injectServiceRequestAnswers()
@@ -34,6 +36,7 @@ const shownErrorMessage = useShownAnswerErrorMessage(props.fieldName)
       :name="fieldName"
       :placeholder="readOptionalFieldCopy(fieldName, 'placeholder')"
       :aria-required="isRequired ? 'true' : undefined"
+      :autocomplete="autocomplete"
       autoresize
       :maxrows="12"
       class="w-full"
@@ -44,6 +47,7 @@ const shownErrorMessage = useShownAnswerErrorMessage(props.fieldName)
       :name="fieldName"
       :placeholder="readOptionalFieldCopy(fieldName, 'placeholder')"
       :aria-required="isRequired ? 'true' : undefined"
+      :autocomplete="autocomplete"
       class="w-full"
     />
   </UFormField>

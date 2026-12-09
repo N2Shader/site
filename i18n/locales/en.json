@@ -1,8 +1,8 @@
 {
   "landingPage": {
-    "logoLabel": "N2Shader logo",
     "slogan": "Every website is a one-of-a-kind piece of digital art.",
-    "description": "At N2Shader, every website is a one-of-a-kind piece of digital art. We build immersive experiences that make customers feel something before they read a single word, because that is what they remember."
+    "description": "At N2Shader, every website is a one-of-a-kind piece of digital art. We build immersive experiences that make customers feel something before they read a single word, because that is what they remember.",
+    "metaDescription": "N2Shader builds one-of-a-kind websites as digital art: immersive experiences that make customers feel something before they read a word."
   },
   "shareImage": {
     "alt": "N2Shader logo and name, with the slogan: @:landingPage.slogan"
@@ -24,6 +24,10 @@
   "darkModeSwitch": {
     "switchToDark": "Switch to dark mode",
     "switchToLight": "Switch to light mode"
+  },
+  "lightRaysPauseButton": {
+    "pause": "Pause the background animation",
+    "play": "Play the background animation"
   },
   "helpEntry": {
     "navigationLabel": "Help entries"

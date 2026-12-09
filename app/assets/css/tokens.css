@@ -22,24 +22,6 @@
   --brand-black: #1b1b1b;
   /* The ring's width: 2px on phones, up to 4px on large screens. */
   --paper-disc-ring-width: clamp(2px, 0.25 * var(--fit-unit), 4px);
-  /*
-   * Text colour while the content layer blends over the running background scene (ADR-0009): --paper minus
-   * --text-colour per channel, so under the difference blend it shows as exactly --text-colour on --paper, and as
-   * #caba6e, a muted khaki, on solid ink (8.5:1). Recompute it if either colour changes.
-   */
-  --text-colour-blended: #e2d5ad;
-  /*
-   * Black under a difference blend leaves the backdrop unchanged, so blended text in this colour shows as the paper
-   * on paper (and as the ink on ink): the start of the description's fill in the content reveal (base.css). It's
-   * the background showing through, never a text colour, so it stays pure black.
-   */
-  --paper-blended: #000;
-  /*
-   * Selected text in the blend (base.css): a --text-colour-blended highlight under --text-colour text, which shows on
-   * paper as a --text-colour highlight under #e2d5ad text (11.3:1), and over solid ink as near-black text under a
-   * #caba6e highlight.
-   */
-  --selection-text-colour-blended: var(--text-colour);
 
   /*
    * The brand fonts (design.md, owner 2026-12-01), on the whole site: DM Sans for text, Tomorrow for headings (the
@@ -74,16 +56,24 @@
   --space-edge: clamp(0.75rem, 3 * var(--fit-unit), 3.5rem);
   --space-stack: clamp(0.375rem, 1.5 * var(--fit-unit), 1.75rem);
 
+  /*
+   * The site's one ease-out for UI motion (things entering or settling): fast at first, then settling. The consent
+   * banner, the form's step change and the scene's fade-in use it (audit, 2026-12-09). The GSAP reveal keeps GSAP's
+   * own eases (ContentRevealSettings.ts), and the description's CSS rise matches them. Not `--ease-out`: Tailwind
+   * defines that on the Nuxt UI pages, and this unlayered token would override it there.
+   */
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+
   --focus-ring-width: 3px;
   --focus-ring-offset: 3px;
   /*
-   * Paper-coloured edge outside the focus ring over the running scene (base.css). The ring always sits on paper colour
-   * (14.8:1); the edge against the ink is what keeps the indicator visible: about 3.5:1 on mid-grey, more on black.
+   * Paper-coloured edge outside the focus ring of a focused chip link (base.css), so the ring keeps a paper edge
+   * wherever the chip sits.
    */
   --focus-ring-paper-edge: 2px;
   /*
-   * The focused link's paper-coloured plate (base.css): fills the gap between text and ring and shows past the ring by
-   * the paper edge. The shadow paints under the outline.
+   * A focused chip link's paper-coloured plate (base.css `a.paper-chip:focus-visible`): fills the gap between text and
+   * ring and shows past the ring by the paper edge. The shadow paints under the outline.
    */
   --focus-plate-shadow: 0 0 0 calc(var(--focus-ring-offset) + var(--focus-ring-width) + var(--focus-ring-paper-edge))
     var(--paper);

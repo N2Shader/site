@@ -9,7 +9,8 @@ interface LightRaysPointerOptions {
   container: HTMLElement
   motionState: LightRaysMotionState
   readSettings: () => LightRaysSettings
-  isReducedMotion: boolean
+  // Reduced motion or paused: no click pulses then.
+  readIsHeldStill: () => boolean
   onPointerChange: () => void
 }
 
@@ -27,7 +28,7 @@ const locatePointerInContainer = (container: HTMLElement, event: PointerEvent) =
 }
 
 export const listenForLightRaysPointer = (options: LightRaysPointerOptions) => {
-  const { container, motionState, readSettings, isReducedMotion, onPointerChange } = options
+  const { container, motionState, readSettings, readIsHeldStill, onPointerChange } = options
   const { pointer, shade } = motionState
 
   const onPointerMove = (event: PointerEvent) => {
@@ -40,7 +41,7 @@ export const listenForLightRaysPointer = (options: LightRaysPointerOptions) => {
     onPointerChange()
   }
   const onPointerDown = (event: PointerEvent) => {
-    if (!locatePointerInContainer(container, event).inside || !readSettings().clickPulse || isReducedMotion) return
+    if (!locatePointerInContainer(container, event).inside || !readSettings().clickPulse || readIsHeldStill()) return
     addLightRaysPulse(motionState)
     onPointerChange()
   }

@@ -170,8 +170,7 @@ onMounted(() => changeStepWithoutTransition(restoreSavedServiceRequest))
  * The 1.5rem move is a nudge, not a full-width carousel, so the fade does most of the work.
  */
 .step-viewport {
-  --step-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  transition: height 150ms var(--step-ease-out);
+  transition: height 150ms var(--ease-out-strong);
 }
 
 /*
@@ -185,15 +184,15 @@ onMounted(() => changeStepWithoutTransition(restoreSavedServiceRequest))
 .step-forward-leave-active,
 .step-backward-leave-active {
   transition:
-    transform 100ms var(--step-ease-out),
-    opacity 100ms var(--step-ease-out);
+    transform 100ms var(--ease-out-strong),
+    opacity 100ms var(--ease-out-strong);
 }
 
 .step-forward-enter-active,
 .step-backward-enter-active {
   transition:
-    transform 150ms var(--step-ease-out),
-    opacity 150ms var(--step-ease-out);
+    transform 150ms var(--ease-out-strong),
+    opacity 150ms var(--ease-out-strong);
 }
 
 .step-forward-leave-to,

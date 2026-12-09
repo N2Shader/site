@@ -1,8 +1,8 @@
 {
   "landingPage": {
-    "logoLabel": "Logotipo de N2Shader",
     "slogan": "Cada sitio web es una obra de arte digital única.",
-    "description": "En N2Shader, cada sitio web es una obra de arte digital única. Creamos experiencias inmersivas que tus usuarios no olvidarán."
+    "description": "En N2Shader, cada sitio web es una obra de arte digital única. Creamos experiencias inmersivas que tus usuarios no olvidarán.",
+    "metaDescription": "@:landingPage.description"
   },
   "shareImage": {
     "alt": "Logotipo y nombre de N2Shader, con el lema: @:landingPage.slogan"

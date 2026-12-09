@@ -5,7 +5,7 @@
  * one `@layer site-base` block per group below; put any new element rule in one too. On the landing page and the help
  * entries nothing else is layered except Nuxt UI's colour variables, so they apply as before: the components' scoped
  * rules beat them either way. On the service request form, Tailwind's layers (base, components, utilities) come after
- * `site-base`, so Nuxt UI wins there. The class and attribute rules (one-screen lock, blend, paper chip, content
+ * `site-base`, so Nuxt UI wins there. The class and attribute rules (one-screen lock, paper chip, content
  * reveal) stay unlayered.
  */
 @layer site-base {
@@ -89,62 +89,15 @@ html.one-screen-page body {
 }
 
 /*
- * The content layer inverts over the ink (ADR-0009): dark on paper, light on ink. Only while the scene is running;
- * pending, still frame (reduced motion), failed and forced colours keep plain dark text. Give `.content-layer` to each
- * top-level content block (the main stack), never to a wrapper of the background scene. The locale switch stays out:
- * it's a paper-coloured chip, so its colour flag isn't inverted (ADR-0009). The scene
- * must stay in the root stacking context, so the blend has the ink to blend with.
- *
- * The blend sits on every element of the content layer that holds no link, never on a group that does (`<main>`, the
- * contact list): a child can't escape its parent's blend, so a focused link inside a blended group couldn't leave it
- * (ticket 16). The white text goes with the blend, so text in an unblended group stays plain dark, never white on
- * paper. Inside the content layer, nothing that holds a link may become a stacking context (opacity, transform,
- * filter, isolation, `position: fixed/sticky`, a positioned `z-index`), or the links' blend loses the ink.
- * Where `:has()` isn't supported, the rule drops and the text stays plain dark.
- * A `.paper-chip` (below), everything in it and every group around it stay out of the blend, for the same reason.
+ * The landing page's text never changes colour (owner, 2026-12-09, ADR-0009): it's always plain --text-colour on the
+ * paper disc, which covers the ink under the whole content block (index.vue). The difference blend it used to invert
+ * over the ink with is gone: the disc made it pointless, and where a browser didn't composite it (seen on an iPhone),
+ * the description showed in the raw blend colour, a pale khaki on paper.
  */
-@media not (forced-colors: active) {
-  /* The state values come from BackgroundSceneState (app/composables/useBackgroundScene.ts). */
-  html[data-background-scene='running'] :is(.content-layer, .content-layer *):not(:has(a, .paper-chip), .paper-chip, .paper-chip *) {
-    color: var(--text-colour-blended);
-    mix-blend-mode: difference;
-  }
-
-  /*
-   * The description in the content reveal, in the blend: it fills from --paper-blended (shows as the paper) to the
-   * blended text colour. Same specificity as the blend rule above, so it must stay after it.
-   */
-  html[data-background-scene='running'] .content-layer [data-content-reveal-part='description'] {
-    color: color-mix(in srgb, var(--text-colour-blended) calc(var(--reveal-fill) * 100%), var(--paper-blended));
-  }
-
-  /*
-   * Selected text in the blend: the highlight is painted inside the blended element, so it's inverted too. The
-   * blended text colour under the text colour inverts on paper to a text-colour highlight under light text, like the
-   * unblended selection below (tokens.css).
-   */
-  html[data-background-scene='running'] :is(.content-layer, .content-layer *):not(:has(a, .paper-chip), .paper-chip, .paper-chip *)::selection {
-    background-color: var(--text-colour-blended);
-    color: var(--selection-text-colour-blended);
-  }
-
-  /*
-   * A focused link leaves the blend and sits on a paper-coloured plate with plain dark text, inside a dark ring with a
-   * paper-coloured edge, so the text and the ring stay readable over paper, black ink and mid-grey ink (ADR-0009,
-   * ticket 16). The shadow paints under the outline: it fills the gap between text and ring and shows past the ring.
-   */
-  html[data-background-scene='running'] a:is(.content-layer, .content-layer *):focus-visible {
-    mix-blend-mode: normal;
-    color: var(--text-colour);
-    background-color: var(--paper);
-    box-shadow: var(--focus-plate-shadow);
-  }
-}
 
 /*
  * A paper-coloured chip with plain dark text (14.8:1) that never inverts over the ink: the locale switch, each
  * contact detail and the consent banner (owner's choice, ADR-0009). On bare paper it doesn't show; over the ink it's a small light box.
- * The chip must not hold a blended element: the blend inside it would only see the chip, not the ink.
  */
 .paper-chip {
   padding: 0.15em 0.5em;
@@ -160,7 +113,7 @@ a.paper-chip:focus-visible {
 
 /*
  * Selected text on the landing page: the page's own colours swapped (paper-coloured text on a dark highlight, 14.8:1)
- * instead of the browser's tinted highlight, which the difference blend turned into low-contrast colours. Every other
+ * instead of the browser's tinted highlight (kept since the old difference blend, ADR-0009). Every other
  * page (the Nuxt UI pages, the error page) keeps the browser's own highlight (owner, 2026-11-27): there the dark
  * highlight vanished on dark mode's background. Forced colours keep the system's Highlight colours.
  */
@@ -175,8 +128,7 @@ a.paper-chip:focus-visible {
 
 /*
  * The content reveal's GSAP parts (the logo, the contact chips, the locale switch) stay hidden from the first paint
- * until the reveal takes over (app/reveal/). The opacity only lasts while nothing shows, so it never cuts a blended
- * element off from the ink (ADR-0009). Without JavaScript, or with reduced motion, the attribute is never set and the
+ * until the reveal takes over (app/reveal/). Without JavaScript, or with reduced motion, the attribute is never set and the
  * content shows at once.
  */
 html[data-content-reveal='pending'] :is(
@@ -189,7 +141,7 @@ html[data-content-reveal='pending'] :is(
 
 /* The paper disc (index.vue) starts at nothing, so the reveal's intro can grow it from the corner. */
 html[data-content-reveal='pending'] [data-content-reveal-part='paper-disc'] {
-  --paper-disc-grow: 0;
+  transform: scale(0);
 }
 
 /*
@@ -199,8 +151,7 @@ html[data-content-reveal='pending'] [data-content-reveal-part='paper-disc'] {
  * end. Its rise waits, paused, while the reveal is pending, then starts 0.95s after the reveal does: once the paper
  * disc's 0.8s intro is over, plus the 0.15s it always trailed the logo by (ContentRevealSettings.ts). If the pending
  * state times out instead, the head script drops the attribute and the description simply shows. Only the fill and a
- * transform move, on the blended paragraph itself (it holds no link), and `backwards` drops both once it ends
- * (ADR-0009). The head script (ContentRevealPendingScript.ts) sets the attribute, never under reduced motion, and
+ * transform move, on the paragraph itself, and `backwards` drops both once it ends. The head script (ContentRevealPendingScript.ts) sets the attribute, never under reduced motion, and
  * drops it when this ends.
  */
 @keyframes content-reveal-description-rise {
@@ -230,7 +181,7 @@ html[data-content-reveal='pending'][data-content-reveal-playing] [data-content-r
   initial-value: 1;
 }
 
-/* The description, filling; the blended version is in the blend rules above. */
+/* The description, filling from the paper colour to the text colour. */
 [data-content-reveal-part='description'] {
   color: color-mix(in srgb, var(--text-colour) calc(var(--reveal-fill) * 100%), var(--paper));
 }

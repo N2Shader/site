@@ -35,10 +35,14 @@ const isServiceRequestSent = ref(false)
     </ClientOnly>
     <main class="grid min-h-svh place-items-center px-4 py-[calc(max(1rem,env(safe-area-inset-top))+3.75rem)]">
       <!--
-        First in the tab order, at the top right: the reading order follows the visual one. The top padding (its
-        offset, its 2.75rem height and a 1rem gap) keeps the card below it on a phone, where a long step starts at
-        the top. The bottom padding matches it, so the card sits at the viewport's exact vertical centre.
+        First in the tab order: the light rays' pause button at the top left, then the dark-mode switch at the top
+        right, so the reading order follows the visual one. The top padding (their offset, their 2.75rem height and a
+        1rem gap) keeps the card below them on a phone, where a long step starts at the top. The bottom padding
+        matches it, so the card sits at the viewport's exact vertical centre.
       -->
+      <LightRaysPauseButton
+        class="absolute start-[max(1rem,env(safe-area-inset-left))] top-[max(1rem,env(safe-area-inset-top))]"
+      />
       <DarkModeSwitch
         class="absolute end-[max(1rem,env(safe-area-inset-right))] top-[max(1rem,env(safe-area-inset-top))]"
       />
