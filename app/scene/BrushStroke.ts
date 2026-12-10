@@ -41,6 +41,8 @@ export const createBrushStroke = (initialShortSide: number) => {
   let load = 1
   /** The current line width; `null` until the stroke's first dab, which starts at its own speed's width. */
   let width: number | null = null
+  /** A width held whatever the speed (the ink icons' line), or `null` to follow the speed. */
+  let steadyWidth: number | null = null
   let lastPoint: BrushPoint | null = null
   let pendingPoint: BrushPoint | null = null
 
@@ -63,8 +65,8 @@ export const createBrushStroke = (initialShortSide: number) => {
       return null
     }
     const speedShare = clampUnit(speed / thinnestSpeed)
-    const targetWidth = measureWidthForSpeed(speedShare)
-    width = width === null ? targetWidth : easeWidth(width, targetWidth, frameSeconds)
+    const targetWidth = steadyWidth ?? measureWidthForSpeed(speedShare)
+    width = width === null || steadyWidth !== null ? targetWidth : easeWidth(width, targetWidth, frameSeconds)
     const loadBefore = load
     load = clampUnit(load - drainForTravel(travelled, speedShare))
     return {
@@ -94,6 +96,10 @@ export const createBrushStroke = (initialShortSide: number) => {
       pendingPoint = point
     },
     lift: endStroke,
+    /** Holds the line at `widthShare` of the full brush whatever the speed, or follows the speed again with `null`. */
+    useSteadyWidth: (widthShare: number | null) => {
+      steadyWidth = widthShare
+    },
     /** Fresh paper: the stroke ends and the brush is full again. */
     resetForFreshPaper: (nextShortSide: number) => {
       shortSide = nextShortSide

@@ -119,6 +119,7 @@ export const loadThreeScene = async (canvas: HTMLCanvasElement, viewport: SceneV
     useQualityTier,
     moveBrush: brush.moveTo,
     liftBrush: brush.lift,
+    useSteadyBrushWidth: brush.useSteadyWidth,
     dispose: () => {
       stopLoop()
       simulation.dispose()

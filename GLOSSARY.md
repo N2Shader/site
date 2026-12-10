@@ -78,6 +78,10 @@ _Avoid_: Cursor, pen, stroke tool
 The single random brush stroke that paints itself once when the page loads, to show that the paper can be painted.
 _Avoid_: Intro animation, demo stroke, hint
 
+**Ink icon**:
+A Lucide line icon the brush draws by itself every few seconds, somewhere the paper disc doesn't cover, with a thinner steady line than the visitor's brush. Decorative, like the rest of the background scene: never content.
+_Avoid_: Doodle, stamp, sticker, prototype icon
+
 ## Company
 
 **Company name**:

@@ -1,6 +1,7 @@
 import { listenForBrushPointer } from './BrushPointer'
 import type { BrushPoint } from './BrushPointer'
-import type { IntroStrokePlayer, SceneAdapter, SceneTuning } from './SceneAdapter'
+import { createInkIconRunner } from './InkIconRunner'
+import type { InkIconStarter, IntroStrokePlayer, SceneAdapter, SceneTuning } from './SceneAdapter'
 import { SceneSettings } from './SceneSettings'
 import { measureSceneViewport } from './SceneViewport'
 import type { SceneViewport } from './SceneViewport'
@@ -18,6 +19,8 @@ export type SceneControllerOptions = {
   pageVisibility: PageVisibility
   loadScene: (viewport: SceneViewport) => Promise<SceneAdapter>
   playIntroStroke: IntroStrokePlayer
+  /** Draws the ink icons while the moving scene runs. Left out, the scene draws none. */
+  startInkIcons?: InkIconStarter
   onStateChange: (state: SceneState) => void
 }
 
@@ -30,7 +33,8 @@ const readViewport = (target: Window) => measureSceneViewport({
 /**
  * Runs the background scene: loads it, picks the moving scene or the still frame from the
  * visitor's motion setting, and follows that setting while the page is open. While the moving scene runs, its frame
- * loop sleeps when the paper is clean and the brush is idle, and while the tab is hidden.
+ * loop sleeps when the paper is clean and the brush is idle, and while the tab is hidden, and the ink icons draw
+ * themselves every few seconds (ADR-0005).
  */
 export const createSceneController = ({
   target,
@@ -38,6 +42,7 @@ export const createSceneController = ({
   pageVisibility,
   loadScene,
   playIntroStroke,
+  startInkIcons,
   onStateChange,
 }: SceneControllerOptions) => {
   let adapter: SceneAdapter | null = null
@@ -45,6 +50,7 @@ export const createSceneController = ({
   let stopIntro: (() => void) | null = null
   let hasPlayedIntro = false
   let isLoopAwake = false
+  const inkIcons = createInkIconRunner(startInkIcons)
   let resizeTimer: ReturnType<typeof setTimeout> | undefined
   let disposed = false
 
@@ -90,20 +96,27 @@ export const createSceneController = ({
   const moveVisitorBrush = (scene: SceneAdapter) => {
     const moveBrush = moveBrushWakingLoop(scene)
     return (point: BrushPoint) => {
+      if (inkIcons.isBrushHeld()) return
       stopIntroEarly(scene)
       moveBrush(point)
     }
   }
 
   const liftVisitorBrush = (scene: SceneAdapter) => () => {
+    if (inkIcons.isBrushHeld()) return
     stopIntroEarly(scene)
     scene.liftBrush()
   }
+
+  /** An ink icon that takes the brush ends the intro stroke, as the visitor's pointer does. */
+  const runInkIcons = (scene: SceneAdapter) =>
+    inkIcons.run(scene, { moveBrush: moveBrushWakingLoop(scene), onHold: () => stopIntroEarly(scene) })
 
   const runMovingScene = (scene: SceneAdapter) => {
     stopBrushPointer = listenForBrushPointer(target, moveVisitorBrush(scene), liftVisitorBrush(scene))
     wakeLoop(scene)
     playIntroOnce(scene)
+    runInkIcons(scene)
     onStateChange('running')
   }
 
@@ -113,6 +126,7 @@ export const createSceneController = ({
   const stopRunning = (scene: SceneAdapter) => {
     if (!stopBrushPointer) return
     stopIntroEarly(scene)
+    inkIcons.stop()
     stopBrushPointer()
     stopBrushPointer = null
     sleepLoop(scene)
@@ -138,10 +152,13 @@ export const createSceneController = ({
 
   const rebuildAtViewportSize = () => {
     if (!adapter) return
-    // The resize clears the paper, and the intro's path was laid out for the old size.
+    // The resize clears the paper, and the intro's path and an icon's lines were laid out for the old size.
     stopIntroEarly(adapter)
+    const hadInkIcons = inkIcons.isRunning()
+    inkIcons.stop()
     adapter.resize(readViewport(target))
     redrawScene(adapter)
+    if (hadInkIcons) runInkIcons(adapter)
   }
 
   /** Runs a tuning change on the loaded scene, then redraws. A change that wipes the ink stops the intro stroke first. */

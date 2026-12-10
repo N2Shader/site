@@ -103,6 +103,30 @@ export const SceneSettings = {
     ease: 'power1.inOut',
   },
 
+  /** The Lucide icons the brush draws by itself every few seconds (ink icons, owner 2026-12-10). */
+  inkIcons: {
+    /** Icon size as a share of the screen's short side. */
+    sizeOfShortSide: 0.26,
+    /**
+     * The icon's line width as a share of the full brush width, held steady whatever the speed. Half the width the
+     * prototype drew at; the visitor's brush keeps its own width.
+     */
+    lineWidthShare: 0.18,
+    /** Brush speed along the icon's lines, in short sides per second. */
+    drawSpeed: 0.8,
+    /** Random wait between the end of one icon and the start of the next, in seconds. */
+    minGapSeconds: 2.5,
+    maxGapSeconds: 5,
+    /** Most an icon tilts either way, in radians (about 8°), so it reads hand-drawn. */
+    maxTurn: 0.14,
+    /** The brush rests this long before each line of an icon, then this long after landing before it moves. */
+    liftPauseSeconds: 0.07,
+    landPauseSeconds: 0.03,
+    /** Random spots tried for a free place, and how many recent icons a new one keeps clear of. */
+    placementTries: 40,
+    rememberedIcons: 4,
+  },
+
   flow: {
     /** Vorticity confinement strength: keeps small swirls alive. */
     vorticity: 18,

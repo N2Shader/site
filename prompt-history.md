@@ -361,3 +361,9 @@
 1. The description text shows very wrong (pale) on a phone, I guess because the person has light mode; this text should never change.
 2. /audit-all (accessibility, best-practices, seo, gsap-performance, web-quality-audit, review-animations, find-animation-opportunities, improve-animations, code-review; one combined report)
 3. Fix 1, 2, 3, 6, 7, 8, 9, 11 (for Pause I guess you mean when reduce-motion right?). Close 4, I tested ticket 09. Ignore 5.
+
+## Drawing text and icons with the ink brush (question) — 2026-12-10 21:38
+
+1. How difficult would it be to randomly draw text and icons on the landing page paper shader?
+2. let's make the prototype with lucide, choose some random icons that barely make sense accessibility, AI, Design, etc
+3. Actually it looks pretty cool! Let's remove the accessibility icons, they don't match. I like the variant C so let's choose that one by default (remove the other ones). I accept the risk. We can add some from shapes, coding and development, security. Let's reduce the drawing line by half (only the one we're animating, not the one the user controls).

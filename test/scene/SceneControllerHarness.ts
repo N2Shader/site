@@ -11,6 +11,7 @@ export const createFakeAdapter = (): SceneAdapter => ({
   stopLoop: vi.fn(),
   moveBrush: vi.fn(),
   liftBrush: vi.fn(),
+  useSteadyBrushWidth: vi.fn(),
   applyTunedSettings: vi.fn(),
   clearInk: vi.fn(),
   useQualityTier: vi.fn(),

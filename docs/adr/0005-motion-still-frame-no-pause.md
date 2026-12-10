@@ -10,6 +10,10 @@ Visitors with `prefers-reduced-motion` get a still frame: clean paper, no ink, n
 
 Most of the risk is now gone. Ink only moves in response to the visitor's own pointer. The intro stroke lasts under five seconds. The sheet then dries, fades and the loop sleeps. The remaining motion is ink bleeding and fading after the visitor paints, which is motion caused by an interaction (2.3.3, AAA), and reduced-motion visitors don't get it. A pause control is still the fix if an audit disagrees.
 
+## The ink icons (2026-12-10)
+
+The brush now draws an ink icon (GLOSSARY.md) by itself every few seconds, for as long as the page is open (ADR-0008). That is motion that starts on its own, runs longer than five seconds and sits beside the content, so the 2.2.2 risk the section above had mostly removed is back. The owner accepted it (2026-12-10): still no pause button. Reduced-motion visitors get no icons, since they get no moving scene at all. A pause control, or a cap on how many icons a visit draws, is the fix if an audit disagrees.
+
 ## The content reveal
 
 The content layer's entrance (GLOSSARY.md) plays once on load and lasts under two seconds, so 2.2.2 doesn't apply. Reduced-motion visitors skip it: the content shows at once.

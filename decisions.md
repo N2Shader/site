@@ -61,3 +61,20 @@
 
 ### Ticket 09
 **Answer:** Close it; the owner tested it on Netlify
+
+## Icon drawing prototype: drop accessibility icons, keep variant C, accept the risk, thinner icon line — 2026-12-10 22:10
+
+### Icon drawing variant
+**Answer:** Variant C (ambient: an icon every few seconds in a free spot); remove variants A and B.
+
+### Ambient motion (WCAG 2.2.2)
+**Answer:** Accept the risk (no pause control for the ambient icons).
+
+### Icon set
+**Answer:** Remove the accessibility icons (they don't match); add icons from shapes, coding and development, and security.
+
+### Icon line width
+**Answer:** Half the current width, for the drawn icons only; the visitor's brush stays as it is.
+
+### Ship the ambient icons
+**Answer:** Real scene now (Recommended): ambient icons become part of the real scene in production; the switcher bar, the prototype folder and variants A/B are removed; ADR-0005 records the accepted 2.2.2 risk; reduced motion still shows a still frame with no icons.
