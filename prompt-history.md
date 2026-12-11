@@ -367,3 +367,9 @@
 1. How difficult would it be to randomly draw text and icons on the landing page paper shader?
 2. let's make the prototype with lucide, choose some random icons that barely make sense accessibility, AI, Design, etc
 3. Actually it looks pretty cool! Let's remove the accessibility icons, they don't match. I like the variant C so let's choose that one by default (remove the other ones). I accept the risk. We can add some from shapes, coding and development, security. Let's reduce the drawing line by half (only the one we're animating, not the one the user controls).
+
+## Ink icon brush, intro stroke removal and right-click eraser — 2026-12-11 12:00
+
+1. I think we can remove the initial random paint is not necessary anymore since we got the shapes. Also I want to be able to draw when an icon is being drawed. If I move my cursor I should be able to continue drawing
+2. I want that with the right click we can erase the ink
+3. I don't think is working. it opens the context menu all the time.. is useless

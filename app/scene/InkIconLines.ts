@@ -20,6 +20,24 @@ const distanceBetween = (from: BrushPoint, to: BrushPoint) => Math.hypot(to.x - 
 export const measureInkIconLineLength = (line: InkIconLine) =>
   line.slice(1).reduce((sum, point, index) => sum + distanceBetween(line[index]!, point), 0)
 
+/** The value `share` (0–1) of the way from `from` to `to`. */
+const lerpBetween = (from: number, to: number, share: number) => from + (to - from) * share
+
+/** Which of `count` samples `progress` (0–1) falls after, and how far it is towards the next one. */
+const findSampleSegment = (count: number, progress: number) => {
+  const position = Math.min(1, Math.max(0, progress)) * (count - 1)
+  const index = Math.min(Math.floor(position), count - 2)
+  return { index, share: position - index }
+}
+
+/** The point `progress` (0–1) of the way along `points`, blending the two samples it falls between. */
+export const findPointAlongPath = (points: BrushPoint[], progress: number): BrushPoint => {
+  const { index, share } = findSampleSegment(points.length, progress)
+  const from = points[index]!
+  const to = points[index + 1]!
+  return { x: lerpBetween(from.x, to.x, share), y: lerpBetween(from.y, to.y, share) }
+}
+
 /** Samples one shape evenly along its length, splitting it where the path jumps (a subpath's move). */
 const sampleShapeLines = (shape: SVGGeometryElement): InkIconLine[] => {
   const total = shape.getTotalLength()

@@ -1,8 +1,7 @@
 import { gsap } from 'gsap'
-import { measureInkIconLineLength } from './InkIconLines'
+import { findPointAlongPath, measureInkIconLineLength } from './InkIconLines'
 import type { InkIconLine } from './InkIconLines'
-import { findPointAlongPath } from './IntroStrokePath'
-import type { IntroStrokeBrush } from './SceneAdapter'
+import type { InkIconBrush } from './SceneAdapter'
 import { SceneSettings } from './SceneSettings'
 
 /** Shortest time for one line, so even a dot spans a few frames. */
@@ -11,7 +10,7 @@ const MIN_LINE_SECONDS = 0.06
 /** One line's moves on `timeline`: lift, land on its start, rest, then follow it at a steady speed. */
 const addLineMoves = (
   timeline: ReturnType<typeof gsap.timeline>,
-  brush: IntroStrokeBrush,
+  brush: InkIconBrush,
   line: InkIconLine,
   pixelsPerSecond: number,
 ) => {
@@ -30,11 +29,10 @@ const addLineMoves = (
 }
 
 /**
- * Draws one ink icon with GSAP, the way the intro stroke moves the brush (IntroStrokePlayer.ts): along each line in
- * screen pixels at a steady speed, lifting between lines so they never join. Lifts at the end and calls `onDone`.
- * Returns a function that stops it early.
+ * Draws one ink icon with GSAP, moving the ink icon brush along each line in screen pixels at a steady speed, lifting
+ * between lines so they never join. Lifts at the end and calls `onDone`. Returns a function that stops it early.
  */
-export const playInkIcon = (brush: IntroStrokeBrush, lines: InkIconLine[], onDone: () => void) => {
+export const playInkIcon = (brush: InkIconBrush, lines: InkIconLine[], onDone: () => void) => {
   const shortSide = Math.min(window.innerWidth, window.innerHeight)
   const pixelsPerSecond = SceneSettings.inkIcons.drawSpeed * shortSide
   const timeline = gsap.timeline({

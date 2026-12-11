@@ -2,6 +2,28 @@ import { Texture, Vector2 } from 'three/webgpu'
 import { screenUV, texture, uniform } from 'three/tsl'
 import { createSettingsUniforms } from './SettingsUniforms'
 
+/** One brush's line and state for this frame, in CSS pixels. Active is 1 while it lays ink, 0 at rest. */
+const createBrushUniforms = () => ({
+  from: uniform(new Vector2()),
+  to: uniform(new Vector2()),
+  velocity: uniform(new Vector2()),
+  /** Share of the brush size this frame's line is drawn at (thinner when fast). */
+  width: uniform(1),
+  active: uniform(0),
+  load: uniform(1),
+})
+
+export type BrushUniforms = ReturnType<typeof createBrushUniforms>
+
+/** The eraser's line for this frame, in CSS pixels. Active is 1 while it wipes, 0 at rest. */
+const createEraserUniforms = () => ({
+  from: uniform(new Vector2()),
+  to: uniform(new Vector2()),
+  active: uniform(0),
+})
+
+export type EraserUniforms = ReturnType<typeof createEraserUniforms>
+
 /**
  * Inputs shared by every pass. Grids are read through one texture node each; the simulation points that node at the
  * current read target before each pass, so the ping-pong swap reaches every shader that samples it.
@@ -29,16 +51,13 @@ export const createInkUniforms = () => ({
   /** Share of velocity kept this frame after friction. */
   frictionKeep: uniform(1),
 
-  /** Brush line and state for this frame, in CSS pixels. Active is 1 while the brush lays ink, 0 at rest. */
-  brushFrom: uniform(new Vector2()),
-  brushTo: uniform(new Vector2()),
-  brushVelocity: uniform(new Vector2()),
   /** The full brush size; the bristle noise is scaled by it, so the texture doesn't change as the line thins. */
   brushRadius: uniform(10),
-  /** Share of the brush size this frame's line is drawn at (thinner when fast). */
-  brushWidth: uniform(1),
-  brushActive: uniform(0),
-  brushLoad: uniform(1),
+  /** The two brushes that can paint in the same frame: the visitor's pointer and the ink icons'. */
+  visitorBrush: createBrushUniforms(),
+  inkIconBrush: createBrushUniforms(),
+  /** The visitor's pointer while its right button is held: wipes water and ink back to clean paper. */
+  eraser: createEraserUniforms(),
 
   /** The brush, flow, ink and look numbers from `SceneSettings`, as uniforms the dev tuning panel can change live. */
   settings: createSettingsUniforms(),

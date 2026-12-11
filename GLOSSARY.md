@@ -58,7 +58,7 @@ _Avoid_: Paused scene, static mode
 
 **Content reveal**:
 The content layer's one-time entrance when the page first loads: the paper disc grows out of the screen's top-left corner first, as the intro; then the full-colour symbol draws its outlines from the centre outwards and fills in, the company name under it wipes open, the description rises in just after the logo starts, then the contact chips and the locale switch wipe open. Plays once per visit (later loads in the same tab skip it); skipped for reduced motion.
-_Avoid_: Intro animation, text intro, page transition (and not the intro stroke, which is the background scene's)
+_Avoid_: Intro animation, text intro, page transition
 
 ## Background scene
 
@@ -71,15 +71,15 @@ The only colour in the background scene: the brand's Primary navy (design.md), o
 _Avoid_: Paint, pigment, colour
 
 **Brush**:
-The invisible tool that follows the visitor's pointer and lays ink while it moves: a solid core with a paler edge. The faster it moves, the thinner its line, never the lighter. It runs dry on long strokes.
+The invisible tool that follows the visitor's pointer and lays ink while it moves: a solid core with a paler edge. The faster it moves, the thinner its line, never the lighter. It runs dry on long strokes. The ink icons have a brush of their own, so both can paint at once.
 _Avoid_: Cursor, pen, stroke tool
 
-**Intro stroke**:
-The single random brush stroke that paints itself once when the page loads, to show that the paper can be painted.
-_Avoid_: Intro animation, demo stroke, hint
+**Eraser**:
+What the visitor's pointer becomes while its right button is held down on the bare page: a soft round tip, bigger than the brush, that wipes water and ink back to clean paper. Mouse and pen only.
+_Avoid_: Rubber, clear tool, undo
 
 **Ink icon**:
-A Lucide line icon the brush draws by itself every few seconds, somewhere the paper disc doesn't cover, with a thinner steady line than the visitor's brush. Decorative, like the rest of the background scene: never content.
+A Lucide line icon that draws itself every few seconds with its own brush, somewhere the paper disc doesn't cover, with a thinner steady line than the visitor's brush, which keeps painting meanwhile. Decorative, like the rest of the background scene: never content.
 _Avoid_: Doodle, stamp, sticker, prototype icon
 
 ## Company

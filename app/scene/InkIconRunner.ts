@@ -1,47 +1,23 @@
 import type { BrushPoint } from './BrushPointer'
-import type { InkIconBrush, InkIconStarter, SceneAdapter } from './SceneAdapter'
-
-type InkIconRunOptions = {
-  /** The brush move that also wakes the frame loop. */
-  moveBrush: (point: BrushPoint) => void
-  /** Runs when an icon takes the brush (the controller ends the intro stroke). */
-  onHold: () => void
-}
+import type { InkIconStarter, SceneAdapter } from './SceneAdapter'
 
 /**
- * The scene controller's side of the ink icons: starts and stops them on a scene, and knows when one holds the brush,
- * so the controller can keep the visitor's pointer off it until the icon is done.
+ * The scene controller's side of the ink icons: starts and stops them on a scene's own ink icon brush, so the
+ * visitor's pointer keeps painting with its brush while an icon draws.
  */
 export const createInkIconRunner = (startInkIcons: InkIconStarter | undefined) => {
   let stopInkIcons: (() => void) | null = null
-  let isBrushHeld = false
-
-  const createInkIconBrush = (scene: SceneAdapter, { moveBrush, onHold }: InkIconRunOptions): InkIconBrush => ({
-    moveBrush,
-    liftBrush: scene.liftBrush,
-    holdBrush: (lineWidthShare) => {
-      onHold()
-      isBrushHeld = true
-      scene.liftBrush()
-      scene.useSteadyBrushWidth(lineWidthShare)
-    },
-    releaseBrush: () => {
-      isBrushHeld = false
-      scene.liftBrush()
-      scene.useSteadyBrushWidth(null)
-    },
-  })
 
   return {
-    run: (scene: SceneAdapter, options: InkIconRunOptions) => {
-      stopInkIcons = startInkIcons?.(createInkIconBrush(scene, options)) ?? null
+    /** `moveBrush` is the ink icon brush's move that also wakes the frame loop. */
+    run: (scene: SceneAdapter, moveBrush: (point: BrushPoint) => void) => {
+      stopInkIcons = startInkIcons?.({ moveBrush, liftBrush: scene.liftInkIconBrush }) ?? null
     },
-    /** Stops the icons, giving the brush back if one was drawing. */
+    /** Stops the icons, lifting the brush if one was drawing. */
     stop: () => {
       stopInkIcons?.()
       stopInkIcons = null
     },
     isRunning: () => stopInkIcons !== null,
-    isBrushHeld: () => isBrushHeld,
   }
 }

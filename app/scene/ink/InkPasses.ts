@@ -1,6 +1,6 @@
 import type { Node } from 'three/webgpu'
 import { clamp, float, max, min, mix, screenUV, select, smoothstep, step, vec2, vec4 } from 'three/tsl'
-import { brushCoverage } from './BrushShape'
+import { brushCoverage, eraserCoverage } from './BrushShape'
 import { fragmentPixel } from './InkUniforms'
 import type { InkUniforms } from './InkUniforms'
 
@@ -17,19 +17,22 @@ const inkNeighbourUv = (uniforms: InkUniforms, dx: number, dy: number, reach = 1
 const inkConcentration = (water: FloatNode, ink: FloatNode) => clamp(ink.div(max(water, 1e-3)), 0, 4)
 
 /**
- * Carry: floating ink and water move along the flow, then the brush adds water and fills its cells up to its ink
- * level. Filling (not adding) keeps a fast stroke as black as a slow one. Deposited ink stays put.
+ * Carry: floating ink and water move along the flow, then each brush (the visitor's and the ink icons') adds water and
+ * fills its cells up to its ink level. Filling (not adding) keeps a fast stroke as black as a slow one. Deposited ink
+ * stays put. Last, the eraser wipes water, floating and deposited ink under it.
  */
 export const createCarryNode = (uniforms: InkUniforms) => {
   const { water: brushWater, ink: brushInk } = uniforms.settings.brush
   const flow = uniforms.velocity.sample(screenUV).xy
   const carried = uniforms.state.sample(screenUV.sub(flow.mul(uniforms.frameSeconds).div(uniforms.viewportSize)))
   const here = uniforms.state.sample(screenUV)
-  const laid = brushCoverage(uniforms, fragmentPixel(uniforms))
+  const pixel = fragmentPixel(uniforms)
+  const laid = max(brushCoverage(uniforms, uniforms.visitorBrush, pixel), brushCoverage(uniforms, uniforms.inkIconBrush, pixel))
+  const kept = eraserCoverage(uniforms, uniforms.eraser, pixel).oneMinus()
   return vec4(
-    min(carried.x.add(laid.mul(brushWater)), 1),
-    min(max(carried.y, laid.mul(brushInk)), 1),
-    here.z,
+    min(carried.x.add(laid.mul(brushWater)), 1).mul(kept),
+    min(max(carried.y, laid.mul(brushInk)), 1).mul(kept),
+    here.z.mul(kept),
     here.w,
   )
 }

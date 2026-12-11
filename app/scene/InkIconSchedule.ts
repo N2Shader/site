@@ -20,8 +20,8 @@ const pickGapMs = () => {
 
 /**
  * Draws an ink icon (GLOSSARY.md) every few seconds, in a free spot the paper disc doesn't cover, for as long as the
- * moving scene runs (owner, 2026-12-10, ADR-0005). Each icon holds the brush from the visitor's pointer until it's
- * done. Skips a turn while the tab is hidden or no free spot fits. Loaded lazily with the scene, like the intro stroke.
+ * moving scene runs (owner, 2026-12-10, ADR-0005). The icons have their own brush, so the visitor keeps painting while
+ * one draws. Skips a turn while the tab is hidden or no free spot fits. Loaded lazily with the scene.
  */
 export const startInkIcons: InkIconStarter = (brush) => {
   let timer: ReturnType<typeof setTimeout> | undefined
@@ -33,7 +33,6 @@ export const startInkIcons: InkIconStarter = (brush) => {
 
   const finishIcon = () => {
     stopIcon = null
-    brush.releaseBrush()
     scheduleNextIcon()
   }
 
@@ -41,16 +40,13 @@ export const startInkIcons: InkIconStarter = (brush) => {
     const placement = document.hidden ? null : pickFreeInkIconPlacement()
     if (!placement) return scheduleNextIcon()
     const lines = placeInkIconLines(readInkIconLines(takeNextIcon().body), placement)
-    brush.holdBrush(SceneSettings.inkIcons.lineWidthShare)
     stopIcon = playInkIcon(brush, lines, finishIcon)
   }
 
   scheduleNextIcon()
   return () => {
     clearTimeout(timer)
-    if (!stopIcon) return
-    stopIcon()
+    stopIcon?.()
     stopIcon = null
-    brush.releaseBrush()
   }
 }

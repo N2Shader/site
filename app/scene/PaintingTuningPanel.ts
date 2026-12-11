@@ -14,10 +14,7 @@ import { SceneSettings } from './SceneSettings'
  */
 
 /** A settings group as the panel edits it: the `as const` types are read-only, the object itself isn't. */
-type EditableSettingGroup = Record<string, number | string>
-
-/** Counts that stay whole numbers, with the smallest value that still makes a path. */
-const wholeNumberFloors: Partial<Record<string, number>> = { bendKnots: 1, samples: 2 }
+type EditableSettingGroup = Record<string, number>
 
 /**
  * Values the shaders or the clean-paper clock divide by, or use as a smoothstep edge: they stop at 1% of their
@@ -30,6 +27,7 @@ const aboveZeroSettings = new Set([
   'widthEaseSeconds',
   'softEdgeShare',
   'dryLoad',
+  'eraserSizeShare',
   'wetWater',
   'pinWater',
   'fadeSeconds',
@@ -54,22 +52,13 @@ const plainControls: PlainControl[] = [
 /** Every value runs from 0 (or its floor) to 5× its default. */
 const rangeMultiplier = 5
 
-const gsapEaseFamilies = ['power1', 'power2', 'power3', 'power4', 'sine', 'expo', 'circ', 'back', 'elastic', 'bounce']
-
-const introStrokeEaseOptions = Object.fromEntries(['none', ...gsapEaseFamilies.flatMap(family =>
-  ['in', 'out', 'inOut'].map(direction => `${family}.${direction}`))].map(ease => [ease, ease]))
-
-const readNumberBindingParams = (key: string, defaultValue: number) => {
-  const floor = wholeNumberFloors[key]
-  const max = defaultValue * rangeMultiplier
-  if (floor !== undefined) return { min: floor, max, step: 1 }
-  return { min: aboveZeroSettings.has(key) ? defaultValue / 100 : 0, max }
-}
+const readNumberBindingParams = (key: string, defaultValue: number) => ({
+  min: aboveZeroSettings.has(key) ? defaultValue / 100 : 0,
+  max: defaultValue * rangeMultiplier,
+})
 
 const addSettingBinding = (folder: FolderApi, group: EditableSettingGroup, key: string, onChange: () => void) => {
-  const value = group[key]
-  const params = typeof value === 'number' ? readNumberBindingParams(key, value) : { options: introStrokeEaseOptions }
-  folder.addBinding(group, key, params).on('change', onChange)
+  folder.addBinding(group, key, readNumberBindingParams(key, group[key]!)).on('change', onChange)
 }
 
 const readEditableGroup = (groupName: PaintingSettingGroupName) => SceneSettings[groupName] as unknown as EditableSettingGroup
@@ -83,7 +72,7 @@ const addSettingFolder = (parent: FolderApi, groupName: PaintingSettingGroupName
 const addPlainControls = (pane: Pane, onChange: () => void) => {
   for (const { label, groupName, key } of plainControls) {
     const group = readEditableGroup(groupName)
-    const params = readNumberBindingParams(key, group[key] as number)
+    const params = readNumberBindingParams(key, group[key]!)
     pane.addBinding(group, key, { label, ...params }).on('change', onChange)
   }
 }
@@ -142,7 +131,7 @@ const keepBrushOffPanel = (panelElement: HTMLElement, liftBrush: () => void) => 
   }
   const capture = { capture: true }
 
-  // `pointerenter` fires once on the way in, not per child, so a replayed intro stroke keeps playing under a hover.
+  // `pointerenter` fires once on the way in, not per child.
   panelElement.addEventListener('pointerenter', liftBrush)
   panelElement.addEventListener('pointerdown', startPressOnPanel)
   panelElement.addEventListener('pointermove', stopAtPanel)
@@ -161,7 +150,6 @@ const keepBrushOffPanel = (panelElement: HTMLElement, liftBrush: () => void) => 
 export const mountPaintingTuningPanel = (tuning: SceneTuning) => {
   const pane = new Pane({ title: 'Painting', expanded: true })
   pane.addButton({ title: 'Clear the ink' }).on('click', tuning.clearInk)
-  pane.addButton({ title: 'Replay intro stroke' }).on('click', tuning.replayIntroStroke)
   addQualityTierChoice(pane, tuning)
   addCopySnippetButton(pane)
   // A plain slider and its raw twin edit the same value, so each change redraws the panel to keep both in step.

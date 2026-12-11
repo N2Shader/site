@@ -1,6 +1,6 @@
 /**
  * Tuning constants for the background scene, including every ink simulation constant (ticket 12). In dev, the tuning
- * panel (`#debug`, ticket 17) edits the brush, introStroke, flow, ink and look groups in place, so code must read them
+ * panel (`#debug`, ticket 17) edits the brush, flow, ink and look groups in place, so code must read them
  * when it uses them, not copy them once. Shader code reads them through `SettingsUniforms`.
  */
 export const SceneSettings = {
@@ -83,33 +83,17 @@ export const SceneSettings = {
     splay: 0.25,
     /** Load below which the bristles start to leave dry-brush gaps. */
     dryLoad: 0.55,
+    /** The eraser's radius (right button held) as a share of the full brush radius; soft over its outer 40%. */
+    eraserSizeShare: 1.5,
   },
 
-  /** The one random stroke that paints itself on load (ticket 13). Lengths are shares of the screen's short side. */
-  introStroke: {
-    minSeconds: 1.2,
-    maxSeconds: 2,
-    /** Distance from the stroke's start to its end. */
-    minSpan: 0.4,
-    maxSpan: 0.7,
-    /** Most the stroke's middle sits away from the screen centre. */
-    maxCentreOffset: 0.06,
-    /** Most the noise bends the stroke away from its straight line. Keep under about 0.2, or it can leave the screen. */
-    maxBend: 0.12,
-    /** Random knots the bend noise passes through, and points sampled along the path. */
-    bendKnots: 4,
-    samples: 120,
-    /** GSAP ease for the brush moving along the path: a hand speeding up and slowing down. */
-    ease: 'power1.inOut',
-  },
-
-  /** The Lucide icons the brush draws by itself every few seconds (ink icons, owner 2026-12-10). */
+  /** The Lucide icons their own brush draws every few seconds (ink icons, owner 2026-12-10). */
   inkIcons: {
     /** Icon size as a share of the screen's short side. */
     sizeOfShortSide: 0.26,
     /**
-     * The icon's line width as a share of the full brush width, held steady whatever the speed. Half the width the
-     * prototype drew at; the visitor's brush keeps its own width.
+     * The icon brush's line width as a share of the full brush width, held steady whatever the speed. Half the width
+     * the prototype drew at; the visitor's brush keeps its own width.
      */
     lineWidthShare: 0.18,
     /** Brush speed along the icon's lines, in short sides per second. */

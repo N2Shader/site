@@ -11,11 +11,16 @@ export type SceneAdapter = {
   /** Runs the frame loop. `onPaperClean` fires on each frame that finds the paper clean with the brush laying nothing. */
   startLoop: (onPaperClean: () => void) => void
   stopLoop: () => void
+  /** Moves the visitor's brush. */
   moveBrush: (point: BrushPoint) => void
-  /** Ends the current stroke, so the next move starts a new one. */
+  /** Ends the visitor's current stroke, so the next move starts a new one. */
   liftBrush: () => void
-  /** Holds the brush's line at `widthShare` of its full width whatever the speed (ink icons), or `null` to let go. */
-  useSteadyBrushWidth: (widthShare: number | null) => void
+  /** The ink icons' own brush, at a steady line width; it paints alongside the visitor's. */
+  moveInkIconBrush: (point: BrushPoint) => void
+  liftInkIconBrush: () => void
+  /** The visitor's eraser (right button held): wipes water and ink back to clean paper along its moves. */
+  moveEraser: (point: BrushPoint) => void
+  liftEraser: () => void
   /** Dev tuning panel (ticket 17): picks up retuned `SceneSettings`, keeping the ink. */
   applyTunedSettings: () => void
   /** Dev tuning panel: wipes all water and ink, leaving clean paper. */
@@ -30,25 +35,12 @@ export type SceneTuning = {
   applyTunedSettings: () => void
   clearInk: () => void
   useQualityTier: (choice: QualityTierChoice) => void
-  replayIntroStroke: () => void
   /** Ends the visitor's stroke when the pointer enters the panel, so it doesn't join across it. */
   liftBrush: () => void
 }
 
-/** The part of the scene the intro stroke paints with: the same brush input as the visitor's pointer. */
-export type IntroStrokeBrush = Pick<SceneAdapter, 'moveBrush' | 'liftBrush'>
-
-/** Starts the intro stroke on `brush` and returns a function that stops it early. */
-export type IntroStrokePlayer = (brush: IntroStrokeBrush, viewport: SceneViewport) => () => void
-
-/**
- * The brush as the ink icons use it. `holdBrush` takes it from the visitor's pointer for one icon, at a steady line
- * width; `releaseBrush` gives it back.
- */
-export type InkIconBrush = IntroStrokeBrush & {
-  holdBrush: (lineWidthShare: number) => void
-  releaseBrush: () => void
-}
+/** The brush as the ink icons use it: their own, so the visitor's pointer keeps painting while an icon draws. */
+export type InkIconBrush = Pick<SceneAdapter, 'moveBrush' | 'liftBrush'>
 
 /** Starts drawing an ink icon every few seconds on `brush`, and returns a function that stops them. */
 export type InkIconStarter = (brush: InkIconBrush) => () => void

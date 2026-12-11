@@ -12,7 +12,7 @@ import { createCarryNode, createSettleNode, createSpreadNode } from './InkPasses
 import { createFullScreenPass, createGridTarget, createPingPongTarget } from './InkTargets'
 import type { FullScreenPass, PingPongTarget } from './InkTargets'
 import { createInkUniforms } from './InkUniforms'
-import type { InkUniforms } from './InkUniforms'
+import type { BrushUniforms, EraserUniforms, InkUniforms } from './InkUniforms'
 import { createPaperNode } from './PaperPass'
 import { syncSettingsUniforms } from './SettingsUniforms'
 
@@ -55,16 +55,36 @@ const setPaperSize = (uniforms: InkUniforms, viewport: SceneViewport, grid: Simu
   uniforms.brushRadius.value = grid.brushRadius
 }
 
-const setFrame = (uniforms: InkUniforms, frameSeconds: number, dab: BrushDab | null) => {
+/**
+ * What each brush laid this frame: the visitor's pointer and the ink icons' brush paint at the same time. `eraser` is
+ * the line the visitor's pointer wiped instead, while its right button is held.
+ */
+export type FrameDabs = { visitor: BrushDab | null, inkIcon: BrushDab | null, eraser: BrushDab | null }
+
+const setBrushDab = (brush: BrushUniforms, dab: BrushDab | null) => {
+  brush.active.value = dab ? 1 : 0
+  if (!dab) return
+  brush.width.value = dab.width
+  brush.from.value.set(dab.from.x, dab.from.y)
+  brush.to.value.set(dab.to.x, dab.to.y)
+  brush.velocity.value.set(dab.velocity.x, dab.velocity.y).multiplyScalar(SceneSettings.brush.velocityShare)
+  brush.load.value = dab.load
+}
+
+/** Only the eraser's line counts; it wipes at one size whatever the speed. */
+const setEraserDab = (eraser: EraserUniforms, dab: BrushDab | null) => {
+  eraser.active.value = dab ? 1 : 0
+  if (!dab) return
+  eraser.from.value.set(dab.from.x, dab.from.y)
+  eraser.to.value.set(dab.to.x, dab.to.y)
+}
+
+const setFrame = (uniforms: InkUniforms, frameSeconds: number, dabs: FrameDabs) => {
   uniforms.frameSeconds.value = frameSeconds
   uniforms.frictionKeep.value = Math.exp(-SceneSettings.flow.frictionPerSecond * SceneSettings.ink.dryingSpeed * frameSeconds)
-  uniforms.brushActive.value = dab ? 1 : 0
-  if (!dab) return
-  uniforms.brushWidth.value = dab.width
-  uniforms.brushFrom.value.set(dab.from.x, dab.from.y)
-  uniforms.brushTo.value.set(dab.to.x, dab.to.y)
-  uniforms.brushVelocity.value.set(dab.velocity.x, dab.velocity.y).multiplyScalar(SceneSettings.brush.velocityShare)
-  uniforms.brushLoad.value = dab.load
+  setBrushDab(uniforms.visitorBrush, dabs.visitor)
+  setBrushDab(uniforms.inkIconBrush, dabs.inkIcon)
+  setEraserDab(uniforms.eraser, dabs.eraser)
 }
 
 const createSimulationPasses = (uniforms: InkUniforms) => ({
@@ -154,9 +174,9 @@ export const createInkSimulation = (
     renderPingPong(passes.project, targets.velocity)
   }
 
-  /** Advances the simulation by one frame, with what the brush laid in it. */
-  const step = (frameSeconds: number, dab: BrushDab | null) => {
-    setFrame(uniforms, frameSeconds, dab)
+  /** Advances the simulation by one frame, with what each brush laid in it. */
+  const step = (frameSeconds: number, dabs: FrameDabs) => {
+    setFrame(uniforms, frameSeconds, dabs)
     uniforms.agingSeconds.value = ageClock.advanceFrame(frameSeconds)
     uniforms.ageCapSeconds.value = measureInkAgeCapSeconds()
     flowWater()

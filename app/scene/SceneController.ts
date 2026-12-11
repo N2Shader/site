@@ -1,7 +1,7 @@
 import { listenForBrushPointer } from './BrushPointer'
-import type { BrushPoint } from './BrushPointer'
+import type { BrushPoint, BrushTool } from './BrushPointer'
 import { createInkIconRunner } from './InkIconRunner'
-import type { InkIconStarter, IntroStrokePlayer, SceneAdapter, SceneTuning } from './SceneAdapter'
+import type { InkIconStarter, SceneAdapter, SceneTuning } from './SceneAdapter'
 import { SceneSettings } from './SceneSettings'
 import { measureSceneViewport } from './SceneViewport'
 import type { SceneViewport } from './SceneViewport'
@@ -18,7 +18,6 @@ export type SceneControllerOptions = {
   reducedMotionQuery: MotionQuery
   pageVisibility: PageVisibility
   loadScene: (viewport: SceneViewport) => Promise<SceneAdapter>
-  playIntroStroke: IntroStrokePlayer
   /** Draws the ink icons while the moving scene runs. Left out, the scene draws none. */
   startInkIcons?: InkIconStarter
   onStateChange: (state: SceneState) => void
@@ -41,14 +40,11 @@ export const createSceneController = ({
   reducedMotionQuery,
   pageVisibility,
   loadScene,
-  playIntroStroke,
   startInkIcons,
   onStateChange,
 }: SceneControllerOptions) => {
   let adapter: SceneAdapter | null = null
   let stopBrushPointer: (() => void) | null = null
-  let stopIntro: (() => void) | null = null
-  let hasPlayedIntro = false
   let isLoopAwake = false
   const inkIcons = createInkIconRunner(startInkIcons)
   let resizeTimer: ReturnType<typeof setTimeout> | undefined
@@ -67,55 +63,30 @@ export const createSceneController = ({
     scene.startLoop(() => sleepLoop(scene))
   }
 
-  /** Any brush move, the visitor's or the intro stroke's, wakes the loop so the ink gets painted. */
-  const moveBrushWakingLoop = (scene: SceneAdapter) => (point: BrushPoint) => {
+  /** Any brush or eraser move, the visitor's or an ink icon's, wakes the loop so the ink gets painted. */
+  const wakeLoopOnMove = (scene: SceneAdapter, moveBrush: (point: BrushPoint) => void) => (point: BrushPoint) => {
     wakeLoop(scene)
-    scene.moveBrush(point)
+    moveBrush(point)
   }
 
-  const playIntro = (scene: SceneAdapter) => {
-    stopIntro = playIntroStroke({ moveBrush: moveBrushWakingLoop(scene), liftBrush: scene.liftBrush }, readViewport(target))
+  /** The ink icons paint with their own brush, so the visitor's pointer keeps painting while one draws. */
+  const runInkIcons = (scene: SceneAdapter) => inkIcons.run(scene, wakeLoopOnMove(scene, scene.moveInkIconBrush))
+
+  /** The visitor's pointer paints with its brush, or wipes with the eraser while its right button is held. */
+  const moveVisitorTool = (scene: SceneAdapter) => {
+    const moveBrush = wakeLoopOnMove(scene, scene.moveBrush)
+    const moveEraser = wakeLoopOnMove(scene, scene.moveEraser)
+    return (point: BrushPoint, tool: BrushTool) => (tool === 'eraser' ? moveEraser : moveBrush)(point)
   }
 
-  /** The intro stroke plays once per visit, the first time the moving scene runs. */
-  const playIntroOnce = (scene: SceneAdapter) => {
-    if (hasPlayedIntro) return
-    hasPlayedIntro = true
-    playIntro(scene)
-  }
-
-  /** Stops the intro stroke and lifts the brush, so whatever paints next starts a new line. */
-  const stopIntroEarly = (scene: SceneAdapter) => {
-    if (!stopIntro) return
-    stopIntro()
-    stopIntro = null
+  const liftVisitorTools = (scene: SceneAdapter) => () => {
     scene.liftBrush()
+    scene.liftEraser()
   }
-
-  /** The visitor's pointer takes the brush over from the intro stroke straight away, on a move or a tap. */
-  const moveVisitorBrush = (scene: SceneAdapter) => {
-    const moveBrush = moveBrushWakingLoop(scene)
-    return (point: BrushPoint) => {
-      if (inkIcons.isBrushHeld()) return
-      stopIntroEarly(scene)
-      moveBrush(point)
-    }
-  }
-
-  const liftVisitorBrush = (scene: SceneAdapter) => () => {
-    if (inkIcons.isBrushHeld()) return
-    stopIntroEarly(scene)
-    scene.liftBrush()
-  }
-
-  /** An ink icon that takes the brush ends the intro stroke, as the visitor's pointer does. */
-  const runInkIcons = (scene: SceneAdapter) =>
-    inkIcons.run(scene, { moveBrush: moveBrushWakingLoop(scene), onHold: () => stopIntroEarly(scene) })
 
   const runMovingScene = (scene: SceneAdapter) => {
-    stopBrushPointer = listenForBrushPointer(target, moveVisitorBrush(scene), liftVisitorBrush(scene))
+    stopBrushPointer = listenForBrushPointer(target, moveVisitorTool(scene), liftVisitorTools(scene))
     wakeLoop(scene)
-    playIntroOnce(scene)
     runInkIcons(scene)
     onStateChange('running')
   }
@@ -125,7 +96,6 @@ export const createSceneController = ({
 
   const stopRunning = (scene: SceneAdapter) => {
     if (!stopBrushPointer) return
-    stopIntroEarly(scene)
     inkIcons.stop()
     stopBrushPointer()
     stopBrushPointer = null
@@ -152,8 +122,7 @@ export const createSceneController = ({
 
   const rebuildAtViewportSize = () => {
     if (!adapter) return
-    // The resize clears the paper, and the intro's path and an icon's lines were laid out for the old size.
-    stopIntroEarly(adapter)
+    // The resize clears the paper, and an icon's lines were laid out for the old size.
     const hadInkIcons = inkIcons.isRunning()
     inkIcons.stop()
     adapter.resize(readViewport(target))
@@ -161,25 +130,19 @@ export const createSceneController = ({
     if (hadInkIcons) runInkIcons(adapter)
   }
 
-  /** Runs a tuning change on the loaded scene, then redraws. A change that wipes the ink stops the intro stroke first. */
-  const tuneScene = (tuneAdapter: (scene: SceneAdapter) => void, { wipesInk }: { wipesInk: boolean }) => {
+  /** Runs a tuning change on the loaded scene, then redraws. */
+  const tuneScene = (tuneAdapter: (scene: SceneAdapter) => void) => {
     if (!adapter) return
-    if (wipesInk) stopIntroEarly(adapter)
     tuneAdapter(adapter)
     redrawScene(adapter)
   }
 
   const tuning: SceneTuning = {
-    applyTunedSettings: () => tuneScene(scene => scene.applyTunedSettings(), { wipesInk: false }),
-    clearInk: () => tuneScene(scene => scene.clearInk(), { wipesInk: true }),
-    useQualityTier: choice => tuneScene(scene => scene.useQualityTier(choice), { wipesInk: true }),
-    replayIntroStroke: () => {
-      if (!adapter || !isRunning()) return
-      stopIntroEarly(adapter)
-      playIntro(adapter)
-    },
+    applyTunedSettings: () => tuneScene(scene => scene.applyTunedSettings()),
+    clearInk: () => tuneScene(scene => scene.clearInk()),
+    useQualityTier: choice => tuneScene(scene => scene.useQualityTier(choice)),
     liftBrush: () => {
-      if (adapter && isRunning()) liftVisitorBrush(adapter)()
+      if (adapter && isRunning()) liftVisitorTools(adapter)()
     },
   }
 

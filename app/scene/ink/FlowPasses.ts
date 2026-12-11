@@ -2,7 +2,7 @@ import type { Node, TextureNode } from 'three/webgpu'
 import { abs, length, mix, screenUV, smoothstep, vec2, vec4 } from 'three/tsl'
 import { brushPushFalloff } from './BrushShape'
 import { fragmentPixel } from './InkUniforms'
-import type { InkUniforms } from './InkUniforms'
+import type { BrushUniforms, InkUniforms } from './InkUniforms'
 
 /**
  * The water flow, on the half-resolution flow grid (Stam's stable fluids): curl, then advect velocity, then
@@ -37,7 +37,7 @@ const vorticityConfinement = (uniforms: InkUniforms) => {
 }
 
 /**
- * Moves velocity along itself, adds the swirl and the brush's push, and loses some to friction. Water only moves where
+ * Moves velocity along itself, adds the swirl and both brushes' push, and loses some to friction. Water only moves where
  * the paper is wet.
  */
 export const createAdvectVelocityNode = (uniforms: InkUniforms) => {
@@ -45,8 +45,9 @@ export const createAdvectVelocityNode = (uniforms: InkUniforms) => {
   const ownVelocity = uniforms.velocity.sample(screenUV).xy
   const tracedBack = screenUV.sub(ownVelocity.mul(uniforms.frameSeconds).div(uniforms.viewportSize))
   const carried = uniforms.velocity.sample(tracedBack).xy.add(vorticityConfinement(uniforms).mul(uniforms.frameSeconds))
-  const brushPush = brushPushFalloff(uniforms, fragmentPixel(uniforms)).mul(velocityInjection)
-  const pushed = mix(carried, uniforms.brushVelocity, brushPush)
+  const pushBy = (brush: BrushUniforms, velocity: Node<'vec2'>) =>
+    mix(velocity, brush.velocity, brushPushFalloff(uniforms, brush, fragmentPixel(uniforms)).mul(velocityInjection))
+  const pushed = pushBy(uniforms.inkIconBrush, pushBy(uniforms.visitorBrush, carried))
   const wetness = smoothstep(0, uniforms.settings.flow.wetWater, uniforms.state.sample(screenUV).x)
   return vec4(pushed.mul(uniforms.frictionKeep).mul(wetness), 0, 1)
 }

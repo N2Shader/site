@@ -35,6 +35,13 @@ const stopRendererFrameClock = (renderer: WebGPURenderer) => {
 
 const shortSideOf = ({ width, height }: SceneViewport) => Math.min(width, height)
 
+/** The ink icons' own brush, at a steady line width whatever its speed, so the visitor's brush can paint meanwhile. */
+const createInkIconBrushStroke = (shortSide: number) => {
+  const stroke = createBrushStroke(shortSide)
+  stroke.useSteadyWidth(SceneSettings.inkIcons.lineWidthShare)
+  return stroke
+}
+
 /** Seconds since the last frame, kept in a range so a dropped frame never makes the simulation jump. */
 const measureFrameSeconds = (lastFrameMs: number | null, nowMs: number) => {
   const { minFrameSeconds, maxFrameSeconds } = SceneSettings
@@ -49,8 +56,8 @@ const sizeCanvas = (renderer: WebGPURenderer, { width, height, pixelRatio }: Sce
 }
 
 /**
- * The real background scene: the ink simulation drawn by a three.js WebGPURenderer. Loaded lazily, at the quality tier
- * the device gets (ADR-0008).
+ * The real background scene: the ink simulation drawn by a three.js WebGPURenderer, painted by two brushes (the
+ * visitor's pointer and the ink icons'), and wiped by the visitor's eraser. Loaded lazily, at the quality tier the device gets (ADR-0008).
  */
 export const loadThreeScene = async (canvas: HTMLCanvasElement, viewport: SceneViewport): Promise<SceneAdapter> => {
   const renderer = await createRenderer(canvas)
@@ -58,17 +65,24 @@ export const loadThreeScene = async (canvas: HTMLCanvasElement, viewport: SceneV
   let qualityTier = readQualityTier(window)
   let paperViewport = viewport
   const simulation = createInkSimulation(renderer, viewport, measureSimulationGrid(viewport, qualityTier), qualityTier)
-  const brush = createBrushStroke(shortSideOf(viewport))
+  const visitorBrush = createBrushStroke(shortSideOf(viewport))
+  const inkIconBrush = createInkIconBrushStroke(shortSideOf(viewport))
+  /** Follows the visitor's pointer while its right button is held; only its line is used. */
+  const eraser = createBrushStroke(shortSideOf(viewport))
   const paperClock = createCleanPaperClock()
   let lastFrameMs: number | null = null
 
-  /** Steps and draws one frame, and says whether the paper is clean with the brush laying nothing. */
+  /** Steps and draws one frame, and says whether the paper is clean with neither brush laying anything. */
   const renderMovingFrame = (nowMs: number) => {
     const frameSeconds = measureFrameSeconds(lastFrameMs, nowMs)
     lastFrameMs = nowMs
-    const dab = brush.takeFrameDab(frameSeconds)
-    paperClock.advanceFrame(frameSeconds, dab !== null)
-    simulation.step(frameSeconds, dab)
+    const dabs = {
+      visitor: visitorBrush.takeFrameDab(frameSeconds),
+      inkIcon: inkIconBrush.takeFrameDab(frameSeconds),
+      eraser: eraser.takeFrameDab(frameSeconds),
+    }
+    paperClock.advanceFrame(frameSeconds, dabs.visitor !== null || dabs.inkIcon !== null)
+    simulation.step(frameSeconds, dabs)
     simulation.draw()
     return paperClock.isPaperClean()
   }
@@ -77,13 +91,17 @@ export const loadThreeScene = async (canvas: HTMLCanvasElement, viewport: SceneV
     paperViewport = nextViewport
     sizeCanvas(renderer, nextViewport)
     simulation.startFreshPaper(nextViewport, measureSimulationGrid(nextViewport, qualityTier), qualityTier)
-    brush.resetForFreshPaper(shortSideOf(nextViewport))
+    visitorBrush.resetForFreshPaper(shortSideOf(nextViewport))
+    inkIconBrush.resetForFreshPaper(shortSideOf(nextViewport))
+    eraser.resetForFreshPaper(shortSideOf(nextViewport))
     paperClock.markPaperClean()
   }
 
   const clearInk = () => {
     simulation.clearInk()
-    brush.lift()
+    visitorBrush.lift()
+    inkIconBrush.lift()
+    eraser.lift()
     paperClock.markPaperClean()
   }
 
@@ -117,9 +135,12 @@ export const loadThreeScene = async (canvas: HTMLCanvasElement, viewport: SceneV
     applyTunedSettings: simulation.applyTunedSettings,
     clearInk,
     useQualityTier,
-    moveBrush: brush.moveTo,
-    liftBrush: brush.lift,
-    useSteadyBrushWidth: brush.useSteadyWidth,
+    moveBrush: visitorBrush.moveTo,
+    liftBrush: visitorBrush.lift,
+    moveInkIconBrush: inkIconBrush.moveTo,
+    liftInkIconBrush: inkIconBrush.lift,
+    moveEraser: eraser.moveTo,
+    liftEraser: eraser.lift,
     dispose: () => {
       stopLoop()
       simulation.dispose()
