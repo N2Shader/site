@@ -28,5 +28,12 @@
     "reject": "Rechazar",
     "reopen": "Cookies",
     "reopenHint": "cambiar tu elección sobre la analítica"
+  },
+  "darkModeSwitch": {
+    "switchToDark": "Cambiar al modo oscuro",
+    "switchToLight": "Cambiar al modo claro"
+  },
+  "helpEntry": {
+    "navigationLabel": "Guías de ayuda"
   }
 }

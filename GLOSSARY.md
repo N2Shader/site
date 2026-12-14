@@ -9,7 +9,7 @@ The single screen of the site, in one locale. The only other pages are the help 
 _Avoid_: Home, homepage, index
 
 **Help entry**:
-A how-to article for the owner's clients at `/help/<slug>`, written in Markdown in `content/help/<locale>/` (ADR-0010). It scrolls, has no background scene, and is laid out like the Nuxt docs: a header linking home, the dark-mode switch and a side navigation listing every entry. There's no help index page.
+A how-to article for the owner's clients at `/help/<slug>` (Spanish at `/help/<slug>/es`, same slug), written in Markdown in `content/help/<locale>/` (ADR-0010). Every entry has both languages. An entry is only published once its front matter says `public: true`. It scrolls, has no background scene, and is laid out like the Nuxt docs: a header linking home, the dark-mode switch and a side navigation listing every entry. There's no help index page.
 _Avoid_: Doc, post, article page
 
 **Service request form**:

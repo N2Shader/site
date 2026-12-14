@@ -2,9 +2,9 @@
 Status: todo
 Blocked by: none
 
-`content/help/en/how-to-create-a-github-account-and-use-decap-cms.md` has five `TODO-IMAGE:` lines where screenshots go. They show as plain text on `/help/how-to-create-a-github-account-and-use-decap-cms`, and every file in `content/help/en/` is prerendered and published on the next deploy (ADR-0010), so the entry goes live with them.
+`how-to-create-a-github-account-and-use-decap-cms.md`, in both `content/help/en/` and `content/help/es/`, has five placeholder images where screenshots go: `![<what the screenshot shows>](/todo-image.png)`. `/todo-image.png` doesn't exist, so each one shows as a broken image with its alt text as the reminder. A public entry is prerendered and published on the next deploy (ADR-0010), so it goes live with them.
 
-Find them all with `grep -rn "TODO-IMAGE" content/`.
+Find them all with `grep -rn "todo-image.png" content/`.
 
 - Sign-up page, with the Google and Apple buttons (under "Easy option")
 - Sign-up form: email, password, username (after the manual steps)
@@ -14,8 +14,9 @@ Find them all with `grep -rn "TODO-IMAGE" content/`.
 
 For each one:
 
-- Replace the `TODO-IMAGE:` line with a Markdown image, and write alt text that says what the screenshot shows (WCAG 1.1.1).
+- Point the placeholder at the real file; its alt text already says what the screenshot shows (WCAG 1.1.1), so adjust it only if the screenshot differs. Do it in both locales, with a Spanish screenshot for the Spanish entry if GitHub shows one.
 - Leave nothing personal in the screenshot: no real email address, username, repository name or client name.
-- Decide where the image files live (for example `public/help/<slug>/`) before adding the first one.
+- The image files live in `public/help/<slug>/` (src `/help/<slug>/<name>.png`), one copy shared by both locales (English screenshots in both, owner 2026-12-14).
+- Take them in your own browser: GitHub shows "Access is temporarily restricted" to the automated Chrome on its sign-up page, and Google refuses to sign it in (2026-12-14). GitHub Docs and Decap's docs have no screenshots of these screens to reuse.
 
-Done when `grep -rn "TODO-IMAGE" content/` finds nothing.
+Done when `grep -rn "todo-image.png" content/` finds nothing.

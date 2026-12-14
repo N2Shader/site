@@ -373,3 +373,21 @@
 1. I think we can remove the initial random paint is not necessary anymore since we got the shapes. Also I want to be able to draw when an icon is being drawed. If I move my cursor I should be able to continue drawing
 2. I want that with the right click we can erase the ink
 3. I don't think is working. it opens the context menu all the time.. is useless
+
+## SEO and AEO help entry and Spanish help entries — 2026-12-11 11:23
+
+1. Follow the same convention on the other pages, let's add a simple docs for what it is seo and aeo. This is for user who doesn't anything about, explain in simple terms and for humans. do not explain the techniques how to do it, is not necessary just what it is, why is important, etc
+2. now (do not code yet) what are my options for the translation to spanish?
+3. ok ask by input not text
+4. yes
+5. Small one, can we hide (we need a metadata, boolean, something like `public` should be off by default) the landing page tips entry
+6. This URL is a 404 where should I access?? ocalhost:3000/help/es/how-to-add-google-analytics
+7. This is very confusing, I would rather have the /es at the end always
+
+## Google Analytics help entry: cookieless alternatives and image placeholders — 2026-12-14 18:53
+
+1. On the how to add google analitics (in both versions) can you add a last section. "if you don't want a cookie banner on your websites you can investigate one of the alternatives" Plausible, Umami, Fathom, Simple Analytics, Matomo, PostHog, Cloudflare Web Analytics. Add them with the correspond links
+2. I got this format to remember that I need to add an image, TODO-IMAGE. 1) can we change that to a broken image where the alt text is the reminder of the image? 2) can you put on "hot to add google" some image reminders, so I can tackle them later
+3. Let's remove the TODO-IMAGE text from all reminders
+4. Can you go to the web and take screenshots or find the right images instead of me doing it manually? DO NOT CREATE THE IMAGES use real ones
+5. no let's revert this image addition they are pretty bad

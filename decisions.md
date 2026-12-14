@@ -78,3 +78,39 @@
 
 ### Ship the ambient icons
 **Answer:** Real scene now (Recommended): ambient icons become part of the real scene in production; the switcher bar, the prototype folder and variants A/B are removed; ADR-0005 records the accepted 2.2.2 risk; reduced motion still shows a still frame with no icons.
+
+## What are my options for the Spanish translation of the help entries? — 2026-12-11 11:40
+
+### Writer
+**Answer:** Claude drafts, I review (Recommended): Claude writes a natural, adapted Spanish version ("tú", neutral Spanish, like es.json) as Markdown in content/help/es/; the owner reviews and edits.
+
+### Scope
+**Answer:** All, with a tips stub (Recommended): translate the three written entries and add a Spanish title-only stub for "Tips for landing pages", so every /help/<slug> has a /es/help/<slug> pair.
+
+### UI labels
+**Answer:** Spanish labels (Recommended): use the Spanish names from Google's and GitHub's own Spanish help pages (e.g. "Administrar > Flujos de datos"); never invent a label.
+
+### Language
+**Answer:** I send /es links (Recommended): no language switch on the help pages; the owner sends clients the /es/help/<slug> link, and search engines find it through hreflang and the sitemap.
+
+## This is very confusing, I would rather have the /es at the end always — 2026-12-11 12:20
+
+### Spanish URL
+**Answer:** /help/<slug>/es: the language at the very end (e.g. /help/how-to-add-google-analytics/es). Replaces the "/es/help/<slug>" address in ADR-0010 and the earlier "I send /es links" entry's example link; the help page leaves the i18n module's prefix and sets its own language, canonical and hreflang.
+
+### Verify
+**Answer:** Typecheck + generate (Recommended): typecheck, then a static build to read the Spanish help page's language tags, canonical, hreflang and the sitemap; no dev server.
+
+### llms.txt
+**Answer:** English only, public only (Recommended): llms.txt lists only the public English help entries, linking their raw Markdown; the Spanish entries and the hidden tips entry leave llms.txt. Spanish stays findable through the sitemap and hreflang.
+
+## Take real screenshots for the help entries' image placeholders — 2026-12-14 19:10
+
+### Login images
+**Answer:** You sign in, I capture (the owner signs in to Google Analytics/GitHub in the Chrome window I open; I take the screenshots and crop out personal details)
+
+### Spanish UI
+**Answer:** English in both (each image captured once in English and used by both locales)
+
+### GA sign-in
+**Answer:** Google blocked the sign-in (Google refused to sign in the automated Chrome window, so the Google Analytics screens can't be captured this way)

@@ -1,19 +1,51 @@
-import { existsSync, readdirSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { defineNuxtModule } from 'nuxt/kit'
 import EnglishMessages from './i18n/locales/en.json'
 
 const SITE_URL = 'https://n2shader.co.uk'
 
-// ADR-0010: nothing links to the help entries yet, so the prerender crawler can't find them. Every Markdown file in
-// content/help/<locale>/ becomes a route; Spanish waits until app/pages/help/[slug].vue allows `es`.
-const HELP_ENTRY_ROUTE_PREFIXES = { en: '/help' } as const
+// ADR-0010: nothing links to the help entries yet, so the prerender crawler can't find them. Every public Markdown
+// file in content/help/<locale>/ becomes a route, the Spanish ones with /es at the end (owner, 2026-12-11).
+const HELP_ENTRY_ROUTE_BUILDERS = {
+  en: (helpEntrySlug: string) => `/help/${helpEntrySlug}`,
+  es: (helpEntrySlug: string) => `/help/${helpEntrySlug}/es`,
+} as const
+
+// @nuxtjs/i18n puts the locale first (/es/help/<slug>); the owner wants it last on the help entries (2026-12-11). This
+// runs after the i18n module has localized the pages and moves the Spanish help route's /es to the end. The i18n
+// module adds its `pages:resolved` hook from `modules:done`, so this one does too, later in the module order. The route
+// keeps its i18n name (`help-slug___es`), which is what the module reads the locale from, so the Spanish messages,
+// canonical and hreflang links all follow the new path.
+const moveHelpEntryLocaleToEnd = (pages: { path: string }[]) => {
+  for (const page of pages) {
+    const helpEntryPath = /^\/es(\/help\/.+)$/.exec(page.path)?.[1]
+    if (helpEntryPath) page.path = `${helpEntryPath}/es`
+  }
+}
+
+const HelpEntryLocaleSuffixModule = defineNuxtModule({
+  setup: (_options, nuxt) => {
+    nuxt.hook('modules:done', () => {
+      nuxt.hook('pages:resolved', moveHelpEntryLocaleToEnd)
+    })
+  },
+})
+
+// An entry is public only with `public: true` in its front matter (content.config.ts, off by default); a hidden entry
+// gets no route, so the prerender never asks for a page that answers 404.
+const isPublicHelpEntryFile = (helpEntryFileUrl: URL) => {
+  const frontMatter = /^---\r?\n([\s\S]*?)\r?\n---/.exec(readFileSync(helpEntryFileUrl, 'utf8'))?.[1] ?? ''
+  return /^public:\s*true\s*$/m.test(frontMatter)
+}
 
 const listHelpEntryRoutes = () =>
-  Object.entries(HELP_ENTRY_ROUTE_PREFIXES).flatMap(([localeCode, routePrefix]) => {
+  Object.entries(HELP_ENTRY_ROUTE_BUILDERS).flatMap(([localeCode, buildHelpEntryRoute]) => {
     const helpEntryFolder = new URL(`./content/help/${localeCode}/`, import.meta.url)
     if (!existsSync(helpEntryFolder)) return []
     return readdirSync(helpEntryFolder)
       .filter((fileName) => fileName.endsWith('.md'))
-      .map((fileName) => `${routePrefix}/${fileName.slice(0, -'.md'.length)}`)
+      .filter((fileName) => isPublicHelpEntryFile(new URL(fileName, helpEntryFolder)))
+      .map((fileName) => buildHelpEntryRoute(fileName.slice(0, -'.md'.length)))
   })
 
 export default defineNuxtConfig({
@@ -29,6 +61,8 @@ export default defineNuxtConfig({
     'nuxt-llms',
     // ADR-0011: styles the service request form only; its Tailwind + Nuxt UI CSS is imported by that page alone.
     '@nuxt/ui',
+    // After @nuxtjs/i18n, so its page hook runs once the i18n routes exist.
+    HelpEntryLocaleSuffixModule,
   ],
   css: ['~/assets/css/tokens.css', '~/assets/css/base.css'],
   // The brand fonts (design.md), self-hosted from the installed Fontsource packages (@fontsource/tomorrow,
@@ -129,6 +163,18 @@ export default defineNuxtConfig({
           { title: 'N2Shader (English)', href: `${SITE_URL}/` },
           { title: 'N2Shader (Español)', href: `${SITE_URL}/es` },
           { title: 'Service request form', href: `${SITE_URL}/form/service` },
+        ],
+      },
+      // Nuxt Content links each entry to its raw Markdown at /raw/help/<slug>.md. Both locales share that address and
+      // it serves the English file, so only the public English entries are listed (owner, 2026-12-11); the Spanish
+      // ones are found through the sitemap and hreflang. Naming a collection here also stops Nuxt Content adding a
+      // section for every collection, the hidden entries included. `public` is stored as 0/1 in SQLite.
+      {
+        title: 'Help entries',
+        contentCollection: 'help_en',
+        contentFilters: [
+          { field: 'extension', operator: '=', value: 'md' },
+          { field: 'public', operator: '=', value: '1' },
         ],
       },
     ],

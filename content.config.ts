@@ -1,4 +1,4 @@
-import { defineCollection, defineContentConfig } from '@nuxt/content'
+import { defineCollection, defineContentConfig, z } from '@nuxt/content'
 
 // Help entries, one collection per locale (ADR-0010). A file at content/help/<locale>/<slug>.md becomes the path
 // /help/<slug> in its locale's collection, and i18n adds the /es prefix to the route (ADR-0002). This folder layout is
@@ -13,6 +13,11 @@ const defineHelpCollection = (localeCode: 'en' | 'es') =>
       include: `help/${localeCode}/**/*.md`,
       prefix: '/help',
     },
+    // Hidden unless the front matter says `public: true` (owner, 2026-12-11): a hidden entry gets no route, no place
+    // in the side navigation and a 404. Set it in both locales' files together, so hreflang never points to a 404.
+    schema: z.object({
+      public: z.boolean().default(false),
+    }),
   })
 
 export default defineContentConfig({

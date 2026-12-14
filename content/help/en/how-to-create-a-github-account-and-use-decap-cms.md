@@ -1,5 +1,6 @@
 ---
 title: How to create a GitHub account and use Decap CMS
+public: true
 ---
 
 Your website has its own admin panel where you can change texts and images yourself, without touching any code. This guide walks you through getting access, step by step.
@@ -28,7 +29,7 @@ Go to [github.com/signup](https://github.com/signup), then pick one of these two
 
 **Easy option:** sign up with your Google or Apple account. Click the Google or Apple button and follow the steps on screen.
 
-TODO-IMAGE: GitHub sign-up page, with the Google and Apple buttons
+![GitHub sign-up page, with the Google and Apple buttons](/todo-image.png)
 
 **Manual option:**
 
@@ -38,17 +39,17 @@ TODO-IMAGE: GitHub sign-up page, with the Google and Apple buttons
 4. Follow the rest of the steps on screen. GitHub will ask you to confirm your email address with the code it sends you.
 5. If GitHub asks you to pick a plan, choose the **Free** one. It's all you need.
 
-TODO-IMAGE: GitHub sign-up form (email, password, username)
+![GitHub sign-up form (email, password, username)](/todo-image.png)
 
 Once your account is ready, send us your GitHub username so we can invite you.
 
-TODO-IMAGE: where to find your GitHub username
+![where to find your GitHub username](/todo-image.png)
 
 ## Accept the invitation
 
 We'll invite you to your project on GitHub. You'll get an email from GitHub saying you've been invited. This only needs to be done once.
 
-TODO-IMAGE: the GitHub invitation email
+![the GitHub invitation email](/todo-image.png)
 
 1. Open the email and follow its link.
 2. Sign in to GitHub if it asks you to.
@@ -63,7 +64,7 @@ That's it. From now on, your GitHub account is allowed to make changes to your w
 3. The first time, GitHub asks whether you allow the admin panel to use your account. Say yes.
 4. You're in. Pick the page or section you want to change, edit it, and save.
 
-TODO-IMAGE: the admin panel login screen with the GitHub button
+![the admin panel login screen with the GitHub button](/todo-image.png)
 
 Tip: bookmark the admin page so you can find it again easily.
 
